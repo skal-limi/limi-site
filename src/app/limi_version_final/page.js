@@ -349,7 +349,7 @@ export default function LimiVersionFinalPage() {
           <MainHeroSection />
         </main>
 
-        {/* Footer Container with Scroll Animation */}
+        {/* Footer Container with Scroll  */}
         <div
           ref={footerContainerRef}
           className="w-full pb-4 bg-[#F7F7F7]"
