@@ -17,6 +17,14 @@ const FutureSection = () => {
           className="object-cover"
           priority
         />
+        {/* Bottom fade effect */}
+        <div 
+          className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black to-transparent pointer-events-none"
+          style={{
+            maskImage: 'linear-gradient(to bottom, transparent, black 50%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 50%)',
+          }}
+        />
       </div>
 
       {/* Centered Content */}

@@ -178,7 +178,7 @@ export default function ModularHeroSection() {
       className="relative text-white min-h-screen flex flex-col bg-black"
     >
       {/* Centered Heading */}
-      <div className="w-full text-center pt-12 lg:pt-16 px-4">
+      <div className="w-full  mb-12 text-center pt-12 lg:pt-16 px-4">
         <h1
           ref={headingRef}
           data-aos="zoom-in"
@@ -199,11 +199,14 @@ export default function ModularHeroSection() {
           ref={videoRef}
           className="w-full relative bg-black flex items-center justify-center overflow-hidden"
           style={{
-            height: "calc(60vh - 100px)",
-            minHeight: "350px",
+            height: "60vh",
+            minHeight: "400px",
+            maxHeight: "600px",
+            width: "100%",
+            padding: "0 2rem"
           }}
         >
-          <div className="relative w-full h-full flex items-center justify-center max-w-5xl mx-auto">
+          <div className="relative w-full h-full flex items-center justify-center max-w-[1800px] mx-auto">
             <video
               autoPlay
               loop
@@ -211,7 +214,7 @@ export default function ModularHeroSection() {
               playsInline
               className="w-full h-full object-contain"
             >
-              <source src="/limiFinal/finalweb.m4v" type="video/mp4" />
+              <source src="/limiFinal/base-hub-final.m4v" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
@@ -220,7 +223,7 @@ export default function ModularHeroSection() {
         {/* Text Content Below Video - Centered */}
         <div 
         ref={videoContainerRef}
-        className="relative z-10 w-full flex justify-center p-8 lg:p-16 bg-black overflow-hidden"
+        className="relative z-10 mt-12 w-full flex justify-center pb-8 lg:pb-16 bg-black overflow-hidden"
       >
           <div className="max-w-4xl w-full text-center space-y-8">
             <p
