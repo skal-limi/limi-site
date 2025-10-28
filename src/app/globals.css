@@ -3,8 +3,8 @@
 /* Amenti Font Face Declarations */
 @font-face {
   font-family: 'Amenti';
-  src: url('/font/Amenti Regular.woff2') format('woff2'),
-       url('/font/Amenti Regular.ttf') format('truetype');
+  src: url('/font/Amenti Regular.ttf') format('truetype'),
+       url('/font/Amenti Regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -12,8 +12,8 @@
 
 @font-face {
   font-family: 'Amenti';
-  src: url('/font/Amenti Medium.woff2') format('woff2'),
-       url('/font/Amenti Medium.ttf') format('truetype');
+  src: url('/font/Amenti Medium.ttf') format('truetype'),
+       url('/font/Amenti Medium.otf') format('opentype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -21,8 +21,8 @@
 
 @font-face {
   font-family: 'Amenti';
-  src: url('/font/Amenti Bold.woff2') format('woff2'),
-       url('/font/Amenti Bold.ttf') format('truetype');
+  src: url('/font/Amenti Bold.ttf') format('truetype'),
+       url('/font/Amenti Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -30,9 +30,9 @@
 
 @font-face {
   font-family: 'Amenti';
-  src: url('/font/Amenti Black.woff2') format('woff2'),
-       url('/font/Amenti Black.ttf') format('truetype');
-  font-weight: 800;
+  src: url('/font/Amenti Black.ttf') format('truetype'),
+       url('/font/Amenti Black.otf') format('opentype');
+  font-weight: 900;  /* Changed from 800 to 900 for better browser compatibility */
   font-style: normal;
   font-display: swap;
 }

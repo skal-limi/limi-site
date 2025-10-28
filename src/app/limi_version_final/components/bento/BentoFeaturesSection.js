@@ -54,7 +54,7 @@ const BentoFeaturesSection = () => {
   };
 
   return (
-    <section ref={sectionRef} className="min-h-screen bg-[#0E0E0E] flex items-center justify-center px-4 py-8 md:px-8 md:py-12 lg:px-32 lg:py-16">
+    <section ref={sectionRef} className="min-h-screen bg-[#000000] flex items-center justify-center px-4 py-8 md:px-8 md:py-12 lg:px-32 lg:py-16">
       <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         
         {/* Column 2 - Show first on mobile */}

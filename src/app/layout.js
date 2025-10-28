@@ -18,8 +18,7 @@ export const metadata = {
   viewport: {
     width: 'device-width',
     initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
+    maximumScale: 5,
   },
   themeColor: '#ffffff',
   appleWebApp: {
@@ -40,7 +39,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth light" style={{ colorScheme: 'light' }}>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <script dangerouslySetInnerHTML={{
           __html: `
             // Check for saved theme preference or use system preference

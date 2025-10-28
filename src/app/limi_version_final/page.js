@@ -328,6 +328,8 @@ export default function LimiVersionFinalPage() {
            <MapSection />
            <OfferingsSection />
            <FutureSection />
+                 {/* Section 10 */}
+          <BentoFeaturesSection />
             {/*  Ecosystem Section */}
           <TM01ShowcaseSection />
            {/* Sticky Images Section - Wrapper for 3 scrolls */}
@@ -343,8 +345,7 @@ export default function LimiVersionFinalPage() {
          
           {/* Section 9 */}
           <NewHeroSection />
-          {/* Section 10 */}
-          <BentoFeaturesSection />
+    
           {/* Section 11 */}
           <MainHeroSection />
         </main>

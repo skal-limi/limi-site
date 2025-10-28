@@ -152,17 +152,16 @@ export default function ReimagineSection() {
               </div>
             </div>
             
-            <h3 
-              className="text-center mb-4"
+            <h2 
+              className="text-center mb-4 text-2xl"
               style={{
                 fontFamily: "var(--font-amenti), serif",
-                fontSize: "1.5rem",
                 fontWeight: 700,
                 color: "#FFFFFF"
               }}
             >
               Interchangeability
-            </h3>
+            </h2>
             
             <p 
               className="text-center mb-4"
@@ -200,17 +199,16 @@ export default function ReimagineSection() {
               </div>
             </div>
             
-            <h3 
-              className="text-center mb-4"
+            <h2 
+              className="text-center mb-4 text-2xl"
               style={{
                 fontFamily: "var(--font-amenti), serif",
-                fontSize: "1.5rem",
                 fontWeight: 700,
                 color: "#FFFFFF"
               }}
             >
               Privacy First
-            </h3>
+            </h2>
             
             <p 
               className="text-center mb-4"
@@ -248,17 +246,16 @@ export default function ReimagineSection() {
               </div>
             </div>
             
-            <h3 
-              className="text-center mb-4"
+            <h2 
+              className="text-center mb-4 text-2xl"
               style={{
                 fontFamily: "var(--font-amenti), serif",
-                fontSize: "1.5rem",
                 fontWeight: 700,
                 color: "#FFFFFF"
               }}
             >
               Control Freedom
-            </h3>
+            </h2>
             
             <p 
               className="text-center mb-4"
