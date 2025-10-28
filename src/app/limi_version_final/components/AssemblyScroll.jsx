@@ -1,0 +1,280 @@
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { HiCube, HiOutlineWifi, HiLightningBolt, HiCog } from 'react-icons/hi';
+import { HiOutlineLightBulb, HiHome, HiDesktopComputer } from "react-icons/hi";
+const AssemblyScroll = () => {
+  const containerRef = useRef(null);
+  const [mounted, setMounted] = useState(false);
+  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+
+const steps = [
+  {
+    id: 1,
+    title: 'Ceiling',
+    description: 'Install the ceiling base and connect the main modules for full spatial coverage and ambient control.',
+    icon: HiCube,
+    color: '#19b576',
+    image: '/light-images/light-ceiling.png',
+    size: 'large' // Takes 2 columns
+  },
+  {
+    id: 2,
+    title: 'Wall',
+    description: 'Mount the wall unit securely to enhance your ambient lighting experience and add vertical illumination dynamics.',
+    icon: HiOutlineLightBulb,
+    color: '#19b576',
+    image: '/light-images/light-wall.png',
+    size: 'medium' // Takes 1 column
+  },
+  {
+    id: 3,
+    title: 'Floor',
+    description: 'Position the floor lamp or standing unit to complement the lighting environment and balance spatial tone.',
+    icon: HiHome,
+    color: '#19b576',
+    image: '/light-images/light-floor.png',
+    size: 'medium' // Takes 1 column
+  },
+  {
+    id: 4,
+    title: 'Table',
+    description: 'Place the table lamp for focused ambient lighting — perfect for workspaces or mood enhancement zones.',
+    icon: HiDesktopComputer,
+    color: '#19b576',
+    image: '/light-images/light-table.jpg',
+    size: 'large' // Takes 2 columns
+  }
+];
+  
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
+  return (
+    <section 
+      ref={containerRef}
+      className="relative pb-20 pt-24 bg-[#0E0E0D] overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-4">
+        {/* Section Header */}
+        <motion.div 
+          className="text-center mb-6"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          viewport={{ once: true, margin: "-50px" }}
+        >
+          <div className="relative inline-block">
+            <motion.h2 
+              className="text-4xl md:text-5xl font-bold text-white mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+              viewport={{ once: true, margin: "-50px" }}
+            >
+           Modular Intelligence for Every Surface </motion.h2>
+
+       
+          </div>
+          <motion.p 
+            className="text-lg text-white max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            viewport={{ once: true, margin: "-50px" }}
+          >
+           The same modules power every surface — Ceiling, Wall, Floor, Table — connected through the Universal Port.
+          </motion.p>
+        </motion.div>
+
+        {/* Bento Grid Layout */}
+        <div className="space-y-6">
+          {/* First Row - Ceiling and Floor */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <motion.div 
+              className="relative rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer h-[26rem] md:h-[32rem]"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              viewport={{ once: true, margin: "-100px" }}
+              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
+            >
+              {/* Image Background */}
+              <div className="absolute inset-0">
+                <img
+                  src={steps[0].image}
+                  alt={steps[0].title}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+
+              {/* Content Overlay */}
+              <div className="relative z-10 p-6 h-full flex flex-col justify-end">
+                {/* Background gradient for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                
+                <div className="relative z-10">
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-2 drop-shadow-lg">
+                    {steps[0].title}
+                  </h3>
+                  
+                  <p className="text-white/90 text-sm leading-relaxed drop-shadow-md">
+                    {steps[0].description}
+                  </p>
+                </div>
+
+                {/* Hover Indicator */}
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M12 5v.01M12 19v.01M12 12h.01" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              className="relative rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer h-[26rem] md:h-[32rem]"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+              viewport={{ once: true, margin: "-100px" }}
+              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
+            >
+              {/* Image Background */}
+              <div className="absolute inset-0">
+                <img
+                  src={steps[2].image}
+                  alt={steps[2].title}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+
+              {/* Content Overlay */}
+              <div className="relative z-10 p-6 h-full flex flex-col justify-end">
+                {/* Background gradient for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                
+                <div className="relative z-10">
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-2 drop-shadow-lg">
+                    {steps[2].title}
+                  </h3>
+                  
+                  <p className="text-white/90 text-sm leading-relaxed drop-shadow-md">
+                    {steps[2].description}
+                  </p>
+                </div>
+
+                {/* Hover Indicator */}
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M12 5v.01M12 19v.01M12 12h.01" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Second Row - Wall and Table */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <motion.div 
+              className="relative rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer h-96 md:h-[28rem]"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              viewport={{ once: true, margin: "-100px" }}
+              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
+            >
+              {/* Image Background */}
+              <div className="absolute inset-0">
+                <img
+                  src={steps[1].image}
+                  alt={steps[1].title}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+
+              {/* Content Overlay */}
+              <div className="relative z-10 p-6 h-full flex flex-col justify-end">
+                {/* Background gradient for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                
+                <div className="relative z-10">
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-2 drop-shadow-lg">
+                    {steps[1].title}
+                  </h3>
+                  
+                  <p className="text-white/90 text-sm leading-relaxed drop-shadow-md">
+                    {steps[1].description}
+                  </p>
+                </div>
+
+                {/* Hover Indicator */}
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M12 5v.01M12 19v.01M12 12h.01" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              className="relative rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer h-96 md:h-[28rem]"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+              viewport={{ once: true, margin: "-100px" }}
+              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
+            >
+              {/* Image Background */}
+              <div className="absolute inset-0">
+                <img
+                  src={steps[3].image}
+                  alt={steps[3].title}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+
+              {/* Content Overlay */}
+              <div className="relative z-10 p-6 h-full flex flex-col justify-end">
+                {/* Background gradient for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                
+                <div className="relative z-10">
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-2 drop-shadow-lg">
+                    {steps[3].title}
+                  </h3>
+                  
+                  <p className="text-white/90 text-sm leading-relaxed drop-shadow-md">
+                    {steps[3].description}
+                  </p>
+                </div>
+
+                {/* Hover Indicator */}
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M12 5v.01M12 19v.01M12 12h.01" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AssemblyScroll;

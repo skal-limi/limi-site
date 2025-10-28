@@ -1,0 +1,147 @@
+"use client";
+
+import React from 'react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+
+const locations = [
+  { 
+    id: 1, 
+    top: '33%', 
+    left: '47%', 
+    city: 'Ireland',
+    labelPosition: 'left',
+    labelOffset: '-6rem',
+    dotColor: 'bg-green-400'
+  },
+  { 
+    id: 2, 
+    top: '32%', 
+    left: '48.5%', 
+    city: 'UK',
+    labelPosition: 'right',
+    labelOffset: '6rem',
+    dotColor: 'bg-green-400'
+  },
+  { 
+    id: 3, 
+    top: '50%', 
+    left: '60%', 
+    city: 'Dubai',
+    labelPosition: 'bottom',
+    labelOffset: '2.5rem',
+    dotColor: 'bg-green-400'
+  },
+];
+
+const MapSection = () => {
+  return (
+    <section className="w-full bg-black text-white py-20">
+      {/* Content Section */}
+      <div className="max-w-7xl mx-auto px-4 mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          {/* Left Side - Gradient Text */}
+          <div className="space-y-1">
+            <h2 
+              style={{ 
+                fontFamily: "var(--font-amenti), serif",
+                lineHeight: '1.1'
+              }} 
+              className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-white to-gray-500 bg-clip-text text-transparent pb-1"
+            >
+              Launching Soon
+            </h2>
+            <h2 
+              style={{ 
+                fontFamily: "var(--font-amenti), serif",
+                lineHeight: '1.1'
+              }} 
+              className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-white to-gray-500 bg-clip-text text-transparent pt-1"
+            >
+              in Key Regions
+            </h2>
+          </div>
+          
+          {/* Right Side - Text & CTA */}
+          <div className="space-y-6">
+            <p className="text-xl text-gray-300 max-w-md">
+              We're installing Limi AI across early partner properties. Watch for upcoming launches and reach out to join our first deployments.
+            </p>
+            <button className="group bg-white rounded-full px-6 py-2 flex items-center gap-2 text-black hover:text-gray-300 transition-colors">
+              <span className="text-lg font-medium">Learn More</span>
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Map Section */}
+      <div className="relative w-full h-[60vh] lg:h-[80vh]">
+        {/* World Map */}
+        <div className="absolute inset-0 w-full h-full">
+          <Image
+            src="/limiFinal/world_map.png"
+            alt="World Map"
+            fill
+            className="object-contain"
+            priority
+          />
+        </div>
+        
+        {/* Location Markers */}
+        {locations.map((location) => (
+          <div 
+            key={location.id}
+            className="absolute"
+            style={{
+              top: location.top,
+              left: location.left,
+              transform: 'translate(-50%, -50%)',
+            }}
+          >
+            <div className="relative">
+              {/* Pulsing Dot */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                {/* Outer pulsing ring */}
+                <div className={`absolute w-6 h-6 rounded-full ${location.dotColor}/20 animate-ping`}></div>
+                {/* Outline ring */}
+                <div className={`absolute w-5 h-5 rounded-full border-2 ${location.dotColor} flex items-center justify-center`}>
+                  {/* Inner pulsing dot */}
+                  <div className={`w-2 h-2 ${location.dotColor} rounded-full`}></div>
+                </div>
+              </div>
+              
+              {/* City Label with Launching Soon */}
+              <div 
+                className={`absolute whitespace-nowrap ${
+                  location.labelPosition === 'left' 
+                    ? 'right-full' 
+                    : location.labelPosition === 'right' 
+                      ? 'left-full' 
+                      : 'top-full left-1/2' // bottom
+                }`}
+                style={{
+                  transform: location.labelPosition === 'left' 
+                    ? 'translate(-1.5rem, -50%)' 
+                    : location.labelPosition === 'right' 
+                      ? 'translate(1.5rem, -50%)' 
+                      : 'translate(-50%, 1rem)'
+                }}
+              >
+                <div className="relative">
+                  <div className="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-lg -z-10 w-[calc(100%+1.5rem)] h-[calc(100%+0.75rem)] -left-3 -top-1.5"></div>
+                  <div className="px-4 py-1.5">
+                    <div className="text-sm font-medium text-white">{location.city}</div>
+                    <div className="text-xs text-gray-300">Launching Soon</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default MapSection;
