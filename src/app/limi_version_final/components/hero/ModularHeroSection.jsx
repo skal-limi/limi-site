@@ -197,14 +197,7 @@ export default function ModularHeroSection() {
         {/* Centered Video Section */}
         <div
           ref={videoRef}
-          className="w-full relative bg-black flex items-center justify-center overflow-hidden"
-          style={{
-            height: "60vh",
-            minHeight: "400px",
-            maxHeight: "600px",
-            width: "100%",
-            padding: "0 2rem"
-          }}
+          className="w-full relative bg-black flex items-center justify-center overflow-hidden h-[15vh] min-h-[200px] max-h-[600px]  lg:h-[60vh] lg:min-h-[400px]"
         >
           <div className="relative w-full h-full flex items-center justify-center max-w-[1800px] mx-auto">
             <video
@@ -225,7 +218,7 @@ export default function ModularHeroSection() {
         ref={videoContainerRef}
         className="relative z-10 mt-12 w-full flex justify-center pb-8 lg:pb-16 bg-black overflow-hidden"
       >
-          <div className="max-w-4xl w-full text-center space-y-8">
+          <div className="max-w-4xl px-4 w-full text-center space-y-8">
             <p
               ref={paragraph1Ref}
               data-aos="zoom-in"
