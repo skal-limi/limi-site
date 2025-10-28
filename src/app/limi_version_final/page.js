@@ -54,7 +54,7 @@ const SupportedAppsSection = dynamic(
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 // Conditional import to avoid prerender issues
-// import PerformanceMonitor from './utils/performanceMonitor';
+// import PerformanceMonitor from 
 
 // Note: ISR configuration for App Router should be in layout.js or as route segment config
 // export const revalidate = 3600; // Commented out to fix prerender error
