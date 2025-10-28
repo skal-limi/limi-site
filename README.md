@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+> **Production Repository**  
+> This is the official production repository for the LIMI AI website. For development, please use the development branch.
+
+# LIMI AI - The Ambient AI Infrastructure
+
+LIMI AI is a cutting-edge platform that embeds a conversation-first intelligence across your ceiling, walls, floors, and tables — invisible by design, intelligent by nature. This repository contains the official website for LIMI AI, built with Next.js and modern web technologies.
+
+## Features
+
+- **Modular Design**: Seamlessly integrates with any space
+- **Ambient Intelligence**: AI that understands and adapts to your environment
+- **Responsive UI**: Beautifully designed interface that works on all devices
+- **Interactive Elements**: Engaging animations and transitions
+- **Performance Optimized**: Built for speed and efficiency
+
+## Tech Stack
+
+- **Framework**: Next.js 13+ (App Router)
+- **Styling**: Tailwind CSS
+- **Animations**: GSAP & Framer Motion
+- **Icons**: Lucide Icons
+- **Fonts**: Amenti (Custom)
+- **Deployment**: Vercel
 
 ## Getting Started
 
-First, run the development server:
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/TL-Innovations-Ltd/limi_ai_website.git
+   cd limi_ai_website
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Run the development server**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+4. **Open [http://localhost:3000](http://localhost:3000)** in your browser to see the result.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+- `/src/app` - Main application directory
+  - `/limi_version_final` - Main website components and pages
+  - `/components` - Reusable UI components
+  - `/public` - Static assets (images, fonts, etc.)
 
-To learn more about Next.js, take a look at the following resources:
+## Contributing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contact
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For inquiries, please contact us at [contact@limi.ai](mailto:contact@limi.ai)
