@@ -7,7 +7,7 @@ import Image from 'next/image';
 const LightSection = () => {
   return (
     <section className="w-full  relative bg-white">
-       <div className="absolute bottom-4 right-4 w-[6rem] h-[6rem] md:w-[8rem] md:h-[8rem] lg:w-[10rem] lg:h-[10rem]">
+       <div className="absolute bottom-4 right-4 w-[5rem] h-[5rem] md:w-[8rem] md:h-[8rem] lg:w-[10rem] lg:h-[10rem]">
   <Image
     src="/limiFinal/light-section-icon.png"
     alt=""
@@ -35,23 +35,23 @@ const LightSection = () => {
             <h1 
             style={{ 
             fontFamily: "var(--font-amenti), serif",
-           }} className="text-5xl md:text-7xl font-bold text-gray-900">
+           }} className="text-4xl sm:text-5xl text-center sm:text-left md:text-7xl font-bold text-gray-900">
               We're Not a Light
             </h1>
             <h1 
             style={{ 
             fontFamily: "var(--font-amenti), serif",
           
-            }} className="text-5xl md:text-7xl font-bold text-gray-900 mb-8">
+            }} className="text-4xl sm:text-5xl text-center sm:text-left md:text-7xl font-bold text-gray-900 mb-8">
               We're a Platform
             </h1>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
+              <p className="text-lg text-center sm:text-left md:text-xl text-gray-600 leading-relaxed">
                 We began with light because every space already has one — and that's the perfect foundation for intelligence. But what we're building goes far beyond illumination.
               </p>
               
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
+              <p className="text-lg text-center sm:text-left md:text-xl text-gray-600 leading-relaxed">
                 LIMI AI is a platform that lets you install, upgrade, and orchestrate any form of ambient intelligence — from voice and sensing to full spatial awareness — using the same modular infrastructure.
               </p>
             </div>

@@ -327,7 +327,6 @@ export default function LimiVersionFinalPage() {
            <LightSection />
            <MapSection />
            <OfferingsSection />
-           <FutureSection />
                  {/* Section 10 */}
           <BentoFeaturesSection />
             {/*  Ecosystem Section */}
@@ -347,7 +346,9 @@ export default function LimiVersionFinalPage() {
           <NewHeroSection />
     
           {/* Section 11 */}
-          <MainHeroSection />
+          {/* <MainHeroSection /> */}
+           <FutureSection />
+
         </main>
 
         {/* Footer Container with Scroll  */}
