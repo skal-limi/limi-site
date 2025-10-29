@@ -86,6 +86,7 @@ export default function NewHeroSection() {
         className="object-cover object-center"
         quality={80}
         priority={false}
+        loading="lazy"
       />
       {/* Overlay for text legibility */}
       <div 
@@ -150,7 +151,7 @@ export default function NewHeroSection() {
             }
           ].map((item, index) => (
             <div key={index} className="bg-white/5 p-4 sm:p-5 cursor-pointer rounded-lg border border-white/10 hover:border-[#50C878]/50 transition-all duration-300">
-              <h3 className="text-[#50C878] font-semibold text-lg mb-2">{item.title}</h3>
+              <h2 className="text-[#50C878] font-semibold text-lg mb-2">{item.title}</h2>
               <p className="text-white/90 text-sm sm:text-base">{item.description}</p>
             </div>
           ))}

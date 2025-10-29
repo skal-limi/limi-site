@@ -224,7 +224,6 @@ export default function ModularHeroSection() {
             <p
               ref={paragraph1Ref}
               data-aos="zoom-in"
-              aria-live="polite"
               className={[
                 "text-xl sm:text-2xl md:text-3xl leading-relaxed text-white/90",
                 "font-poppins font-medium",
@@ -241,7 +240,6 @@ export default function ModularHeroSection() {
             <p
               ref={paragraph2Ref}
               data-aos="zoom-in"
-              aria-live="polite"
               className={[
                 "text-lg sm:text-xl md:text-2xl font-light leading-relaxed text-white/80",
                 "font-poppins",

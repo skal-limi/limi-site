@@ -67,6 +67,7 @@ export default function Header() {
             <ScrollLink
               key={link.label}
               to={link.to}
+              href={`#${link.to}`}
               smooth={false}
               spy={true}
               duration={400}
@@ -145,6 +146,7 @@ export default function Header() {
           <ScrollLink
             key={link.label}
             to={link.to}
+            href={`#${link.to}`}
             smooth={false}
             spy={true}
             duration={600}
