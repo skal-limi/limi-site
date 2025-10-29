@@ -62,50 +62,77 @@ export default function RootLayout({ children }) {
         <link rel="icon" type="image/png" href="/limi-logo.png" />
         <script dangerouslySetInnerHTML={{
           __html: `
-            // Function to update favicon based on theme
-            function updateFavicon(isDark) {
-              const favicon = document.querySelector('link[rel="icon"]');
-              if (favicon) {
-                favicon.href = isDark ? '/limi-logo.svg' : '/limi-logo-black.svg';
-              }
-            }
-
-            // Check for saved theme preference or use system preference
-            const savedTheme = localStorage.getItem('theme');
-            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            
-            // Apply theme
-            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-              document.documentElement.classList.add('dark');
-              document.documentElement.style.colorScheme = 'dark';
-              updateFavicon(true);
-            } else {
-              document.documentElement.classList.remove('dark');
-              document.documentElement.style.colorScheme = 'light';
-              updateFavicon(false);
-            }
-            
-            // Listen for system theme changes
-            const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-            function handleSystemThemeChange(e) {
-              if (!localStorage.getItem('theme')) {
-                const isDark = e.matches;
-                if (isDark) {
-                  document.documentElement.classList.add('dark');
-                  document.documentElement.style.colorScheme = 'dark';
-                } else {
-                  document.documentElement.classList.remove('dark');
-                  document.documentElement.style.colorScheme = 'light';
+            // Wait for DOM to be fully loaded
+            document.addEventListener('DOMContentLoaded', function() {
+              function updateFavicon(isDark) {
+                try {
+                  // Try to find existing favicon link
+                  let favicon = document.querySelector('link[rel*="icon"]');
+                  
+                  // If no favicon exists, create one
+                  if (!favicon) {
+                    favicon = document.createElement('link');
+                    favicon.rel = 'icon';
+                    document.head.appendChild(favicon);
+                  }
+                  
+                  // Add version parameter to prevent caching issues
+                  const version = 'v1'; // Update this version number when favicon changes
+                  const faviconPath = isDark ? '/limi-logo.svg' : '/limi-logo-black.svg';
+                  
+                  // Update favicon with version parameter
+                  favicon.href = faviconPath + '?v=' + version;
+                  favicon.type = 'image/svg+xml';
+                  
+                  // Also update apple touch icon if it exists
+                  const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+                  if (appleIcon) {
+                    appleIcon.href = faviconPath + '?v=' + version;
+                  }
+                } catch (error) {
+                  console.error('Error updating favicon:', error);
                 }
-                updateFavicon(isDark);
               }
-            }
-            
-            mediaQuery.addEventListener('change', handleSystemThemeChange);
-            
-            // Cleanup event listener on component unmount
-            window.addEventListener('beforeunload', () => {
-              mediaQuery.removeEventListener('change', handleSystemThemeChange);
+
+              function applyTheme(theme) {
+                const isDark = theme === 'dark' || 
+                  (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                
+                // Update document classes and color scheme
+                document.documentElement.classList.toggle('dark', isDark);
+                document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+                
+                // Update favicon
+                updateFavicon(isDark);
+                
+                return isDark;
+              }
+
+              // Initial theme setup
+              const savedTheme = localStorage.getItem('theme');
+              applyTheme(savedTheme);
+
+              // Listen for system theme changes
+              const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+              function handleSystemThemeChange(e) {
+                if (!localStorage.getItem('theme')) {
+                  applyTheme(e.matches ? 'dark' : 'light');
+                }
+              }
+              
+              mediaQuery.addEventListener('change', handleSystemThemeChange);
+              
+              // Listen for storage changes (in case theme is changed in another tab)
+              window.addEventListener('storage', (e) => {
+                if (e.key === 'theme') {
+                  applyTheme(e.newValue);
+                }
+              });
+              
+              // Cleanup
+              return () => {
+                mediaQuery.removeEventListener('change', handleSystemThemeChange);
+              };
             });
           `,
         }} />
