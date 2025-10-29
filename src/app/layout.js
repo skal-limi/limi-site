@@ -31,7 +31,7 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/vercel.svg', type: 'image/svg+xml' },
+      { url: '/limi-logo.svg', type: 'image/svg+xml' },
     ],
     apple: '/apple-touch-icon.png',
   },
