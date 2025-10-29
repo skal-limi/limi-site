@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 const LightSection = () => {
   return (
-    <section className="w-full  relative bg-white">
+    <section className="w-full  relative bg-white light-section-white">
        <div className="absolute bottom-4 right-4 w-[5rem] h-[5rem] md:w-[8rem] md:h-[8rem] lg:w-[10rem] lg:h-[10rem]">
   <Image
     src="/limiFinal/light-section-icon.png"

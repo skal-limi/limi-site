@@ -15,6 +15,7 @@ export default function ModularHeroSection() {
   const paragraph1Ref = useRef(null);
   const paragraph2Ref = useRef(null);
   const videoRef = useRef(null);
+  const videoSrc = "/limiFinal/hub-mobile-new.mp4";
   const stepsRef = useRef([]);
   const videoContainerRef = useRef(null);
 
@@ -26,6 +27,7 @@ export default function ModularHeroSection() {
       offset: 100,
     });
   }, []);
+
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -197,7 +199,7 @@ export default function ModularHeroSection() {
         {/* Centered Video Section */}
         <div
           ref={videoRef}
-          className="w-full relative bg-black flex items-center justify-center overflow-hidden h-[15vh] min-h-[200px] max-h-[600px]  lg:h-[60vh] lg:min-h-[400px]"
+          className="relative px-4 bg-black flex items-center justify-center overflow-hidden w-[100vw] h-[5vh] min-h-[180px] max-h-[300px] lg:w-full lg:h-[60vh] lg:min-h-[400px] lg:max-h-[600px]"
         >
           <div className="relative w-full h-full flex items-center justify-center max-w-[1800px] mx-auto">
             <video
@@ -205,9 +207,9 @@ export default function ModularHeroSection() {
               loop
               muted
               playsInline
-              className="w-full h-full object-contain"
+              className="w-full h-full" style={{maxWidth: '100%', maxHeight: '100%'}}
             >
-              <source src="/limiFinal/base-hub-final.m4v" type="video/mp4" />
+              <source src={videoSrc} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>

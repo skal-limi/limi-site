@@ -10,7 +10,6 @@ export default function Header() {
   const [activeLink, setActiveLink] = useState("About");
 
   const navLinks = [
-    { label: "About", to: "about", offset: -100 },
     { label: "Technology", to: "technology", offset: 0 },
     { label: "Integration", to: "integration", offset: -80 },
     { label: "Modules", to: "modules", offset: 0 },
@@ -27,13 +26,38 @@ export default function Header() {
     setIsMenuOpen(false); // Close mobile menu when link is clicked
   };
 
+  // Track if header is over a white section
+  const [isLight, setIsLight] = useState(false);
+  useEffect(() => {
+    function onScroll() {
+      const lightSections = document.querySelectorAll('.light-section-white');
+      const header = document.getElementById('main-header');
+      if (!header || !lightSections.length) return;
+      const headerRect = header.getBoundingClientRect();
+      let overlaps = false;
+      lightSections.forEach(section => {
+        const sectionRect = section.getBoundingClientRect();
+        if (
+          headerRect.bottom > sectionRect.top &&
+          headerRect.top < sectionRect.bottom
+        ) {
+          overlaps = true;
+        }
+      });
+      setIsLight(overlaps);
+    }
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="w-full bg-transparent border-b border-white/20 backdrop-blur-md fixed top-0 left-0 right-0 z-50">
+    <header id="main-header" className={`w-full bg-transparent border-b border-white/20 backdrop-blur-md fixed top-0 left-0 right-0 px-4 sm:px-8 z-50${isLight ? ' header-light' : ''}`}>
       <div className="flex justify-between items-center px-6 py-6 md:px-12 lg:px-0 max-w-7xl mx-auto">
         {/* Left Section - Logo */}
         <div className="flex-shrink-0">
           <Link href="/" className="block">
-            <img src="/logo.svg" alt="LIMI AI Logo" className="h-8 w-auto" />
+            <img src={isLight ? "/logo-black.svg" : "/logo.svg"} alt="LIMI AI Logo" className="h-8 w-auto" />
           </Link>
         </div>
 
@@ -48,9 +72,13 @@ export default function Header() {
               duration={400}
               offset={link.offset}
               className={`cursor-pointer text-sm font-medium transition-all duration-300 py-2 ${
-                activeLink === link.label
-                  ? "text-white font-semibold"
-                  : "text-white/80 hover:text-white"
+                isLight
+                  ? activeLink === link.label
+                    ? "text-black"
+                    : "text-black/80 hover:text-black"
+                  : activeLink === link.label
+                    ? "text-white"
+                    : "text-white/80 hover:text-white"
               }`}
               onClick={() => {
                 handleLinkClick(link.label);
@@ -59,7 +87,7 @@ export default function Header() {
                   window.lenis.scrollTo(target, { offset: link.offset || 0, duration: 0.6 });
                 }
               }}
-              activeClass="text-white font-semibold"
+              activeClass={isLight ? "text-black" : "text-white"}
             >
               {link.label}
             </ScrollLink>
@@ -69,16 +97,18 @@ export default function Header() {
         {/* Right Section - CTA Button & Mobile Menu */}
         <div className="flex items-center gap-4 flex-shrink-0">
           {/* CTA Button (Desktop Only) */}
-          <Button
-            as="a"
-            href="https://www.limilighting.com/configurator"
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="secondary"
-            className="hidden md:block"
-          >
-            Try Our Configurator
-          </Button>
+          <div className="hidden md:flex">
+            <Button
+              as="a"
+              href="https://www.limilighting.com/configurator"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+              className="hidden md:inline-flex"
+            >
+              Try Our Configurator
+            </Button>
+          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -147,14 +177,7 @@ export default function Header() {
         >
           Try Our Configurator
         </Button>
-        <Button
-          as="a"
-          href="#demo"
-          variant="primary"
-          className="block bg-[#54BA73] text-white font-semibold text-center mt-4 hover:bg-green-600"
-        >
-          Request a Demo
-        </Button>
+ 
       </div>
     </header>
   );

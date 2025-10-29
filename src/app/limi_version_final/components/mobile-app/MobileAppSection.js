@@ -77,7 +77,7 @@ export default function MobileAppSection() {
     <section 
       id="mobile-app"
       ref={sectionRef}
-      className="w-full flex items-center px-4 py-8 md:px-8 md:py-12 lg:px-32 lg:py-16"
+      className="w-full flex items-center px-4 py-8 md:px-8 md:py-12 lg:px-32 lg:py-16 light-section-white"
       aria-label="Mobile app"
       style={{
         backgroundColor: "#ffffff"
