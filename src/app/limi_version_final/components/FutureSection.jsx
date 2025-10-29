@@ -19,7 +19,7 @@ const GetInTouchModal = ({ isOpen, onClose }) => {
     };
     document.addEventListener("keydown", onKeyDown);
 
-    // Prevent background scroll
+    // Prevent background
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
