@@ -185,7 +185,7 @@ export default function IntegrationShowcaseSection() {
       >
         {/* Left Panel - Icons Carousel */}
         <div
-          ref={iconsPanelRef}
+          // ref={iconsPanelRef}
           className="relative overflow-hidden"
           style={{
             borderRadius: "20px",

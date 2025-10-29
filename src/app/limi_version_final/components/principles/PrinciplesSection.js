@@ -1,6 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 // Design tokens with mobile responsiveness
 const tokens = {
@@ -138,46 +142,138 @@ const PrincipleCard = ({ card, index }) => {
   const cardId = `principle-${card.key}`;
   const titleId = `${cardId}-title`;
   const cardRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const letterRef = useRef(null);
+  const wordRef = useRef(null);
+  const arrowRef = useRef(null);
+  const titleRefInner = useRef(null);
+  const bodyRef = useRef(null);
 
   useEffect(() => {
-    const currentCard = cardRef.current;
-    
-    // Fallback timeout in case Intersection Observer doesn't work
-    const fallbackTimeout = setTimeout(() => {
-      setIsVisible(true);
-    }, 100 + (index * 100));
-    
-    if (typeof window !== 'undefined' && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            clearTimeout(fallbackTimeout);
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
+    const card = cardRef.current;
+    if (!card) return;
+
+    const ctx = gsap.context(() => {
+      // Card entrance animation
+      gsap.fromTo(card,
+        {
+          opacity: 0,
+          y: 80,
+          scale: 0.95
         },
         {
-          threshold: 0.1,
-          rootMargin: '50px'
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            end: "top 60%",
+            toggleActions: "play none none reverse"
+          }
         }
       );
 
-      if (currentCard) {
-        observer.observe(currentCard);
+      // Animate letter
+      if (letterRef.current) {
+        gsap.fromTo(letterRef.current,
+          { opacity: 0, y: -30, scale: 0.8 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            delay: 0.2,
+            ease: "back.out(1.7)",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
       }
 
-      return () => {
-        clearTimeout(fallbackTimeout);
-        if (currentCard) {
-          observer.unobserve(currentCard);
-        }
-      };
-    } else {
-      // Fallback for browsers without Intersection Observer
-      return () => clearTimeout(fallbackTimeout);
-    }
-  }, [index]);
+      // Animate word
+      if (wordRef.current) {
+        gsap.fromTo(wordRef.current,
+          { opacity: 0, x: -20 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.6,
+            delay: 0.4,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
+
+      // Animate arrow
+      if (arrowRef.current) {
+        gsap.fromTo(arrowRef.current,
+          { opacity: 0, scale: 0 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            delay: 0.6,
+            ease: "back.out(2)",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
+
+      // Animate title
+      if (titleRefInner.current) {
+        gsap.fromTo(titleRefInner.current,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            delay: 0.5,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
+
+      // Animate body
+      if (bodyRef.current) {
+        gsap.fromTo(bodyRef.current,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            delay: 0.7,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
+    }, card);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <article 
@@ -190,10 +286,7 @@ const PrincipleCard = ({ card, index }) => {
         borderRadius: tokens.layout.cardRadius,
         overflow: 'hidden',
         border: `1px solid ${tokens.colors.cardBorder}`,
-        fontFamily: tokens.typography.fontFamily,
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-        transition: `opacity 0.6s ease-out ${index * 0.1}s, transform 0.6s ease-out ${index * 0.1}s`
+        fontFamily: tokens.typography.fontFamily
       }}
     >
       {/* Background Image */}
@@ -249,6 +342,7 @@ const PrincipleCard = ({ card, index }) => {
       >
         {/* Letter */}
         <div
+          ref={letterRef}
           style={{
             fontSize: tokens.typography.letter.size,
             fontWeight: tokens.typography.letter.weight,
@@ -264,6 +358,7 @@ const PrincipleCard = ({ card, index }) => {
         
         {/* Word */}
         <div
+          ref={wordRef}
           style={{
             fontSize: tokens.typography.word.size,
             fontWeight: tokens.typography.word.weight,
@@ -278,7 +373,7 @@ const PrincipleCard = ({ card, index }) => {
         </div>
         
         {/* Arrow */}
-        <div style={{ marginTop: '0.5rem' }}>
+        <div ref={arrowRef} style={{ marginTop: '0.5rem' }}>
           <ArrowIcon 
             direction={card.arrow}
             size={tokens.icon.size}
@@ -302,6 +397,7 @@ const PrincipleCard = ({ card, index }) => {
       >
         {/* Title */}
         <h3
+          ref={titleRefInner}
           id={titleId}
           style={{
             fontSize: tokens.typography.title.size,
@@ -318,6 +414,7 @@ const PrincipleCard = ({ card, index }) => {
         
         {/* Body */}
         <p
+          ref={bodyRef}
           style={{
             fontSize: tokens.typography.body.size,
             fontWeight: tokens.typography.body.weight,

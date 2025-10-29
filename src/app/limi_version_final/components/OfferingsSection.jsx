@@ -1,7 +1,21 @@
 // app/limi_version_final/components/OfferingsSection.jsx
+"use client";
+
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const OfferingsSection = () => {
+  const sectionRef = useRef(null);
+  const headingRef = useRef(null);
+  const subheading1Ref = useRef(null);
+  const subheading2Ref = useRef(null);
+  const topCardsRef = useRef([]);
+  const bottomCardsRef = useRef([]);
+
   const topCards = [
     {
       id: 1,
@@ -56,8 +70,99 @@ const OfferingsSection = () => {
     }
   ];
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Animate main heading
+      gsap.fromTo(headingRef.current,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+
+      // Animate first subheading
+      gsap.fromTo(subheading1Ref.current,
+        { opacity: 0, x: -30 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.6,
+          delay: 0.3,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+
+      // Animate top cards with stagger
+      gsap.fromTo(topCardsRef.current,
+        { opacity: 0, y: 60, scale: 0.9 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "back.out(1.7)",
+          scrollTrigger: {
+            trigger: topCardsRef.current[0],
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+
+      // Animate second subheading
+      gsap.fromTo(subheading2Ref.current,
+        { opacity: 0, x: -30 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: subheading2Ref.current,
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+
+      // Animate bottom cards with stagger
+      gsap.fromTo(bottomCardsRef.current,
+        { opacity: 0, y: 60, scale: 0.9 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "back.out(1.7)",
+          scrollTrigger: {
+            trigger: bottomCardsRef.current[0],
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="w-full py-20 bg-black text-white relative overflow-visible">
+    <section ref={sectionRef} className="w-full py-20 bg-black text-white relative overflow-visible">
       {/* Gradient Background */}
       <div 
         className="absolute top-[-200px] left-0 w-full h-[600px] pointer-events-none"
@@ -66,15 +171,15 @@ const OfferingsSection = () => {
         }}
       />
       <div className="relative max-w-7xl mx-auto px-4 z-10 pt-4">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-8">
+        <h2 ref={headingRef} className="text-4xl md:text-5xl font-bold text-center mb-8">
           Current Offering
         </h2>
-        <p className='text-2xl font-bold mb-4'>Today, you can install</p>
+        <p ref={subheading1Ref} className='text-2xl font-bold mb-4'>Today, you can install</p>
         {/* Top Row - Simple Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
 
-          {topCards.map((card) => (
-            <div key={card.id} className="bg-[#121212] rounded-xl overflow-hidden">
+          {topCards.map((card, index) => (
+            <div key={card.id} ref={el => topCardsRef.current[index] = el} className="bg-[#121212] rounded-xl overflow-hidden">
               <div className="relative h-[300px] ">
                 <Image
                   src={card.image}
@@ -90,12 +195,12 @@ const OfferingsSection = () => {
             </div>
           ))}
         </div>
-        <p className='text-2xl font-bold mb-4'>Available Base Systems</p>
+        <p ref={subheading2Ref} className='text-2xl font-bold mb-4'>Available Base Systems</p>
 
         {/* Bottom Row - Cards with Frosted Glass Effect */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {bottomCards.map((card) => (
-            <div key={card.id} className="relative h-[500px] rounded-xl overflow-hidden  group">
+          {bottomCards.map((card, index) => (
+            <div key={card.id} ref={el => bottomCardsRef.current[index] = el} className="relative h-[500px] rounded-xl overflow-hidden  group">
               <div className="absolute h-[500px] inset-0">
                 <Image
                   src={card.image}

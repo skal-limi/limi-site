@@ -5,6 +5,10 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import Button from '../../components/ui/Button';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const GetInTouchModal = ({ isOpen, onClose }) => {
   const [email, setEmail] = useState("");
@@ -132,11 +136,90 @@ const GetInTouchModal = ({ isOpen, onClose }) => {
 
 const FutureSection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const sectionRef = useRef(null);
+  const bgRef = useRef(null);
+  const headingRef = useRef(null);
+  const paragraphRef = useRef(null);
+  const buttonRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Animate background image with zoom effect
+      gsap.fromTo(bgRef.current,
+        { opacity: 0, scale: 1.1 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 1.5,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+
+      // Animate heading
+      gsap.fromTo(headingRef.current,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          delay: 0.3,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+
+      // Animate paragraph
+      gsap.fromTo(paragraphRef.current,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          delay: 0.5,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+
+      // Animate button
+      gsap.fromTo(buttonRef.current,
+        { opacity: 0, scale: 0.8, y: 20 },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.6,
+          delay: 0.7,
+          ease: "back.out(1.7)",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className="relative w-full h-[90vh] flex items-center justify-center overflow-hidden bg-black">
+    <section ref={sectionRef} className="relative w-full h-[90vh] flex items-center justify-center overflow-hidden bg-black">
       {/* Background Image */}
-      <div className="absolute inset-0">
+      <div ref={bgRef} className="absolute inset-0">
         <Image
           src="/limiFinal/earth-horizon-new-2.jpg"
           alt="Subtle horizon view representing the future of AI"
@@ -150,12 +233,13 @@ const FutureSection = () => {
 
       {/* Centered Content */}
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-        <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+        <h1 ref={headingRef} className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
           The future is already installing
         </h1>
-        <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+        <p ref={paragraphRef} className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
           We&apos;re building the future of AI — and we can&apos;t wait for you to experience it.
         </p>
+        <div ref={buttonRef}>
         <Button
           type="button"
           variant="secondary"
@@ -163,6 +247,7 @@ const FutureSection = () => {
         >
           Get in Touch
         </Button>
+        </div>
       </div>
 
       <GetInTouchModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
