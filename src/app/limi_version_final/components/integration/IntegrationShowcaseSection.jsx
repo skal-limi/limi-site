@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { renderBrandLogo } from "./brandLogos";
+import Button from '../../../components/ui/Button';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -110,25 +111,25 @@ export default function IntegrationShowcaseSection() {
         duration: 0.8,
         ease: "power3.out"
       })
-      // Then animate content
-      .to(headingRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: "power3.out"
-      }, "-=0.4")
-      .to(paragraphRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power3.out"
-      }, "-=0.3")
-      .to(ctaRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "back.out(1.7)"
-      }, "-=0.2");
+        // Then animate content
+        .to(headingRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out"
+        }, "-=0.4")
+        .to(paragraphRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power3.out"
+        }, "-=0.3")
+        .to(ctaRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "back.out(1.7)"
+        }, "-=0.2");
 
       // Create infinite carousel animations for each column
       columnRefs.current.forEach((column, index) => {
@@ -136,7 +137,7 @@ export default function IntegrationShowcaseSection() {
           const items = column.children;
           const itemHeight = 116; // 96px icon + 20px gap
           const totalHeight = itemHeight * 10; // 10 items per column
-          
+
           // Different speeds for each column for visual variety
           const speeds = [25, 30, 28, 32]; // seconds per cycle
           const duration = speeds[index];
@@ -163,27 +164,27 @@ export default function IntegrationShowcaseSection() {
   }, []);
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       className="relative pt-24 pb-20"
       style={{
         backgroundColor: "#000000",
         fontFamily: "'Poppins', ui-sans-serif, system-ui",
         color: "#EAEAEA",
-     }}
+      }}
     >
       {/* Container */}
-      <div 
+      <div
         className="mx-auto max-w-7xl grid items-center px-4"
         style={{
-         
+
           gridTemplateColumns: "minmax(0, 1fr)",
           gap: "clamp(32px, 6vw, 96px)"
         }}
         data-layout="mobile"
       >
         {/* Left Panel - Icons Carousel */}
-        <div 
+        <div
           ref={iconsPanelRef}
           className="relative overflow-hidden"
           style={{
@@ -197,7 +198,7 @@ export default function IntegrationShowcaseSection() {
           }}
         >
           {/* Grid Overlay */}
-          <div 
+          <div
             className="absolute inset-0 pointer-events-none"
             style={{
               backgroundImage: `
@@ -207,32 +208,32 @@ export default function IntegrationShowcaseSection() {
               backgroundSize: "20px 20px"
             }}
           />
-          
+
           {/* Fade overlays for smooth edges */}
-          <div 
+          <div
             className="absolute top-0 left-0 right-0 pointer-events-none z-20"
             style={{
               height: "80px",
               background: "linear-gradient(to bottom, rgba(0,0,0,0.8), transparent)"
             }}
           />
-          <div 
+          <div
             className="absolute bottom-0 left-0 right-0 pointer-events-none z-20"
             style={{
               height: "80px",
               background: "linear-gradient(to top, rgba(0,0,0,0.8), transparent)"
             }}
           />
-          
+
           {/* 4 Column Carousel Grid */}
-          <div 
+          <div
             className="relative z-10 grid h-full grid-cols-3 md:grid-cols-4"
             style={{
               gap: "20px"
             }}
           >
             {columns.map((columnIcons, columnIndex) => (
-              <div 
+              <div
                 key={columnIndex}
                 className="relative overflow-hidden"
                 style={{ height: "100%" }}
@@ -248,7 +249,7 @@ export default function IntegrationShowcaseSection() {
                 >
                   {/* Render icons twice for seamless loop */}
                   {[...columnIcons, ...columnIcons].map((integration, iconIndex) => (
-                    <div 
+                    <div
                       key={`${columnIndex}-${iconIndex}`}
                       className="flex-shrink-0"
                       style={{
@@ -256,7 +257,7 @@ export default function IntegrationShowcaseSection() {
                         height: "96px"
                       }}
                     >
-                      <div 
+                      <div
                         className="flex items-center justify-center"
                         style={{
                           width: "100%",
@@ -279,11 +280,11 @@ export default function IntegrationShowcaseSection() {
         </div>
 
         {/* Right Content */}
-        <div 
+        <div
           className="max-w-none w-full"
         >
           {/* Heading */}
-          <h2 
+          <h2
             ref={headingRef}
             className="font-bold mb-4"
             style={{
@@ -297,7 +298,7 @@ export default function IntegrationShowcaseSection() {
           </h2>
 
           {/* Paragraph */}
-          <p 
+          <p
             ref={paragraphRef}
             className="mb-8"
             style={{
@@ -312,38 +313,26 @@ export default function IntegrationShowcaseSection() {
 
           {/* CTA Button */}
           <div ref={ctaRef}>
-            <button 
-              className="inline-flex items-center font-semibold border transition-all duration-150 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-[#0B0B0B]"
-              style={{
-                gap: "10px",
-                padding: "14px 22px",
-                borderRadius: "999px",
-                backgroundColor: "#54BA73",
-                color: "#0A0F0A",
-                borderColor: "rgba(0,0,0,0.15)",
-                boxShadow: "0 6px 22px rgba(84,186,115,0.35)"
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.backgroundColor = "#4AAC69";
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.backgroundColor = "#54BA73";
-              }}
-            >
-              <span>Book a Demo</span>
-              <svg 
-                width="16" 
-                height="16" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="2" 
-                strokeLinecap="round" 
-                strokeLinejoin="round"
+      
+              <Button
+                type="button"
+                variant="green"
               >
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </button>
+                <span className="text-lg mr-2 font-medium">Book a Demo</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </Button>
+
           </div>
         </div>
       </div>

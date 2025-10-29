@@ -4,6 +4,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
+import Button from '../../components/ui/Button';
 
 const GetInTouchModal = ({ isOpen, onClose }) => {
   const [email, setEmail] = useState("");
@@ -155,12 +156,13 @@ const FutureSection = () => {
         <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
           We&apos;re building the future of AI — and we can&apos;t wait for you to experience it.
         </p>
-        <button
+        <Button
+          type="button"
+          variant="secondary"
           onClick={() => setIsModalOpen(true)}
-          className="bg-white text-black px-8 py-3 rounded-full font-medium hover:bg-gray-200 transition-colors cursor-pointer"
         >
           Get in Touch
-        </button>
+        </Button>
       </div>
 
       <GetInTouchModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

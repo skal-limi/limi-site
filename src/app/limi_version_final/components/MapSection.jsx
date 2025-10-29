@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import Button from '../../components/ui/Button';
 
 const locations = [
   { 
@@ -67,10 +68,10 @@ const MapSection = () => {
             <p className="text-xl text-gray-300 max-w-md">
               We're installing Limi AI across early partner properties. Watch for upcoming launches and reach out to join our first deployments.
             </p>
-            <button className="group bg-white rounded-full px-6 py-2 flex items-center gap-2 text-black hover:text-gray-300 transition-colors">
+            <Button as="a" href="#learn-more" variant="secondary" className="group flex items-center gap-2">
               <span className="text-lg font-medium">Learn More</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>

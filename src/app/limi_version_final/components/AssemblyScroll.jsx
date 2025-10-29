@@ -1,57 +1,141 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HiCube, HiOutlineWifi, HiLightningBolt, HiCog } from 'react-icons/hi';
 import { HiOutlineLightBulb, HiHome, HiDesktopComputer } from "react-icons/hi";
+
+gsap.registerPlugin(ScrollTrigger);
+
 const AssemblyScroll = () => {
   const containerRef = useRef(null);
+  const headerRef = useRef(null);
+  const titleRef = useRef(null);
+  const descRef = useRef(null);
+  const card1Ref = useRef(null);
+  const card2Ref = useRef(null);
+  const card3Ref = useRef(null);
+  const card4Ref = useRef(null);
   const [mounted, setMounted] = useState(false);
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
-const steps = [
-  {
-    id: 1,
-    title: 'Ceiling',
-    description: 'Install the ceiling base and connect the main modules for full spatial coverage and ambient control.',
-    icon: HiCube,
-    color: '#19b576',
-    image: '/light-images/light-ceiling.png',
-    size: 'large' // Takes 2 columns
-  },
-  {
-    id: 2,
-    title: 'Wall',
-    description: 'Mount the wall unit securely to enhance your ambient lighting experience and add vertical illumination dynamics.',
-    icon: HiOutlineLightBulb,
-    color: '#19b576',
-    image: '/light-images/light-wall.png',
-    size: 'medium' // Takes 1 column
-  },
-  {
-    id: 3,
-    title: 'Floor',
-    description: 'Position the floor lamp or standing unit to complement the lighting environment and balance spatial tone.',
-    icon: HiHome,
-    color: '#19b576',
-    image: '/light-images/light-floor.png',
-    size: 'medium' // Takes 1 column
-  },
-  {
-    id: 4,
-    title: 'Table',
-    description: 'Place the table lamp for focused ambient lighting — perfect for workspaces or mood enhancement zones.',
-    icon: HiDesktopComputer,
-    color: '#19b576',
-    image: '/light-images/light-table.jpg',
-    size: 'large' // Takes 2 columns
-  }
-];
-  
+  const steps = [
+    {
+      id: 1,
+      title: 'Ceiling',
+      description: 'Install the ceiling base and connect the main modules for full spatial coverage and ambient control.',
+      icon: HiCube,
+      color: '#19b576',
+      image: '/light-images/light-ceiling.png',
+      size: 'large' // Takes 2 columns
+    },
+    {
+      id: 2,
+      title: 'Wall',
+      description: 'Mount the wall unit securely to enhance your ambient lighting experience and add vertical illumination dynamics.',
+      icon: HiOutlineLightBulb,
+      color: '#19b576',
+      image: '/light-images/light-wall.png',
+      size: 'medium' // Takes 1 column
+    },
+    {
+      id: 3,
+      title: 'Floor',
+      description: 'Position the floor lamp or standing unit to complement the lighting environment and balance spatial tone.',
+      icon: HiHome,
+      color: '#19b576',
+      image: '/light-images/light-floor.png',
+      size: 'medium' // Takes 1 column
+    },
+    {
+      id: 4,
+      title: 'Table',
+      description: 'Place the table lamp for focused ambient lighting — perfect for workspaces or mood enhancement zones.',
+      icon: HiDesktopComputer,
+      color: '#19b576',
+      image: '/light-images/light-table.jpg',
+      size: 'large' // Takes 2 columns
+    }
+  ];
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    const ctx = gsap.context(() => {
+      // Animate header
+      gsap.from(headerRef.current, {
+        opacity: 0,
+        y: 20,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: headerRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none"
+        }
+      });
+
+      // Animate title
+      gsap.from(titleRef.current, {
+        opacity: 0,
+        y: 20,
+        duration: 0.6,
+        delay: 0.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: titleRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none"
+        }
+      });
+
+      // Animate description
+      gsap.from(descRef.current, {
+        opacity: 0,
+        y: 15,
+        duration: 0.6,
+        delay: 0.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: descRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none"
+        }
+      });
+
+      // Animate cards
+      [card1Ref, card2Ref, card3Ref, card4Ref].forEach((ref, index) => {
+        if (ref.current) {
+          gsap.from(ref.current, {
+            opacity: 0,
+            y: 30,
+            duration: 0.6,
+            delay: index * 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: ref.current,
+              start: "top 85%",
+              toggleActions: "play none none none"
+            }
+          });
+
+          // Add hover effect
+          ref.current.addEventListener('mouseenter', () => {
+            gsap.to(ref.current, { scale: 1.02, duration: 0.3, ease: "power2.out" });
+          });
+          ref.current.addEventListener('mouseleave', () => {
+            gsap.to(ref.current, { scale: 1, duration: 0.3, ease: "power2.out" });
+          });
+        }
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [mounted]);
 
   if (!mounted) return null;
 
@@ -62,47 +146,24 @@ const steps = [
     >
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
-        <motion.div 
-          className="text-center mb-6"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          viewport={{ once: true, margin: "-50px" }}
-        >
+        <div ref={headerRef} className="text-center mb-6">
           <div className="relative inline-block">
-            <motion.h2 
-              className="text-4xl md:text-5xl font-bold text-white mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-              viewport={{ once: true, margin: "-50px" }}
-            >
-           Modular Intelligence for Every Surface </motion.h2>
-
-       
+            <h2 ref={titleRef} className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Modular Intelligence for Every Surface
+            </h2>
           </div>
-          <motion.p 
-            className="text-lg text-white max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            viewport={{ once: true, margin: "-50px" }}
-          >
-           The same modules power every surface — Ceiling, Wall, Floor, Table — connected through the Universal Port.
-          </motion.p>
-        </motion.div>
+          <p ref={descRef} className="text-lg text-white max-w-2xl mx-auto">
+            The same modules power every surface — Ceiling, Wall, Floor, Table — connected through the Universal Port.
+          </p>
+        </div>
 
         {/* Bento Grid Layout */}
         <div className="space-y-6">
           {/* First Row - Ceiling and Floor */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <motion.div 
+            <div 
+              ref={card1Ref}
               className="relative rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer h-[26rem] md:h-[32rem]"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              viewport={{ once: true, margin: "-100px" }}
-              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
             >
               {/* Image Background */}
               <div className="absolute inset-0">
@@ -137,15 +198,11 @@ const steps = [
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div 
+            <div 
+              ref={card2Ref}
               className="relative rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer h-[26rem] md:h-[32rem]"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-              viewport={{ once: true, margin: "-100px" }}
-              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
             >
               {/* Image Background */}
               <div className="absolute inset-0">
@@ -180,18 +237,14 @@ const steps = [
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Second Row - Wall and Table */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <motion.div 
+            <div 
+              ref={card3Ref}
               className="relative rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer h-96 md:h-[28rem]"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              viewport={{ once: true, margin: "-100px" }}
-              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
             >
               {/* Image Background */}
               <div className="absolute inset-0">
@@ -226,15 +279,11 @@ const steps = [
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div 
+            <div 
+              ref={card4Ref}
               className="relative rounded-2xl overflow-hidden transition-all duration-300 group cursor-pointer h-96 md:h-[28rem]"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-              viewport={{ once: true, margin: "-100px" }}
-              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
             >
               {/* Image Background */}
               <div className="absolute inset-0">
@@ -269,7 +318,7 @@ const steps = [
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

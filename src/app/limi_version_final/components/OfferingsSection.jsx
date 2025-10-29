@@ -34,7 +34,7 @@ const OfferingsSection = () => {
       id: 1,
       title: 'Ball System',
       description: 'Compact architectural node.',
-      image: '/base-images/base-ball.png'
+      image: '/engines/engine-ball.jpg'
     },
     {
       id: 2,
@@ -50,9 +50,9 @@ const OfferingsSection = () => {
     },
     {
       id: 4,
-      title: 'Table Base',
+      title: 'Chandelier',
       description: 'Portable surface-level intelligence.',
-      image: '/base-images/base-table.jpg'
+      image: '/engines/engine-chandelier.jpg'
     }
   ];
 

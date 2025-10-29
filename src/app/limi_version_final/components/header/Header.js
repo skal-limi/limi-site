@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Link as ScrollLink } from "react-scroll";
 import Link from "next/link";
+import Button from "../../../components/ui/Button";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -68,14 +69,16 @@ export default function Header() {
         {/* Right Section - CTA Button & Mobile Menu */}
         <div className="flex items-center gap-4 flex-shrink-0">
           {/* CTA Button (Desktop Only) */}
-          <a
+          <Button
+            as="a"
             href="https://www.limilighting.com/configurator"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:block px-8 py-3 bg-white text-black font-medium rounded-full hover:bg-gray-100 transition-colors duration-300"
+            variant="secondary"
+            className="hidden md:block"
           >
             Try Our Configurator
-          </a>
+          </Button>
 
           {/* Mobile Menu Button */}
           <button
@@ -134,20 +137,24 @@ export default function Header() {
           </ScrollLink>
         ))}
         {/* Mobile CTA Button */}
-        <a
+        <Button
+          as="a"
           href="https://www.limilighting.com/configurator"
           target="_blank"
           rel="noopener noreferrer"
-          className="block bg-white text-black font-semibold text-center py-3.5 px-6 rounded-full mt-4 transition-all duration-300 hover:bg-gray-100"
+          variant="secondary"
+          className="block font-semibold text-center mt-4"
         >
           Try Our Configurator
-        </a>
-        <Link
+        </Button>
+        <Button
+          as="a"
           href="#demo"
-          className="block bg-[#54BA73] text-white font-semibold text-center py-3.5 px-6 rounded-md mt-4 transition-all duration-300 hover:bg-green-[#54BA73]"
+          variant="primary"
+          className="block bg-[#54BA73] text-white font-semibold text-center mt-4 hover:bg-green-600"
         >
           Request a Demo
-        </Link>
+        </Button>
       </div>
     </header>
   );

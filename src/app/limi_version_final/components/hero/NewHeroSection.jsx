@@ -96,7 +96,7 @@ export default function NewHeroSection() {
       />
       
       {/* Content container */}
-      <div className="relative max-w-7xl mx-auto w-full text-left z-10">
+      <div className="relative max-w-7xl mx-auto w-full text-center z-10">
         <h1 
           ref={headingRef} 
           className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight mb-4 sm:mb-5 md:mb-6 text-white"
@@ -113,20 +113,19 @@ export default function NewHeroSection() {
         
         <p 
           ref={paragraph1Ref} 
-          className="text-sm xs:text-base sm:text-lg md:text-2xl leading-relaxed text-white mb-6 sm:mb-8 md:mb-10 font-medium"
+          className="text-sm text-center xs:text-base sm:text-lg md:text-2xl leading-relaxed text-white mb-6 sm:mb-8 md:mb-10 font-medium"
           style={{ 
             fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
             fontSize: "clamp(1rem, 3.5vw, 1.5rem)",
             lineHeight: "clamp(1.6, 1.7, 1.8)",
-            maxWidth: "clamp(18rem, 85vw, 50rem)"
-          }}
+            }}
         >
           LIMI AI is already reshaping how spaces think and serve people.
         </p>
         
         <div 
           ref={paragraph2Ref} 
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto"
         >
           {[
             {
@@ -150,7 +149,7 @@ export default function NewHeroSection() {
               description: 'Effortless comfort without apps or screens.'
             }
           ].map((item, index) => (
-            <div key={index} className="bg-white/5 backdrop-blur-sm p-4 sm:p-5 rounded-lg border border-white/10 hover:border-[#50C878]/50 transition-all duration-300">
+            <div key={index} className="bg-white/5 p-4 sm:p-5 cursor-pointer rounded-lg border border-white/10 hover:border-[#50C878]/50 transition-all duration-300">
               <h3 className="text-[#50C878] font-semibold text-lg mb-2">{item.title}</h3>
               <p className="text-white/90 text-sm sm:text-base">{item.description}</p>
             </div>

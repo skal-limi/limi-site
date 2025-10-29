@@ -2,6 +2,8 @@
 
 import React, { useRef, useEffect } from "react";
 import { gsap } from "../../lib/gsapConfig";
+import Button from "../../../components/ui/Button";
+import { Link as ScrollLink } from "react-scroll";
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -73,18 +75,16 @@ const VideoHeroSection = () => {
         </p>
         
         <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
-          <a
-            href="#platform"
-            className="px-8 py-3 bg-white text-black font-medium rounded-full hover:bg-gray-100 transition-colors duration-300"
-          >
-            Explore the Platform
-          </a>
-          <a
-            href="#contact"
-            className="px-8 py-3 border-2 border-white text-white font-medium rounded-full hover:bg-white/10 transition-colors duration-300"
-          >
-            Contact Us
-          </a>
+          <ScrollLink to="platform" smooth={false} spy={true} duration={400} offset={-100}>
+            <Button as="span" variant="secondary">
+              Explore the Platform
+            </Button>
+          </ScrollLink>
+          <ScrollLink to="contact" smooth={false} spy={true} duration={400} offset={-110}>
+            <Button as="span" variant="outline" className="border-white text-white hover:bg-white/10">
+              Contact Us
+            </Button>
+          </ScrollLink>
         </div>
       </div>
     </section>
