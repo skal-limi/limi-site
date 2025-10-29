@@ -31,7 +31,8 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/limi-logo.svg', type: 'image/svg+xml' },
+      { url: '/limi-logo.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: dark)' },
+      { url: '/limi-logo-black.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: light)' },
     ],
     apple: '/apple-touch-icon.png',
   },
@@ -44,6 +45,14 @@ export default function RootLayout({ children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <script dangerouslySetInnerHTML={{
           __html: `
+            // Function to update favicon based on theme
+            function updateFavicon(isDark) {
+              const favicon = document.querySelector('link[rel="icon"]');
+              if (favicon) {
+                favicon.href = isDark ? '/limi-logo.svg' : '/limi-logo-black.svg';
+              }
+            }
+
             // Check for saved theme preference or use system preference
             const savedTheme = localStorage.getItem('theme');
             const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -52,22 +61,34 @@ export default function RootLayout({ children }) {
             if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
               document.documentElement.classList.add('dark');
               document.documentElement.style.colorScheme = 'dark';
+              updateFavicon(true);
             } else {
               document.documentElement.classList.remove('dark');
               document.documentElement.style.colorScheme = 'light';
+              updateFavicon(false);
             }
             
             // Listen for system theme changes
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+            function handleSystemThemeChange(e) {
               if (!localStorage.getItem('theme')) {
-                if (e.matches) {
+                const isDark = e.matches;
+                if (isDark) {
                   document.documentElement.classList.add('dark');
                   document.documentElement.style.colorScheme = 'dark';
                 } else {
                   document.documentElement.classList.remove('dark');
                   document.documentElement.style.colorScheme = 'light';
                 }
+                updateFavicon(isDark);
               }
+            }
+            
+            mediaQuery.addEventListener('change', handleSystemThemeChange);
+            
+            // Cleanup event listener on component unmount
+            window.addEventListener('beforeunload', () => {
+              mediaQuery.removeEventListener('change', handleSystemThemeChange);
             });
           `,
         }} />
