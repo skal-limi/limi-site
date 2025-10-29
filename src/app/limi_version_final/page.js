@@ -299,7 +299,9 @@ export default function LimiVersionFinalPage() {
 
         <main className="transition-opacity duration-300 opacity-100">
           {/* Video Hero Section */}
-          <VideoHeroSection />
+          <div id="about">
+            <VideoHeroSection />
+          </div>
           
           {/* Transform Section */}
           {/* <TransformHeroSection /> */}
@@ -307,12 +309,16 @@ export default function LimiVersionFinalPage() {
           {/* Problem Section */}
           {/* <HeroInfoSection /> */}
           <KhalahHeroSection />
-          <ModularHeroSection />
+          <div id="technology">
+            <ModularHeroSection />
+          </div>
                {/*  Section 5*/}
           <MobileAppSection />
 
           {/* Integration Showcase Section - Seamlessly connect with your favorite tools */}
-          <IntegrationShowcaseSection />
+          <div id="integration">
+            <IntegrationShowcaseSection />
+          </div>
 
           {/* Modular Intelligence Section */}
           <AssemblyScroll/>
@@ -326,9 +332,13 @@ export default function LimiVersionFinalPage() {
           <PrinciplesSection />
            <LightSection />
            <MapSection />
-           <OfferingsSection />
+           <div id="modules">
+            <OfferingsSection />
+          </div>
                  {/* Section 10 */}
-          <BentoFeaturesSection />
+          <div id="features">
+            <BentoFeaturesSection />
+          </div>
             {/*  Ecosystem Section */}
           <TM01ShowcaseSection />
            {/* Sticky Images Section - Wrapper for 3 scrolls */}
@@ -347,7 +357,9 @@ export default function LimiVersionFinalPage() {
     
           {/* Section 11 */}
           {/* <MainHeroSection /> */}
-           <FutureSection />
+           <div id="contact">
+            <FutureSection />
+          </div>
 
         </main>
 

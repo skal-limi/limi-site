@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { Link as ScrollLink } from "react-scroll";
 import Link from "next/link";
 
 export default function Header() {
@@ -8,11 +9,12 @@ export default function Header() {
   const [activeLink, setActiveLink] = useState("About");
 
   const navLinks = [
-    { label: "About", href: "#hero-info" },
-    { label: "Technology", href: "#reimagine" },
-    { label: "Modules", href: "#mobile-app" },
-    { label: "Process", href: "#process" },
-    { label: "Contact", href: "#footer" },
+    { label: "About", to: "about", offset: -100 },
+    { label: "Technology", to: "technology", offset: 0 },
+    { label: "Integration", to: "integration", offset: -80 },
+    { label: "Modules", to: "modules", offset: 0 },
+    { label: "Features", to: "features", offset: -40 },
+    { label: "Contact", to: "contact", offset: -110 },
   ];
 
   const toggleMenu = () => {
@@ -37,18 +39,29 @@ export default function Header() {
         {/* Center Section - Navigation Links (Desktop) */}
         <nav className="hidden md:flex items-center space-x-8">
           {navLinks.map((link) => (
-            <Link
+            <ScrollLink
               key={link.label}
-              href={link.href}
-              className={`text-sm font-medium transition-all duration-300 py-2 ${
+              to={link.to}
+              smooth={false}
+              spy={true}
+              duration={400}
+              offset={link.offset}
+              className={`cursor-pointer text-sm font-medium transition-all duration-300 py-2 ${
                 activeLink === link.label
                   ? "text-white font-semibold"
                   : "text-white/80 hover:text-white"
               }`}
-              onClick={() => handleLinkClick(link.label)}
+              onClick={() => {
+                handleLinkClick(link.label);
+                const target = document.getElementById(link.to);
+                if (target && window.lenis) {
+                  window.lenis.scrollTo(target, { offset: link.offset || 0, duration: 0.6 });
+                }
+              }}
+              activeClass="text-white font-semibold"
             >
               {link.label}
-            </Link>
+            </ScrollLink>
           ))}
         </nav>
 
@@ -96,18 +109,29 @@ export default function Header() {
         }`}
       >
         {navLinks.map((link) => (
-          <Link
+          <ScrollLink
             key={link.label}
-            href={link.href}
-            className={`block text-base font-medium py-3 border-b border-gray-100 transition-all duration-300 ${
+            to={link.to}
+            smooth={false}
+            spy={true}
+            duration={600}
+            offset={link.offset}
+            className={`cursor-pointer block text-base font-medium py-3 border-b border-gray-100 transition-all duration-300 ${
               activeLink === link.label
                 ? "text-white font-semibold"
                 : "text-white/80 hover:text-white"
             }`}
-            onClick={() => handleLinkClick(link.label)}
+            onClick={() => {
+              handleLinkClick(link.label);
+              const target = document.getElementById(link.to);
+              if (target && window.lenis) {
+                window.lenis.scrollTo(target, { offset: link.offset || 0, duration: 0.6 });
+              }
+            }}
+            activeClass="text-white font-semibold"
           >
             {link.label}
-          </Link>
+          </ScrollLink>
         ))}
         {/* Mobile CTA Button */}
         <a
