@@ -62,7 +62,7 @@ export default function Header() {
         </div>
 
         {/* Center Section - Navigation Links (Desktop) */}
-        <nav className="hidden md:flex items-center space-x-8">
+        <nav className="hidden lg:flex items-center space-x-8">
           {navLinks.map((link) => (
             <ScrollLink
               key={link.label}
@@ -98,14 +98,14 @@ export default function Header() {
         {/* Right Section - CTA Button & Mobile Menu */}
         <div className="flex items-center gap-4 flex-shrink-0">
           {/* CTA Button (Desktop Only) */}
-          <div className="hidden md:flex">
+          <div className="hidden lg:flex">
             <Button
               as="a"
               href="https://www.limilighting.com/configurator"
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"
-              className="hidden md:inline-flex"
+              className="hidden lg:inline-flex"
             >
               Try Our Configurator
             </Button>
@@ -113,7 +113,7 @@ export default function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden flex flex-col justify-center w-6 h-6 bg-transparent border-none cursor-pointer p-0 space-y-1"
+            className="lg:hidden flex flex-col justify-center w-6 h-6 bg-transparent border-none cursor-pointer p-0 space-y-1"
             onClick={toggleMenu}
             aria-label="Toggle menu"
           >
@@ -138,7 +138,7 @@ export default function Header() {
 
       {/* Mobile Navigation Menu */}
       <div
-        className={`md:hidden bg-black/90 backdrop-blur-md border-t border-white/20 px-6 py-4 space-y-4 ${
+        className={`lg:hidden bg-black/90 backdrop-blur-md border-t border-white/20 px-6 py-4 space-y-4 ${
           isMenuOpen ? "block" : "hidden"
         }`}
       >
