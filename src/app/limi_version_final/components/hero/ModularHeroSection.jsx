@@ -15,7 +15,6 @@ export default function ModularHeroSection() {
   const paragraph1Ref = useRef(null);
   const paragraph2Ref = useRef(null);
   const videoRef = useRef(null);
-  const videoSrc = "/limiFinal/hub-mobile-new.mp4";
   const stepsRef = useRef([]);
   const videoContainerRef = useRef(null);
 
@@ -199,17 +198,27 @@ export default function ModularHeroSection() {
         {/* Centered Video Section */}
         <div
           ref={videoRef}
-          className="relative px-4 bg-black flex items-center justify-center overflow-hidden w-[100vw] h-[5vh] min-h-[180px] max-h-[300px] lg:w-full lg:h-[60vh] lg:min-h-[400px] lg:max-h-[600px]"
+          className="relative px-4 bg-black flex items-center justify-center overflow-hidden w-full min-h-[180px] max-h-[300px] lg:h-[60vh] lg:min-h-[400px] lg:max-h-[600px]"
         >
-          <div className="relative w-full h-full flex items-center justify-center max-w-[1800px] mx-auto">
+          <div className="relative w-full h-full flex items-center justify-center">
             <video
               autoPlay
               loop
               muted
               playsInline
-              className="w-full h-full" style={{maxWidth: '100%', maxHeight: '100%'}}
+              className="w-full h-full" 
+              style={{maxWidth: '100%', maxHeight: '100%'}}
             >
-              <source src={videoSrc} type="video/mp4" />
+              <source 
+                src="/limiFinal/mob-3label.m4v" 
+                type="video/mp4" 
+                media="(max-width: 767px)" 
+              />
+              <source 
+                src="/limiFinal/hub-mobile-new.mp4" 
+                type="video/mp4"
+                media="(min-width: 768px)"
+              />
               Your browser does not support the video tag.
             </video>
           </div>
