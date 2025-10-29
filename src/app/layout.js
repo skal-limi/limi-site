@@ -46,17 +46,17 @@ export default function RootLayout({ children }) {
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://limi-ai.vercel.app/" />
+        <meta property="og:url" content="https://limiai.co/" />
         <meta property="og:title" content="LIMI AI - The Ambient AI Infrastructure for Your Space" />
         <meta property="og:description" content="LIMI AI embeds a conversation-first intelligence across your ceiling, walls, floors, and tables — invisible by design, intelligent by nature." />
-        <meta property="og:image" content="https://limi-ai.vercel.app/limi-logo.png" />
+        <meta property="og:image" content="https://limiai.co/limi-logo.png" />
         
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://limi-ai.vercel.app/" />
+        <meta property="twitter:url" content="https://limiai.co/" />
         <meta property="twitter:title" content="LIMI AI - The Ambient AI Infrastructure for Your Space" />
         <meta property="twitter:description" content="LIMI AI embeds a conversation-first intelligence across your ceiling, walls, floors, and tables — invisible by design, intelligent by nature." />
-        <meta property="twitter:image" content="https://limi-ai.vercel.app/limi-logo.png" />
+        <meta property="twitter:image" content="https://limiai.co/limi-logo.png" />
         
         {/* Favicon for social media */}
         <link rel="icon" type="image/png" href="/limi-logo.png" />
