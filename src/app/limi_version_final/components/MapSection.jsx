@@ -39,7 +39,7 @@ const MapSection = () => {
   return (
     <section className="w-full bg-black text-white sm:py-20 py-20">
       {/* Content Section */}
-      <div className="max-w-7xl mx-auto px-4 mb-0 sm:mb-2">
+      <div className="px-6 sm:px-12 lg:px-20 xl:px-32 mb-0 sm:mb-2">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* Left Side - Gradient Text */}
           <div className="space-y-1">

@@ -137,16 +137,8 @@ const LightSection = () => {
 
   return (
     <section ref={sectionRef} className="w-full  relative bg-white light-section-white">
-       <div ref={iconRef} className="absolute bottom-4 right-4 w-[5rem] h-[5rem] md:w-[8rem] md:h-[8rem] lg:w-[10rem] lg:h-[10rem]">
-  <Image
-    src="/limiFinal/light-section-icon.png"
-    alt=""
-    width={240}
-    height={240}
-    className="object-contain w-full h-full"
-  />
-</div>
-      <div className="mx-auto max-w-7xl px-4 h-full">
+       
+      <div className="px-6 sm:px-12 lg:px-20 xl:px-32 h-full">
 
         <div className="flex flex-col lg:flex-row items-center h-full gap-20 py-20">
           {/* Left Side - Image */}

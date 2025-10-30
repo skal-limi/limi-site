@@ -144,7 +144,7 @@ const AssemblyScroll = () => {
       ref={containerRef}
       className="relative pb-20 pt-24 bg-[#0E0E0D] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="px-6 sm:px-12 lg:px-20 xl:px-32">
         {/* Section Header */}
         <div ref={headerRef} className="text-center mb-6">
           <div className="relative inline-block">
