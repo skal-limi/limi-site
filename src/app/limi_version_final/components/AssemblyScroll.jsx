@@ -36,7 +36,7 @@ const AssemblyScroll = () => {
       icon: HiOutlineLightBulb,
       color: '#19b576',
       image: '/light-images/light-wall.png',
-      size: 'medium' // Takes 1 column
+      size: 'medium' // Takes 1 col
     },
     {
       id: 3,
