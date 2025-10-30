@@ -3,7 +3,6 @@
 
 import React, { useRef, useEffect } from 'react';
 import Image from 'next/image';
-import { Player } from '@lottiefiles/react-lottie-player';
 
 const BentoNewSection = () => {
   return (
