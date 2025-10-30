@@ -72,9 +72,9 @@ export default function ComplexCarousel() {
   const progressPercentage = Math.round(progress * 100);
 
   // Pixel-based animation only (no inline translateX%)
-  const animateToIndex = useCallback((targetIndex, { duration = 0.2 } = {}) => {
-    if (!trackRef.current) return;
-
+  const animateToIndex = useCallback((targetIndex, { duration = 0.6 } = {}) => {
+    if (!trackRef.current || isAnimating) return;
+    
     const firstChild = trackRef.current.children[0];
     if (!firstChild) return;
 
@@ -82,30 +82,61 @@ export default function ComplexCarousel() {
     const gap = 24; // gap-6
     const offset = targetIndex * (cardWidth + gap) * -1;
 
+    // Kill any existing animations on this element
     gsap.killTweensOf(trackRef.current);
+    
+    // Set initial state
+    gsap.set(trackRef.current, { willChange: 'transform' });
+    
+    // Start animation
     setIsAnimating(true);
+    
     gsap.to(trackRef.current, {
       x: offset,
       duration,
-      ease: 'power2.out',
-      onComplete: () => setIsAnimating(false),
+      ease: 'sine.inOut',
+      overwrite: 'auto',
+      onStart: () => {
+        // Disable pointer events during animation
+        trackRef.current.style.pointerEvents = 'none';
+      },
+      onComplete: () => {
+        // Re-enable pointer events and cleanup
+        trackRef.current.style.pointerEvents = 'auto';
+        gsap.set(trackRef.current, { clearProps: 'willChange' });
+        setIsAnimating(false);
+      }
     });
-  }, []);
+  }, [isAnimating]);
 
   const goToNext = useCallback((e) => {
     e?.preventDefault();
+    e?.stopPropagation();
     if (isAnimating || atEnd) return;
+    
+    // Calculate next index and update state in one go
     const nextIndex = Math.min(currentIndex + visibleCount, maxIndex);
     setCurrentIndex(nextIndex);
-    animateToIndex(nextIndex);
+    
+    // Use requestAnimationFrame to ensure state is updated before animation starts
+    requestAnimationFrame(() => {
+      animateToIndex(nextIndex);
+    });
   }, [isAnimating, atEnd, currentIndex, visibleCount, maxIndex, animateToIndex]);
 
   const goToPrev = useCallback((e) => {
     e?.preventDefault();
+    e?.stopPropagation();
     if (isAnimating || atStart) return;
-    const nextIndex = Math.max(currentIndex - visibleCount, 0);
-    setCurrentIndex(nextIndex);
-    animateToIndex(nextIndex);
+    
+    // Calculate previous index and update state in one go
+    const prevIndex = Math.max(currentIndex - visibleCount, 0);
+    setCurrentIndex(prevIndex);
+    
+    // Use requestAnimationFrame to ensure state is updated before animation starts
+    requestAnimationFrame(() => {
+      animateToIndex(prevIndex);
+    });
   }, [isAnimating, atStart, currentIndex, visibleCount, animateToIndex]);
 
   // Keyboard nav
@@ -118,7 +149,7 @@ export default function ComplexCarousel() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [goToNext, goToPrev]);
 
-  // When visibleCount changes (resize), clamp index and reposition without animation
+  // When visibleCount changes (resize), clamp index and reposition with smooth animation
   useEffect(() => {
     const clamped = Math.min(currentIndex, maxIndex);
     setCurrentIndex(clamped);
@@ -128,25 +159,27 @@ export default function ComplexCarousel() {
       const gap = 24;
       const offset = clamped * (cardWidth + gap) * -1;
       gsap.killTweensOf(trackRef.current);
-      gsap.set(trackRef.current, { x: offset });
+      gsap.to(trackRef.current, {
+        x: offset,
+        duration: 0.3,
+        ease: 'sine.out',
+        overwrite: 'auto'
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visibleCount, maxIndex]);
 
   return (
-    <section className="bg-white text-black py-12 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-white text-black py-12 sm:py-16 lg:py-20 w-full overflow-hidden">
+      <div className="w-full">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-8  px-6 sm:px-12 lg:px-24 xl:px-32">
           <h2
-            className="text-3xl sm:text-4xl font-bold leading-tight max-w-xl"
+            className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.5rem] lg:text-[4rem] font-bold leading-tight max-w-4xl"
             style={{ fontFamily: 'var(--font-amenti, Poppins, system-ui, sans-serif)' }}
           >
             Where It Changes Everything
-            <span className="block text-emerald-600">
-              LIMI AI is already reshaping how spaces think and serve people.
-            </span>
-          </h2>
+         </h2>
 
           <div className="flex gap-2 self-end">
             <button
@@ -182,19 +215,17 @@ export default function ComplexCarousel() {
         </div>
 
         {/* Carousel */}
-        <div ref={viewportRef} className="relative overflow-hidden">
+        <div ref={viewportRef} className="relative w-full overflow-x-visible">
           <div
             ref={trackRef}
-            className="flex gap-6 will-change-transform"
+            className="flex gap-6 will-change-transform w-max pl-6 sm:pl-12 lg:pl-24 xl:pl-32"
             // IMPORTANT: no inline transform here; GSAP controls x
           >
             {cards.map((card) => (
               <div
                 key={card.id}
-                className="flex-shrink-0 relative overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-2xl"
+                className="flex-shrink-0 relative overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 w-[280px] h-[350px] md:w-[360px] md:h-[450px] lg:w-[400px] rounded-lg lg:h-[450px]"
                 style={{
-                  width: '300px',
-                  height: '400px',
                   flex: '0 0 auto',
                 }}
               >
@@ -238,4 +269,4 @@ export default function ComplexCarousel() {
       </div>
     </section>
   );
-}
+};

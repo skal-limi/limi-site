@@ -85,6 +85,16 @@ const SupportedAppsSection = dynamic(
   { ssr: false }
 );
 
+const BentoNewSection = dynamic(
+  () => import("./components/BentoNewSection")
+    .then(mod => mod?.default || (() => <div className="min-h-screen bg-black" />))
+    .catch(() => () => <div className="min-h-screen bg-black" />),
+  { 
+    ssr: false, 
+    loading: () => <div className="min-h-screen bg-black" /> 
+  }
+);
+
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -398,11 +408,7 @@ export default function LimiVersionFinalPage() {
           <PrinciplesSection />
            <LightSection />
           
-          {/* Complex Carousel Section */}
-          {/* <div className="py-16 bg-white">
-            <ComplexCarousel />
-          </div> */}
-          
+      
           <MapSection />
           <div id="modules">
             <OfferingsSection />
@@ -411,7 +417,11 @@ export default function LimiVersionFinalPage() {
           <div id="features">
             <BentoFeaturesSection />
           </div>
-            {/*  Ecosystem Section */}
+          
+          {/* New Bento Section */}
+          {/* <BentoNewSection /> */}
+          
+          {/*  Ecosystem Section */}
           <TM01ShowcaseSection />
           {/* Sticky Images Section - Wrapper for 3 scrolls */}
           {/* <div className="relative hidden md:block" style={{ height: "400vh" }}>
@@ -425,10 +435,16 @@ export default function LimiVersionFinalPage() {
           {/* <Bento/> */}
 
           {/* Section 9 */}
-          <NewHeroSection />
+          {/* <NewHeroSection /> */}
 
           {/* Section 11 */}
           {/* <MainHeroSection /> */}
+
+              {/* Complex Carousel Section */}
+          {/* <div className="py-16 bg-white">
+            <ComplexCarousel />
+          </div> */}
+          
            <div id="contact">
             <FutureSection />
           </div>

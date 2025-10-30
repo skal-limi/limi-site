@@ -95,7 +95,7 @@ export default function TM01ShowcaseSection() {
   return (
     <section 
       ref={sectionRef} 
-      className="relative min-h-[80vh] sm:min-h-[85vh] md:min-h-[90vh] lg:min-h-screen  py-8 md:px-8 md:py-12 lg:px-32 lg:py-16 flex items-center"
+      className="relative  py-8 md:py-12 lg:py-16 xl:py-32 flex items-center"
       style={{
         backgroundColor: "#F3F4F5",
         color: "#ffffff"
@@ -111,7 +111,7 @@ export default function TM01ShowcaseSection() {
         quality={85}
         priority={false}
       />
-      <div className="relative z-10 w-full max-w-7xl px-4 mx-auto">
+      <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center h-full">
           {/* Left Column - Text Content */}
           <div className="flex flex-col justify-between h-full py-8">
