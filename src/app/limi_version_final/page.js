@@ -49,7 +49,6 @@ const FeaturesCarousel = dynamic(
     loading: () => <div className="h-screen bg-white animate-pulse" />,
   }
 );
-
 const ProcessHorizontalSlider = dynamic(
   () => import("./components/process/ProcessHorizontalSlider"),
   {
@@ -64,6 +63,13 @@ const SupportedAppsSection = dynamic(
 );
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+
+// Dynamic import for ComplexCarousel
+const ComplexCarousel = dynamic(
+  () => import("@/app/components/ComplexCarousel"),
+  { ssr: false, loading: () => <div className="h-screen bg-white" /> }
+);
+
 // Conditional import to avoid prerender issues
 // import PerformanceMonitor from
 
@@ -345,8 +351,14 @@ export default function LimiVersionFinalPage() {
           {/*  Section 4*/}
           <PrinciplesSection />
            <LightSection />
-           <MapSection />
-           <div id="modules">
+          
+          {/* Complex Carousel Section */}
+          {/* <div className="py-16 bg-white">
+            <ComplexCarousel />
+          </div> */}
+          
+          <MapSection />
+          <div id="modules">
             <OfferingsSection />
           </div>
                  {/* Section 10 */}
