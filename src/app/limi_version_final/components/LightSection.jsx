@@ -175,7 +175,7 @@ const LightSection = () => {
             fontFamily: "var(--font-amenti), serif",
           
             }} className="text-4xl sm:text-5xl text-center sm:text-left md:text-7xl font-bold text-gray-900 mb-8">
-              We're a Platform
+              We're a <span style={{color: '#10B981'}}>Platform</span>
             </h1>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

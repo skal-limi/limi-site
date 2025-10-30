@@ -46,26 +46,26 @@ const OfferingsSection = () => {
   const bottomCards = [
     {
       id: 1,
-      title: 'Ball System',
-      description: 'Compact architectural node.',
+      title: 'SL-B Series',
+      description: 'Soft sculpted spherical pendants for immersive ambience and cluster compositions. Works with all bases.',
       image: '/engines/engine-ball.jpg'
     },
     {
       id: 2,
-      title: 'Bar System',
-      description: 'Linear form factor for broad coverage.',
+      title: 'SL-T Series',
+      description: 'Ultra-slim linear fixtures for directional wash and task lighting. Versatile across all bases.',
       image: '/base-images/base-bar.png'
     },
     {
       id: 3,
-      title: 'Universal Base',
-      description: 'Plug-and-play socket for any module.',
+      title: 'Universal Port',
+      description: 'The core click-in power + data interface for every LIMI module.',
       image: '/base-images/base-universal-new.png'
     },
     {
       id: 4,
-      title: 'Chandelier',
-      description: 'Portable surface-level intelligence.',
+      title: 'Chandelier Series',
+      description: 'Pre-configured multi-pendant layouts for ceiling installations.',
       image: '/engines/engine-chandelier.jpg'
     }
   ];
@@ -195,7 +195,7 @@ const OfferingsSection = () => {
             </div>
           ))}
         </div>
-        <p ref={subheading2Ref} className='text-2xl font-bold mb-4'>Available Base Systems</p>
+        <p ref={subheading2Ref} className='text-2xl font-bold mb-4'>Design Families</p>
 
         {/* Bottom Row - Cards with Frosted Glass Effect */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -209,7 +209,7 @@ const OfferingsSection = () => {
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
-              <div className="absolute bottom-0 left-0 right-0 p-6 bg-black/40 backdrop-blur-sm h-[120px] flex flex-col justify-center">
+              <div className="absolute bottom-0 left-0 right-0 p-6 bg-black/40 backdrop-blur-sm h-[170px] flex flex-col">
                 <h3 className="text-2xl font-bold mb-2 text-white">{card.title}</h3>
                 <p className="text-gray-200">{card.description}</p>
               </div>
