@@ -145,7 +145,7 @@ export default function LimiVersionFinalPage() {
         syncTouch: false, // Disable for better performance
       });
 
-      // High-performance scroll handler with minimal operations
+      // High-performance scroll handle with minimal operations
       let scrollTicking = false;
       const handleScroll = (lenis) => {
         if (!lenis || !lenis.scroll) return;
