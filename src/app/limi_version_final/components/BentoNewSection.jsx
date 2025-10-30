@@ -67,7 +67,7 @@ const BentoNewSection = () => {
           </div>
         </div>
 
-        {/* Second Row - 3 equal columns */}
+        {/* Second Row - 3 eq columns */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 3 */}
           <div className="bg-[#111111] rounded-2xl p-6 hover:bg-[#1a1a1a] transition-all duration-300 overflow-hidden group h-full flex flex-col">
