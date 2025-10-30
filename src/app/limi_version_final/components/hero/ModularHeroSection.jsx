@@ -231,7 +231,7 @@ export default function ModularHeroSection() {
 >
   {/* H.264 - Most compatible format */}
   <source 
-    src="/limiFinal/hub-mobile-new-h264.mp4" 
+    src="/limiFinal/hub-mobile-new.mp4" 
     type="video/mp4" 
   />
   
@@ -243,7 +243,7 @@ export default function ModularHeroSection() {
   
   {/* Mobile-specific version */}
   <source 
-    src="/limiFinal/mob-3label-h264.mp4" 
+    src="/limiFinal/mob-3label.m4v" 
     type="video/mp4" 
     media="(max-width: 767px)" 
   />
