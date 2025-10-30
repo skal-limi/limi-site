@@ -49,7 +49,7 @@ export default function ModularHeroSection() {
         }
       });
 
-      // Animate first paragraph with word
+      // Animate first paragraph witgit 
       gsap.from(splitParagraph1.words, {
         opacity: 0,
         y: 20,
