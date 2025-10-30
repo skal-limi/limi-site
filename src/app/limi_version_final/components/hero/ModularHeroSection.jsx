@@ -206,13 +206,25 @@ export default function ModularHeroSection() {
               loop
               muted
               playsInline
+              webkit-playsinline="true"
               className="w-full h-full" 
-              style={{maxWidth: '100%', maxHeight: '100%'}}
+              style={{maxWidth: '100%', maxHeight: '100%', objectFit: 'contain'}}
+              preload="auto"
             >
               <source 
                 src="/limiFinal/mob-3label.m4v" 
-                type="video/mp4" 
-                media="(max-width: 767px)" 
+                type="video/mp4; codecs=hvc1"
+                media="(max-width: 767px)"
+              />
+              <source 
+                src="/limiFinal/mob-3label.mp4" 
+                type="video/mp4"
+                media="(max-width: 767px)"
+              />
+              <source 
+                src="/limiFinal/hub-mobile-new.mp4" 
+                type="video/mp4; codecs=hvc1"
+                media="(min-width: 768px)"
               />
               <source 
                 src="/limiFinal/hub-mobile-new.mp4" 
