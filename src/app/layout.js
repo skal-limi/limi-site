@@ -4,6 +4,9 @@ import "./globals.css";
 export const metadata = {
   title: "LIMI AI - The Ambient AI Infrastructure for Your Space",
   description: "LIMI AI embeds a conversation-first intelligence across your space",
+    icons: {
+    icon: '/limi-logo.svg', // or /icon.png,
+  },
 };
 
 const geist = Geist({
