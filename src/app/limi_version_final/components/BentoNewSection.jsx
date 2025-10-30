@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 const BentoNewSection = () => {
   return (
-    <section className="bg-black text-white pt-20 pb-20 ">
+    <section id="features" className="bg-black text-white pt-20 pb-20 ">
       {/* Header Part */}
       <div className="px-6 sm:px-12 lg:px-20 xl:px-32 mb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">

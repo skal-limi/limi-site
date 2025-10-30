@@ -441,7 +441,7 @@ export default function LimiVersionFinalPage() {
           {/* <MainHeroSection /> */}
 
               {/* Complex Carousel Section */}
-          <div className="py-16 bg-white">
+          <div className="py-16 bg-white light-section-white">
             <ComplexCarousel />
           </div>
           

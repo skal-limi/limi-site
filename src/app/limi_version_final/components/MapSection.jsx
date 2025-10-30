@@ -1,9 +1,16 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import Button from '../../components/ui/Button';
+import dynamic from 'next/dynamic';
+
+// Dynamically import the modal to avoid SSR issues
+const GetInTouchModal = dynamic(
+  () => import('./FutureSection').then(mod => mod.GetInTouchModal),
+  { ssr: false }
+);
 
 const locations = [
   { 
@@ -36,6 +43,7 @@ const locations = [
 ];
 
 const MapSection = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <section className="w-full bg-black text-white sm:py-20 py-20">
       {/* Content Section */}
@@ -68,7 +76,12 @@ const MapSection = () => {
             <p className="text-xl text-gray-300 max-w-md">
               We're installing Limi AI across early partner properties. Watch for upcoming launches and reach out to join our first deployments.
             </p>
-            <Button as="a" href="#learn-more" variant="secondary" className="group flex items-center gap-2">
+            <Button 
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              variant="secondary" 
+              className="group flex items-center gap-2"
+            >
               <span className="text-lg font-medium">Learn More</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
@@ -141,6 +154,12 @@ const MapSection = () => {
           </div>
         ))}
       </div>
+      
+      {/* Get in Touch Modal */}
+      <GetInTouchModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
     </section>
   );
 };
