@@ -170,7 +170,7 @@ const OfferingsSection = () => {
           background: 'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.1) 0%, rgba(0, 0, 0, 0) 70%)',
         }}
       />
-      <div className="relative max-w-7xl mx-auto px-4 z-10 pt-4">
+      <div className="relative px-6 sm:px-12 lg:px-20 xl:px-32 z-10 pt-4">
         <h2 ref={headingRef} className="text-4xl md:text-5xl font-bold text-center mb-8">
           Current Offering
         </h2>

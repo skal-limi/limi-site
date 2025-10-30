@@ -86,7 +86,7 @@ export default function ReimagineSection() {
     <section 
       id="reimagine"
       ref={sectionRef}
-      className="relative min-h-screen flex  w-full overflow-hidden pb-20 pt-24"
+      className="relative  flex  w-full overflow-hidden pb-20 pt-24"
       style={{ backgroundColor: "#0E0E0D" }}
       aria-label="Replace or Upgrade in Seconds"
     >
@@ -105,7 +105,7 @@ export default function ReimagineSection() {
       <div className="absolute inset-0 bg-black/60" />
 
       {/* Content Container */}
-      <div className="relative z-10 w-full px-4 max-w-7xl mx-auto">
+      <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-32">
         {/* Main Heading */}
         <div className="text-center mb-12">
           <h1 
@@ -140,7 +140,7 @@ export default function ReimagineSection() {
         </div>
 
         {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 sm:px-12 lg:px-20 xl:px-32">
           {/* Interchangeability Card */}
           <div 
             ref={addToRefs}

@@ -75,7 +75,7 @@ export default function KhalahHeroSection() {
   return (
     <section 
       ref={sectionRef} 
-      className="relative min-h-screen text-white px-6 md:px-12 lg:px-20 xl:px-32 flex items-center justify-center"
+      className="relative min-h-screen text-white  flex items-center justify-center"
       style={{
         paddingTop: "160px",
         paddingBottom: "120px"
@@ -100,7 +100,7 @@ export default function KhalahHeroSection() {
       />
       
       {/* Content container */}
-      <div className="relative z-10 w-full max-w-7xl px-4 mx-auto text-center lg:text-left">
+      <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-32 text-center lg:text-left">
         <h1 
           ref={headingRef} 
           className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-tight tracking-tight mb-8 sm:mb-12 text-white"
