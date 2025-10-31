@@ -75,35 +75,18 @@ export default function KhalahHeroSection() {
   return (
     <section 
       ref={sectionRef} 
-      className="relative min-h-screen text-white  flex items-center justify-center"
+      className="relative min-h-screen bg-white flex items-center justify-center"
       style={{
         paddingTop: "160px",
         paddingBottom: "120px"
       }}
     >
-      {/* Background Image - Optimized for mobile */}
-      <Image
-        src="/limiFinal/section-1.png"
-        alt="LIMI Hub Environment Background"
-        fill
-        sizes="100vw"
-        className="object-cover object-center"
-        quality={85}
-        priority={false}
-      />
-      {/* Overlay with Charleston Green gradient for text legibility */}
-      <div 
-        className="absolute inset-0" 
-        style={{
-          background: "linear-gradient(135deg, rgba(42, 54, 59, 0.7) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(42, 54, 59, 0.8) 100%)"
-        }}
-      />
       
       {/* Content container */}
       <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-32 text-center lg:text-left">
         <h1 
           ref={headingRef} 
-          className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-tight tracking-tight mb-8 sm:mb-12 text-white"
+          className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-tight tracking-tight mb-8 sm:mb-12 text-gray-900"
           style={{ 
             fontFamily: "var(--font-amenti), serif",
             fontSize: "clamp(2.5rem, 8vw, 6rem)",
@@ -117,7 +100,7 @@ export default function KhalahHeroSection() {
         
         <p 
           ref={paragraph1Ref} 
-          className="text-lg sm:text-xl md:text-2xl lg:text-3xl leading-relaxed text-white mb-6 sm:mb-8"
+          className="text-lg sm:text-xl md:text-2xl lg:text-3xl leading-relaxed text-gray-800 mb-6 sm:mb-8"
           style={{ 
             fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
             fontSize: "clamp(1.125rem, 3vw, 1.875rem)",
@@ -128,11 +111,11 @@ export default function KhalahHeroSection() {
           The <span 
             className="font-bold relative"
             style={{
-              background: "linear-gradient(135deg, #54BB74 0%, #4A9B63 100%)",
+              background: "linear-gradient(135deg, #1a5f2b 0%, #2e7d32 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
-              textShadow: "0 0 20px rgba(84, 187, 116, 0.3)"
+              textShadow: "0 0 20px rgba(46, 125, 50, 0.2)"
             }}
           >
             LIMI Hub
@@ -141,24 +124,19 @@ export default function KhalahHeroSection() {
         
         <p 
           ref={paragraph2Ref} 
-          className="text-lg sm:text-xl md:text-2xl lg:text-3xl leading-relaxed mb-6 sm:mb-8 font-semibold"
+          className="text-lg sm:text-xl md:text-2xl lg:text-3xl leading-relaxed mb-6 sm:mb-8 font-semibold text-gray-800"
           style={{ 
             fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
             fontSize: "clamp(1.125rem, 3vw, 1.875rem)",
             lineHeight: "clamp(1.4, 1.5, 1.6)",
-            maxWidth: "clamp(25rem, 90vw, 60rem)",
-            background: "linear-gradient(135deg, #ffffff 0%, #54BB74 50%, #ffffff 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-            textShadow: "0 0 30px rgba(84, 187, 116, 0.4)"
+            maxWidth: "clamp(25rem, 90vw, 60rem)"
           }}
         >
           We power Contextual Intelligence across every surface.
         </p>
         
         <p 
-          className="mt-8 text-2xl sm:text-3xl md:text-4xl font-bold italic text-white/90"
+          className="mt-8 text-2xl sm:text-3xl md:text-4xl font-bold italic text-gray-800"
           style={{ 
             fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
             fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
@@ -174,8 +152,8 @@ export default function KhalahHeroSection() {
           style={{
             width: "clamp(120px, 30vw, 200px)",
             height: "2px",
-            background: "linear-gradient(90deg, #54BB74, transparent)",
-            opacity: 0.8
+            background: "linear-gradient(90deg, #1a5f2b, #2e7d32, transparent)",
+            opacity: 0.9
           }}
         />
       </div>

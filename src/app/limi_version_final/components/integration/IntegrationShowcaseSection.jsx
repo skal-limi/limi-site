@@ -179,9 +179,9 @@ export default function IntegrationShowcaseSection() {
       ref={sectionRef}
       className="relative pt-24 pb-20"
       style={{
-        backgroundColor: "#000000",
+        backgroundColor: "#fff",
         fontFamily: "'Poppins', ui-sans-serif, system-ui",
-        color: "#EAEAEA",
+        color: "#000",
       }}
     >
       {/* Container */}
@@ -200,39 +200,40 @@ export default function IntegrationShowcaseSection() {
           className="relative overflow-hidden"
           style={{
             borderRadius: "20px",
-            background: "rgba(255,255,255,0.03)",
-            padding: "clamp(16px, 4vw, 40px)",
-            backdropFilter: "blur(6px)",
-            boxShadow: "0 8px 40px rgba(0,0,0,0.35)",
+            paddingRight: "10px",
+            paddingLeft: "40px",
             minHeight: "clamp(300px, 50vh, 500px)",
             maxHeight: "500px"
           }}
         >
           {/* Grid Overlay */}
           <div
-            className="absolute inset-0 pointer-events-none"
+            className="absolute inset-0 pointer-events-none bg-gray-200"
             style={{
-              backgroundImage: `
-                linear-gradient(#111111 1px, transparent 1px),
-                linear-gradient(90deg, #111111 1px, transparent 1px)
-              `,
-              backgroundSize: "20px 20px"
+          backgroundSize: "30px 30px",
+              opacity: 0.8
             }}
           />
 
           {/* Fade overlays for smooth edges */}
+          {/* Top blur effect */}
           <div
             className="absolute top-0 left-0 right-0 pointer-events-none z-20"
             style={{
-              height: "80px",
-              background: "linear-gradient(to bottom, rgba(0,0,0,0.8), transparent)"
+              height: "30px",
+              background: "linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0))",
+              backdropFilter: "blur(4px)",
+              WebkitBackdropFilter: "blur(4px)"
             }}
           />
+          {/* Bottom blur effect */}
           <div
             className="absolute bottom-0 left-0 right-0 pointer-events-none z-20"
             style={{
-              height: "80px",
-              background: "linear-gradient(to top, rgba(0,0,0,0.8), transparent)"
+              height: "30px",
+              background: "linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0))",
+              backdropFilter: "blur(4px)",
+              WebkitBackdropFilter: "blur(4px)"
             }}
           />
 
@@ -273,10 +274,9 @@ export default function IntegrationShowcaseSection() {
                         style={{
                           width: "100%",
                           height: "100%",
-                          backgroundColor: "#121212",
+                          backgroundColor: "#fff",
                           borderRadius: "14px",
                           borderTop: "1px solid rgba(255,255,255,0.15)",
-                          filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.35))",
                           color: "#EAEAEA"
                         }}
                       >
@@ -315,7 +315,7 @@ export default function IntegrationShowcaseSection() {
             style={{
               fontSize: "clamp(14px, 1.8vw, 18px)",
               lineHeight: 1.6,
-              color: "rgba(234,234,234,0.70)",
+              color: "#000",
               maxWidth: "60ch"
             }}
           >
@@ -331,7 +331,7 @@ export default function IntegrationShowcaseSection() {
                 onClick={() => setIsModalOpen(true)}
                 className="group flex items-center"
               >
-                <span className="text-lg mr-2 font-medium">Book a Demo</span>
+                <span className="text-lg mr-2 font-medium">Discover more</span>
                 <svg
                   width="16"
                   height="16"

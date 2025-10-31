@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { AiFillHome } from 'react-icons/ai';
 
 export default function ConfiguratorPage() {
   return (
@@ -9,36 +10,40 @@ export default function ConfiguratorPage() {
         backgroundColor: '#232B2B',
         padding: '1rem 2rem',
         display: 'flex',
-        justifyContent: 'space-between',
+        justifyContent: 'center',
         alignItems: 'center',
+        position: 'relative',
         borderBottom: '1px solid #333',
         zIndex: 1000
       }}>
         <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
           <Image 
-            src="/logo.svg" 
+            src="/logo/logo-white.svg" 
             alt="LIMI Logo" 
-            width={140} 
-            height={56} 
+            width={200} 
+            height={80} 
             style={{ filter: 'none' }}
           />
         </Link>
         <Link 
           href="https://limiai.co" 
           style={{
-            backgroundColor: '#50C878',
+            position: 'absolute',
+            right: '2rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '40px',
+            height: '40px',
             color: 'white',
-            padding: '0.5rem 1.5rem',
-            borderRadius: '4px',
             textDecoration: 'none',
-            fontWeight: '500',
-            transition: 'background-color 0.2s',
+            transition: 'transform 0.2s',
             ':hover': {
-              backgroundColor: '#3CB371'
+              transform: 'scale(1.1)'
             }
           }}
         >
-          Back to LIMI
+          <AiFillHome size={24} />
         </Link>
       </header>
       
