@@ -3,13 +3,14 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { gsap } from 'gsap';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import Image from 'next/image';
 
 const cards = [
-  { id: "c1", title: "Hospitality", sub: "Adaptive lighting and voice concierge experiences.", img: "/images/cards/hospitality.jpg", alt: "Luxury hotel lobby with ambient lighting" },
-  { id: "c2", title: "Senior Care", sub: "Privacy-first monitoring and frailty alerts.", img: "/images/cards/senior-care.jpg", alt: "Elderly care facility with ambient monitoring" },
-  { id: "c3", title: "Real Estate", sub: "Occupancy insight and energy optimization.", img: "/images/cards/real-estate.jpg", alt: "Modern office building with smart lighting" },
-  { id: "c4", title: "Retail", sub: "Dynamic ambience that responds to customer flow.", img: "/images/cards/retail.jpg", alt: "Retail store with responsive lighting" },
-  { id: "c5", title: "Advanced Homes", sub: "Effortless comfort without apps or screens.", img: "/images/cards/smart-home.jpg", alt: "Modern smart home with ambient intelligence" }
+  { id: "c1", title: "Hospitality", sub: "Adaptive lighting and voice concierge experiences.", img: "/carouselimages/hospitality.png", alt: "Luxury hotel lobby with ambient lighting" },
+  { id: "c2", title: "Senior Care", sub: "Privacy-first monitoring and frailty alerts.", img: "/carouselimages/seniorcare.png", alt: "Elderly care facility with ambient monitoring" },
+  { id: "c3", title: "Real Estate", sub: "Occupancy insight and energy optimization.", img: "/carouselimages/realestate.png", alt: "Modern office building with smart lighting" },
+  { id: "c4", title: "Retail", sub: "Dynamic ambience that responds to customer flow.", img: "/carouselimages/retail.png", alt: "Retail store with responsive lighting" },
+  { id: "c5", title: "Advanced Homes", sub: "Effortless comfort without apps or screens.", img: "/carouselimages/advancehome.png", alt: "Modern smart home with ambient intelligence" }
 ];
 
 export default function ComplexCarousel() {
@@ -222,30 +223,28 @@ export default function ComplexCarousel() {
             // IMPORTANT: no inline transform here; GSAP controls x
           >
             {cards.map((card) => (
-              <div
-                key={card.id}
-                className="flex-shrink-0 relative overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 w-[280px] h-[350px] md:w-[360px] md:h-[450px] lg:w-[400px] rounded-lg lg:h-[450px]"
-                style={{
-                  flex: '0 0 auto',
-                }}
-              >
-                <div className="absolute inset-0 bg-gray-200">
-                  {/* Replace with <Image> in your app */}
-                  <div className="w-full h-full bg-gray-300 flex items-center justify-center">
-                    <span className="text-gray-500">Image: {card.title}</span>
+              <div key={card.id} className="flex-shrink-0">
+                <div className="relative overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 w-[280px] h-[350px] md:w-[360px] md:h-[450px] lg:w-[400px] rounded-lg lg:h-[450px]">
+                  <div className="absolute inset-0 bg-gray-200">
+                    <Image
+                      src={card.img}
+                      alt={card.alt}
+                      fill
+                      className="object-cover w-full h-full"
+                      sizes="(max-width: 768px) 280px, (max-width: 1024px) 360px, 400px"
+                      priority={card.id === "c1"}
+                    />
                   </div>
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 px-6 pb-4 pt-10 bg-gradient-to-t from-black/80 to-transparent">
-                  <div className="inline-block bg-black/60 text-white px-3 py-1.5 mb-2 rounded">
-                    <h3 className="text-xl font-bold">{card.title}</h3>
+                  <div className="absolute bottom-0 left-0 right-0 px-6 pb-4 pt-10 bg-gradient-to-t from-black/80 to-transparent">
+                    <div className="inline-block bg-black/60 text-white px-3 py-1.5 mb-2 rounded">
+                      <h3 className="text-xl font-bold">{card.title}</h3>
+                    </div>
+                    <p className="text-white/90 text-sm">{card.sub}</p>
                   </div>
-                  <p className="text-white/90 text-sm">{card.sub}</p>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-
         {/* Progress Bar */}
         <div className="mt-10 max-w-5xl mx-auto">
           <div
@@ -267,6 +266,7 @@ export default function ComplexCarousel() {
           {`Slide ${Math.min(currentIndex + 1, cards.length)} of ${cards.length}`}
         </div>
       </div>
+      </div>
     </section>
   );
-};
+}

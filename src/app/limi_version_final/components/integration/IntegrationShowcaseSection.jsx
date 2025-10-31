@@ -5,6 +5,16 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { renderBrandLogo } from "./brandLogos";
 import Button from '../../../components/ui/Button';
+import dynamic from 'next/dynamic';
+
+// Dynamically import the modal to avoid SSR issues
+const GetInTouchModal = dynamic(
+  () => import('../FutureSection').then(mod => mod.GetInTouchModal),
+  { 
+    ssr: false,
+    loading: () => null
+  }
+);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +26,7 @@ export default function IntegrationShowcaseSection() {
   const ctaRef = useRef(null);
   const columnRefs = useRef([]);
   const [isVisible, setIsVisible] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   // 10 different icons for each column - 40 total integrations
   const allIcons = [
@@ -317,6 +328,8 @@ export default function IntegrationShowcaseSection() {
               <Button
                 type="button"
                 variant="green"
+                onClick={() => setIsModalOpen(true)}
+                className="group flex items-center"
               >
                 <span className="text-lg mr-2 font-medium">Book a Demo</span>
                 <svg
@@ -328,6 +341,7 @@ export default function IntegrationShowcaseSection() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  className="group-hover:translate-x-1 transition-transform"
                 >
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
@@ -352,6 +366,12 @@ export default function IntegrationShowcaseSection() {
           }
         }
       `}</style>
+      
+      {/* Get in Touch Modal */}
+      <GetInTouchModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
     </section>
   );
 }

@@ -49,7 +49,7 @@ export default function ModularHeroSection() {
         }
       });
 
-      // Animate first paragraph with word stagger
+      // Animate first paragraph witgit 
       gsap.from(splitParagraph1.words, {
         opacity: 0,
         y: 20,
@@ -201,26 +201,55 @@ export default function ModularHeroSection() {
           className="relative px-4 bg-black flex items-center justify-center overflow-hidden w-full min-h-[180px] max-h-[300px] lg:h-[60vh] lg:min-h-[400px] lg:max-h-[600px]"
         >
           <div className="relative w-full h-full flex items-center justify-center">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full" 
-              style={{maxWidth: '100%', maxHeight: '100%'}}
-            >
-              <source 
-                src="/limiFinal/mob-3label.m4v" 
-                type="video/mp4" 
-                media="(max-width: 767px)" 
-              />
-              <source 
-                src="/limiFinal/hub-mobile-new.mp4" 
-                type="video/mp4"
-                media="(min-width: 768px)"
-              />
-              Your browser does not support the video tag.
-            </video>
+           <video
+  ref={videoRef}
+  muted
+  playsInline
+  autoPlay
+  loop
+  preload="auto"
+  className="w-full h-full"
+  style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+  webkit-playsinline="true"
+  x-webkit-airplay="allow"
+  x5-video-player-type="h5"
+  x5-video-player-fullscreen="true"
+  x5-video-orientation="portraint"
+  onLoadedMetadata={(e) => {
+    // Force play on iOS
+    const video = e.target;
+    const playPromise = video.play();
+    
+    if (playPromise !== undefined) {
+      playPromise.catch(error => {
+        // Auto-play was prevented
+        video.muted = true;
+        video.play().catch(e => console.log('Autoplay failed:', e));
+      });
+    }
+  }}
+>
+  {/* H.264 - Most compatible format */}
+  <source 
+    src="/limiFinal/hub-mobile-new.mp4" 
+    type="video/mp4" 
+  />
+  
+  {/* HEVC for devices that support it */}
+  <source 
+    src="/limiFinal/hub-mobile-new.mp4" 
+    type="video/mp4; codecs=hvc1" 
+  />
+  
+  {/* Mobile-specific version */}
+  <source 
+    src="/limiFinal/mob-3label.m4v" 
+    type="video/mp4" 
+    media="(max-width: 767px)" 
+  />
+  
+  Your browser does not support the video tag.
+</video>
           </div>
         </div>
 

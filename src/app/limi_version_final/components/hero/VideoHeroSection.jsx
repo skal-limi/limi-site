@@ -75,9 +75,9 @@ const VideoHeroSection = () => {
         </p>
         
         <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
-          <ScrollLink to="platform" smooth={false} spy={true} duration={400} offset={-100}>
+          <ScrollLink to="features" smooth={false} spy={true} duration={400} offset={-100}>
             <Button as="span" variant="secondary">
-              Explore the Platform
+              Explore the Features
             </Button>
           </ScrollLink>
           <ScrollLink to="contact" smooth={false} spy={true} duration={400} offset={-110}>

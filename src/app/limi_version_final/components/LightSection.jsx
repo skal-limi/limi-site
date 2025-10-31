@@ -137,16 +137,8 @@ const LightSection = () => {
 
   return (
     <section ref={sectionRef} className="w-full  relative bg-white light-section-white">
-       <div ref={iconRef} className="absolute bottom-4 right-4 w-[5rem] h-[5rem] md:w-[8rem] md:h-[8rem] lg:w-[10rem] lg:h-[10rem]">
-  <Image
-    src="/limiFinal/light-section-icon.png"
-    alt=""
-    width={240}
-    height={240}
-    className="object-contain w-full h-full"
-  />
-</div>
-      <div className="mx-auto max-w-7xl px-4 h-full">
+       
+      <div className="px-6 sm:px-12 lg:px-20 xl:px-32 h-full">
 
         <div className="flex flex-col lg:flex-row items-center h-full gap-20 py-20">
           {/* Left Side - Image */}
@@ -175,7 +167,7 @@ const LightSection = () => {
             fontFamily: "var(--font-amenti), serif",
           
             }} className="text-4xl sm:text-5xl text-center sm:text-left md:text-7xl font-bold text-gray-900 mb-8">
-              We're a Platform
+              We're a <span style={{color: '#10B981'}}>Platform</span>
             </h1>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

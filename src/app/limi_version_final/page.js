@@ -414,12 +414,12 @@ export default function LimiVersionFinalPage() {
             <OfferingsSection />
           </div>
                  {/* Section 10 */}
-          <div id="features">
+          {/* <div id="features">
             <BentoFeaturesSection />
-          </div>
+          </div> */}
           
           {/* New Bento Section */}
-          {/* <BentoNewSection /> */}
+          <BentoNewSection />
           
           {/*  Ecosystem Section */}
           <TM01ShowcaseSection />
@@ -441,9 +441,9 @@ export default function LimiVersionFinalPage() {
           {/* <MainHeroSection /> */}
 
               {/* Complex Carousel Section */}
-          {/* <div className="py-16 bg-white">
+          <div className="py-16 bg-white light-section-white">
             <ComplexCarousel />
-          </div> */}
+          </div>
           
            <div id="contact">
             <FutureSection />
