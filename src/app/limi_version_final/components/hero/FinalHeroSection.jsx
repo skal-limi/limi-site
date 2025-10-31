@@ -5,7 +5,7 @@ import { FiMenu, FiX, FiHeart, FiShoppingBag, FiMapPin, FiUser, FiChevronRight }
 
 const FinalHeroSection = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeItem, setActiveItem] = useState(null);
+  const [activeItem, setActiveItem] = useState(0); // Set default to About Limi
   
   // Prevent body scroll when menu is open
   useEffect(() => {
@@ -183,29 +183,51 @@ const FinalHeroSection = () => {
                       </div>
                     </div>
                   </div>
+                ) : activeItem === 0 ? (
+                  <div className="w-full space-y-4">
+                    {/* First Card */}
+                    <div className="bg-white rounded-2xl p-6 flex flex-col h-48">
+                      <div className="flex-1"></div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-lg font-medium">Our Story</span>
+                        <button className="flex items-center space-x-2">
+                          <span className="text-2xl">→</span>
+                        </button>
+                      </div>
+                    </div>
+                    
+                    {/* Second Card */}
+                    <div className="bg-white rounded-2xl p-6 flex flex-col h-48">
+                      <div className="flex-1"></div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-lg font-medium">Our Philosophy</span>
+                        <button className="flex items-center space-x-2">
+                          <span className="text-2xl">→</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 ) : (
                   <>
                     <h3 className="text-2xl font-medium mb-4">
                       {[
-                        'About Limi',
                         'Products',
                         'Inspiration',
                         'Design Tool',
                         'Professional Services',
                         'Find nearest Showroom',
                         'Be a partner'
-                      ][activeItem]}
+                      ][activeItem - 1]}
                     </h3>
                     <p className="text-gray-700">
                       {[
-                        'Learn about our story, values, and what makes us unique in the industry.',
                         'Discover our wide range of high-quality products for your home.',
                         'Get inspired by our latest designs and trends in home decor.',
                         'Use our interactive design tool to visualize your space.',
                         'Explore our professional services to bring your vision to life.',
                         'Visit one of our showrooms to experience our products in person.',
                         'Join our network of partners and grow your business with us.'
-                      ][activeItem]}
+                      ][activeItem - 1]}
                     </p>
                     <button className="mt-6 px-6 py-2 border-2 border-black text-black hover:bg-black hover:text-white transition-colors duration-300">
                       Learn More
