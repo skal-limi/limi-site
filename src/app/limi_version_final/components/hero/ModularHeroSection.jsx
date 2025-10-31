@@ -261,15 +261,16 @@ export default function ModularHeroSection() {
       </div>
 
       {/* Plug, Play, and Create Section */}
-      <div className="w-full bg-black py-16">
+      <div className="w-full mt-8 bg-white py-16">
         <div className="max-w-7xl mx-auto px-4">
           {/* Section Header */}
-          <div className="text-center mb-16 overflow-hidden">
+          <div className="text-center mb-16 relative">
             <h2
               ref={el => { if (el) headingTitleRef.current = el; }}
-              className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 inline-block"
+              className="text-4xl sm:text-5xl md:text-6xl font-bold text-black mb-6 inline-block will-change-transform"
               style={{
-                fontFamily: "var(--font-amenti), serif"
+                fontFamily: "var(--font-amenti), serif",
+                transform: 'translateZ(0)' // Forces hardware acceleration
               }}
             >
               Plug. Play. Interact.
@@ -280,14 +281,7 @@ export default function ModularHeroSection() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
             {/* Step 01 */}
             <div className="text-center">
-              <div className="mb-6">
-                <span
-                  data-aos="zoom-in"
-                  className="text-sm font-semibold text-white/60 tracking-widest uppercase"
-                >
-                  STEP 01
-                </span>
-              </div>
+              
               <div className="mb-6 aspect-video bg-gray-800 rounded-lg overflow-hidden">
                 <video
                   autoPlay
@@ -300,16 +294,24 @@ export default function ModularHeroSection() {
                   <source src="/limiai/step1.mp4" type="video/mp4" />
                 </video>
               </div>
+              <div className="mb-2">
+                <span
+                  data-aos="zoom-in"
+                  className="text-sm font-semibold text-black/60 tracking-widest uppercase"
+                >
+                  STEP 01
+                </span>
+              </div>
               <h3
                 data-aos="zoom-in"
-                className="text-2xl font-bold text-white mb-4"
-                style={{ fontFamily: "var(--font-amenti), serif" }}
+                className="text-2xl font-bold text-black mb-4"
+                style={{ fontFamily: "Poppins, sans-serif" }}
               >
                 Plug into Power
               </h3>
               <p
                 data-aos="zoom-in"
-                className="text-white/80 leading-relaxed"
+                className="text-black/80 leading-relaxed"
                 style={{ fontFamily: "Poppins, sans-serif" }}
               >
                 Mount the intelligent base unit to your ceiling. Zero-config
@@ -319,14 +321,7 @@ export default function ModularHeroSection() {
 
             {/* Step 02 */}
             <div className="text-center">
-              <div className="mb-6">
-                <span
-                  data-aos="zoom-in"
-                  className="text-sm font-semibold text-white/60 tracking-widest uppercase"
-                >
-                  STEP 02
-                </span>
-              </div>
+            
               <div className="mb-6 aspect-video bg-gray-800 rounded-lg overflow-hidden">
                 <video
                   autoPlay
@@ -339,16 +334,24 @@ export default function ModularHeroSection() {
                   <source src="/limiai/step2.mp4" type="video/mp4" />
                 </video>
               </div>
+              <div className="mb-2">
+                <span
+                  data-aos="zoom-in"
+                  className="text-sm font-semibold text-black/60 tracking-widest uppercase"
+                >
+                  STEP 02
+                </span>
+              </div>
               <h3
                 data-aos="zoom-in"
-                className="text-2xl font-bold text-white mb-4"
-                style={{ fontFamily: "var(--font-amenti), serif" }}
+                className="text-2xl font-bold text-black mb-4"
+                style={{ fontFamily: "Poppins, sans-serif" }}
               >
                 Snap in the Module
               </h3>
               <p
                 data-aos="zoom-in"
-                className="text-white/80 leading-relaxed"
+                className="text-black/80 leading-relaxed"
                 style={{ fontFamily: "Poppins, sans-serif" }}
               >
                 Choose your module — light, sense, interact or vision — and
@@ -358,14 +361,7 @@ export default function ModularHeroSection() {
 
             {/* Step 03 */}
             <div className="text-center">
-              <div className="mb-6">
-                <span
-                  data-aos="zoom-in"
-                  className="text-sm font-semibold text-white/60 tracking-widest uppercase"
-                >
-                  STEP 03
-                </span>
-              </div>
+             
               <div className="mb-6 aspect-video bg-gray-800 rounded-lg overflow-hidden">
                 <video
                   autoPlay
@@ -377,16 +373,25 @@ export default function ModularHeroSection() {
                   <source src="/limiai/03_step.mp4" type="video/mp4" />
                 </video>
               </div>
+              <div className="mb-2">
+                <span
+                  data-aos="zoom-in"
+                  className="text-sm font-semibold text-black/60 tracking-widest uppercase"
+                >
+                  STEP 03
+                </span>
+              </div>
               <h3
                 data-aos="zoom-in"
-                className="text-2xl font-bold text-white mb-4"
-                style={{ fontFamily: "var(--font-amenti), serif" }}
+                className="text-2xl font-bold text-black mb-4"
+                style={{ fontFamily: "Poppins, sans-serif" }}
+
               >
                 The Ambient AI Activates
               </h3>
               <p
                 data-aos="zoom-in"
-                className="text-white/80 leading-relaxed"
+                className="text-black/80 leading-relaxed"
                 style={{ fontFamily: "Poppins, sans-serif" }}
               >
                 Your space comes to life with ambient intelligence that learns

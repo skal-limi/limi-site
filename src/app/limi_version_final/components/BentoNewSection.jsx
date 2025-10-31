@@ -80,7 +80,7 @@ const BentoNewSection = () => {
           </div>
           
           {/* Card 5 */}
-          <div className="bg-[#111111] rounded-2xl p-6 hover:bg-[#1a1a1a] transition-colors duration-300">
+          <div className="bg-[#111111]  rounded-2xl p-6 hover:bg-[#1a1a1a] transition-colors duration-300">
             <h3 className="text-xl font-bold mb-2">Sensing & Context Awareness</h3>
             <p className="text-gray-400 text-sm">Your environment understands presence, motion, activity, and routines — creating spaces that respond naturally and proactively.</p>
           </div>
