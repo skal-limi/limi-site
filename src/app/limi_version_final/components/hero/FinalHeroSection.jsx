@@ -7,6 +7,23 @@ const FinalHeroSection = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeItem, setActiveItem] = useState(0); // Set default to About Limi
   const [mobileExpandedItem, setMobileExpandedItem] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Check if we're on mobile after component mounts (client-side only)
+  useEffect(() => {
+    const checkIfMobile = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    
+    // Set initial value
+    checkIfMobile();
+    
+    // Add event listener for window resize
+    window.addEventListener('resize', checkIfMobile);
+    
+    // Cleanup
+    return () => window.removeEventListener('resize', checkIfMobile);
+  }, []);
 
   // Prevent body scroll when menu is open
   useEffect(() => {
@@ -155,7 +172,7 @@ const FinalHeroSection = () => {
                   className={`group flex items-center justify-between py-4 px-4 text-xl text-gray-900 transition-all duration-300 cursor-pointer rounded ${activeItem === index ? 'bg-[#BCBDC0] text-black font-medium' : 'hover:bg-gray-100'
                     }`}
                   onClick={() => {
-                    if (window.innerWidth < 640) { // Mobile
+                    if (isMobile) { // Mobile
                       setMobileExpandedItem(mobileExpandedItem === index ? null : index);
                     } else { // Desktop
                       setActiveItem(activeItem === index ? null : index);
@@ -163,8 +180,7 @@ const FinalHeroSection = () => {
                   }}
                 >
                   <span>{item.title}</span>
-                  <span className={`transition-transform duration-300 ${(window.innerWidth < 640 ? mobileExpandedItem === index : activeItem === index) ? 'rotate-90' : ''
-                    }`}>
+                  <span className={`transition-transform duration-300 ${(isMobile ? mobileExpandedItem === index : activeItem === index) ? 'rotate-90' : ''}`}>
                     &gt;
                   </span>
                 </div>
@@ -172,8 +188,7 @@ const FinalHeroSection = () => {
                 {/* Mobile Accordion Content */}
                 {/* Mobile Accordion Content */}
                 <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${window.innerWidth < 640 && mobileExpandedItem === index ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-                    }`}
+                  className={`overflow-hidden transition-all duration-300 ease-in-out ${isMobile && mobileExpandedItem === index ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`}
                 >
                   <div className="pb-3 mt-2">
                     <div className="bg-gray-50 p-4 rounded-lg">
