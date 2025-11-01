@@ -45,7 +45,7 @@ const locations = [
 const MapSection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   return (
-    <section className="w-full bg-black text-white sm:py-20 py-20">
+    <section className="w-full bg-black text-white sm:py-20 py-20 pb-0">
       {/* Content Section */}
       <div className="px-6 sm:px-12 lg:px-20 xl:px-32 mb-0 sm:mb-2">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
@@ -80,7 +80,7 @@ const MapSection = () => {
               type="button"
               onClick={() => setIsModalOpen(true)}
               variant="secondary" 
-              className="group flex items-center gap-2"
+              className="group mb-6 flex items-center gap-2"
             >
               <span className="text-lg font-medium">Learn More</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -90,7 +90,7 @@ const MapSection = () => {
       </div>
 
       {/* Map Section */}
-      <div className="relative w-full h-[60vh] lg:h-[80vh]">
+      <div className="relative w-full h-[30vh] lg:h-[80vh]">
         {/* World Map */}
         <div className="absolute inset-0 w-full h-full">
           <Image

@@ -200,8 +200,6 @@ export default function IntegrationShowcaseSection() {
           className="relative overflow-hidden"
           style={{
             borderRadius: "20px",
-            paddingRight: "10px",
-            paddingLeft: "40px",
             minHeight: "clamp(300px, 50vh, 500px)",
             maxHeight: "500px"
           }}
@@ -256,6 +254,7 @@ export default function IntegrationShowcaseSection() {
                   style={{
                     display: "flex",
                     flexDirection: "column",
+                    alignItems: "center",
                     gap: "20px"
                   }}
                 >
@@ -265,8 +264,8 @@ export default function IntegrationShowcaseSection() {
                       key={`${columnIndex}-${iconIndex}`}
                       className="flex-shrink-0"
                       style={{
-                        width: "96px",
-                        height: "96px"
+                        width: "92px",
+                        height: "92px"
                       }}
                     >
                       <div
