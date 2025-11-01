@@ -6,7 +6,8 @@ import { FiMenu, FiX, FiHeart, FiShoppingBag, FiMapPin, FiUser, FiChevronRight }
 const FinalHeroSection = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeItem, setActiveItem] = useState(0); // Set default to About Limi
-  
+  const [mobileExpandedItem, setMobileExpandedItem] = useState(null);
+
   // Prevent body scroll when menu is open
   useEffect(() => {
     const handleScroll = (e) => {
@@ -29,7 +30,7 @@ const FinalHeroSection = () => {
       document.body.style.width = 'auto';
       document.body.style.height = 'auto';
     }
-    
+
     return () => {
       document.body.style.overflow = 'auto';
       document.body.style.position = 'static';
@@ -58,8 +59,8 @@ const FinalHeroSection = () => {
       {/* Header */}
       <header className="relative z-10 w-full px-6 sm:px-20 pt-10">
         <div className="flex items-center justify-between">
-          {/* Left - Menu */}
-          <div 
+          {/* Left - Menu - Always visible */}
+          <div
             className="flex items-center space-x-2 cursor-pointer z-50"
             onClick={() => setIsMenuOpen(true)}
           >
@@ -67,19 +68,30 @@ const FinalHeroSection = () => {
             <span className="text-white font-medium">MENU</span>
           </div>
 
-          {/* Center - Logo */}
-          <div className="absolute left-1/2 transform -translate-x-1/2">
-            <Image 
-              src="/logo/logo-white.svg" 
-              alt="Logo" 
-              width={120} 
+          {/* Center - Logo - Hidden on mobile, visible on sm and up */}
+          <div className="hidden sm:block absolute left-1/2 transform -translate-x-1/2">
+            <Image
+              src="/logo/logo-white.svg"
+              alt="Logo"
+              width={120}
               height={40}
               className="w-auto h-10"
             />
           </div>
 
-          {/* Right - Icons */}
-          <div className="flex items-center space-x-6">
+          {/* Right - Logo on mobile, Icons on larger screens */}
+          <div className="sm:hidden">
+            <Image
+              src="/logo/logo-white.svg"
+              alt="Logo"
+              width={100}
+              height={34}
+              className="w-auto h-8"
+            />
+          </div>
+
+          {/* Icons - Hidden on mobile, visible on sm and up */}
+          <div className="hidden sm:flex items-center space-x-6">
             <FiHeart className="text-white text-2xl cursor-pointer" />
             <FiShoppingBag className="text-white text-2xl cursor-pointer" />
             <FiMapPin className="text-white text-2xl cursor-pointer" />
@@ -95,34 +107,39 @@ const FinalHeroSection = () => {
             Introducing<br />
             <span className="text-white">Ambient Intelligent</span>
           </p>
-          <Link 
-            href="#" 
+          <Link
+            href="#"
             className="inline-block rounded-3xl mt-8 px-8 mb-10 py-3 border-2 border-white text-white font-medium hover:bg-white hover:text-black transition-colors duration-300"
           >
             Discover more
           </Link>
         </div>
       </div>
-      
+
       {/* Mobile Menu Overlay */}
-      <div 
-        className={`fixed inset-y-0 left-0 z-40 transition-all duration-500 ease-in-out transform ${
-          isMenuOpen ? 'translate-x-0' : '-translate-x-full'
-        } w-[50%] bg-white flex overflow-hidden`}
+      <div
+        className={`fixed inset-y-0 left-0 z-40 transition-all duration-500 ease-in-out transform ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          } sm:w-[50%] w-[100%] bg-white flex overflow-hidden`}
       >
         {/* Left Side - Menu Items */}
-        <div className="w-[60%] h-full overflow-y-auto bg-white p-6">
+        <div className="sm:w-[60%] w-[100%] h-full overflow-y-auto bg-white p-6">
           <div className="flex justify-between items-center mb-12">
-          
-            <button 
+
+            <button
               onClick={() => setIsMenuOpen(false)}
               className="cursor-pointer text-black p-2"
               aria-label="Close menu"
             >
               <FiX className="text-2xl" />
             </button>
+             <div className="sm:hidden flex items-center space-x-6">
+            <FiHeart className="text-black text-2xl cursor-pointer" />
+            <FiShoppingBag className="text-black text-2xl cursor-pointer" />
+            <FiMapPin className="text-black text-2xl cursor-pointer" />
+            <FiUser className="text-black text-2xl cursor-pointer" />
           </div>
-          
+          </div>
+
           <nav className="space-y-1">
             {[
               { title: 'About Limi', content: 'Learn about our story and values' },
@@ -133,26 +150,90 @@ const FinalHeroSection = () => {
               { title: 'Find nearest Showroom', content: 'Locate a showroom near you' },
               { title: 'Be a partner', content: 'Join our partner network' }
             ].map((item, index) => (
-              <div 
-                key={index}
-                className={`group flex items-center justify-between py-4 px-4 text-xl text-gray-900 transition-all duration-300 cursor-pointer rounded ${
-                  activeItem === index ? 'bg-[#BCBDC0] text-black font-medium' : 'hover:bg-gray-100'
-                }`}
-                onClick={() => setActiveItem(activeItem === index ? null : index)}
-              >
-                <span>{item.title}</span>
-                <span className={`transition-transform duration-300 ${activeItem === index ? 'rotate-90' : ''}`}>
-                  &gt;
-                </span>
+              <div key={index} className="flex flex-col">
+                <div
+                  className={`group flex items-center justify-between py-4 px-4 text-xl text-gray-900 transition-all duration-300 cursor-pointer rounded ${activeItem === index ? 'bg-[#BCBDC0] text-black font-medium' : 'hover:bg-gray-100'
+                    }`}
+                  onClick={() => {
+                    if (window.innerWidth < 640) { // Mobile
+                      setMobileExpandedItem(mobileExpandedItem === index ? null : index);
+                    } else { // Desktop
+                      setActiveItem(activeItem === index ? null : index);
+                    }
+                  }}
+                >
+                  <span>{item.title}</span>
+                  <span className={`transition-transform duration-300 ${(window.innerWidth < 640 ? mobileExpandedItem === index : activeItem === index) ? 'rotate-90' : ''
+                    }`}>
+                    &gt;
+                  </span>
+                </div>
+
+                {/* Mobile Accordion Content */}
+                {/* Mobile Accordion Content */}
+                <div
+                  className={`overflow-hidden transition-all duration-300 ease-in-out ${window.innerWidth < 640 && mobileExpandedItem === index ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+                    }`}
+                >
+                  <div className="pb-3 mt-2">
+                    <div className="bg-gray-50 p-4 rounded-lg">
+                      {index === 0 && (
+                        <div className="space-y-3">
+                          <div className="bg-white p-3 rounded-lg">
+                            <div className="flex justify-between items-center">
+                              <span className="font-medium">Our Story</span>
+                              <span>→</span>
+                            </div>
+                          </div>
+                          <div className="bg-white p-3 rounded-lg">
+                            <div className="flex justify-between items-center">
+                              <span className="font-medium">Our Philosophy</span>
+                              <span>→</span>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                      {index === 1 && (
+                        <div className="space-y-3">
+                          <div>
+                            <h4 className="font-medium mb-1">Base Module</h4>
+                            <ul className="pl-4 space-y-1 text-gray-700">
+                              <li>• Ceiling</li>
+                              <li>• Wall</li>
+                              <li>• Floor</li>
+                              <li>• Table</li>
+                            </ul>
+                          </div>
+                          <div>
+                            <h4 className="font-medium">Light Module</h4>
+                          </div>
+                          <div>
+                            <h4 className="font-medium">Sense Module</h4>
+                          </div>
+                          <div>
+                            <h4 className="font-medium">Limi Subscription</h4>
+                          </div>
+                        </div>
+                      )}
+                      {index > 1 && (
+                        <div className="text-gray-700">
+                          {item.content}
+                          <button className="mt-3 w-full py-2 border border-gray-300 rounded-md hover:bg-gray-100">
+                            Learn More
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
             ))}
-          </nav>  
+          </nav>
         </div>
-        
+
         {/* Right Side - Expanded Content */}
-        <div className={`w-[40%] h-full bg-gray-200 p-8 transition-all duration-300 ${
-          activeItem !== null ? 'opacity-100' : 'opacity-0'
-        }`}>
+        <div className={`hidden sm:block w-0 sm:w-[40%] h-full bg-gray-200 p-8 transition-all duration-300 ${activeItem !== null ? 'opacity-100' : 'opacity-0'
+          }`}>
           {activeItem !== null && (
             <div className="h-full pt-24">
               <div className={activeItem === 1 ? "w-full" : "text-center"}>
@@ -170,14 +251,14 @@ const FinalHeroSection = () => {
                           <li>Table</li>
                         </ul>
                       </div>
-                      
-                        <h4 className="font-medium text-2xl mb-2">Light Module</h4>
-                    
-                      
+
+                      <h4 className="font-medium text-2xl mb-2">Light Module</h4>
+
+
                       <div className="pb-4">
                         <h4 className="font-medium text-2xl mb-2">Sense Module</h4>
                       </div>
-                      
+
                       <div className="pt-2">
                         <h4 className="font-medium text-2xl">Limi Subscription</h4>
                       </div>
@@ -195,7 +276,7 @@ const FinalHeroSection = () => {
                         </button>
                       </div>
                     </div>
-                    
+
                     {/* Second Card */}
                     <div className="bg-white rounded-2xl p-6 flex flex-col h-48">
                       <div className="flex-1"></div>
@@ -239,12 +320,11 @@ const FinalHeroSection = () => {
           )}
         </div>
       </div>
-      
+
       {/* Overlay */}
-      <div 
-        className={`fixed inset-0 bg-black/50 z-30 transition-opacity duration-500 ${
-          isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
+      <div
+        className={`fixed inset-0 bg-black/50 z-30 transition-opacity duration-500 ${isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
         onClick={() => setIsMenuOpen(false)}
       />
     </div>
