@@ -50,7 +50,7 @@ export default function ConfiguratorPage() {
       {/* Configurator Iframe */}
       <div style={{ flex: 1, position: 'relative' }}>
         <iframe
-          src="https://limi-configurator-amber.vercel.app/configurator"
+          src="https://limiai-dev-configurator.vercel.app/configurator"
           style={{
             border: 'none',
             width: '100%',
