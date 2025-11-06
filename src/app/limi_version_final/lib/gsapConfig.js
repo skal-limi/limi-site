@@ -4,5 +4,5 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
 
-// Export configured GSAP instance
+// Export configured GSAP
 export { gsap, ScrollTrigger };
