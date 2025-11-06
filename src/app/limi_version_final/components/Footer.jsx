@@ -160,7 +160,7 @@ const Footer = () => {
             href="mailto:hello@limiai.co" 
             className="text-base sm:text-lg text-gray-300 hover:text-white transition-colors duration-300 ease-in-out"
           >
-            hello@limiai.co
+            @limiai.co
           </a>
 
           {/* Social Icons */}
