@@ -11,7 +11,7 @@ export default function ConfiguratorPage() {
         style={{
           border: 'none',
           width: '100%',
-          height: '100%',
+          minHeight: '100vh',
           position: 'absolute',
           top: 0,
           left: 0,
