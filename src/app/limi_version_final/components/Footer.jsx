@@ -227,6 +227,7 @@ const Footer = () => {
               style={{
                 fontFamily: 'var(--font-amenti), serif',
                 color: '#f6efef',
+                letterSpacing: '0.2em'
               }}
             >
               LIMI
@@ -236,6 +237,7 @@ const Footer = () => {
                style={{
                  fontFamily: 'var(--font-amenti), serif',
                  color: '#93CFA2',
+                 letterSpacing: '0.2em'
                }}
              >
               AI
