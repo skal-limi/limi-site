@@ -218,12 +218,14 @@ const Footer = () => {
           >
             <span
               style={{
+
                 color: '#93CFA2', 
               }}
             >
             </span>
             <span
               style={{
+                fontFamily: 'var(--font-amenti), serif',
                 color: '#f6efef',
               }}
             >
@@ -232,6 +234,7 @@ const Footer = () => {
             <span style={{ marginLeft: '0.2em' }}>&nbsp;</span>
             <span
                style={{
+                 fontFamily: 'var(--font-amenti), serif',
                  color: '#93CFA2',
                }}
              >
@@ -243,13 +246,13 @@ const Footer = () => {
           <div className="text-center space-y-2">
             <p 
               className="text-sm sm:text-base text-gray-400 tracking-wider uppercase"
-              style={{ fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" }}
+              style={{ fontFamily: 'var(--font-amenti), serif' }}
             >
               INVISIBLE BY DESIGN, INTELLIGENT BY NATURE.
             </p>
             <p 
               className="text-xs sm:text-sm text-gray-500"
-              style={{ fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" }}
+              style={{ fontFamily: 'var(--font-amenti), serif' }}
             >
               © LIMI AI 2025. All rights reserved.
             </p>
