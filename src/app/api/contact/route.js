@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { render } from '@react-email/render';
 import { EmailTemplate } from '@/components/EmailTemplate';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -14,19 +15,22 @@ export async function POST(request) {
         { status: 400 }
       );
     }
-    
+
+    // Get the email HTML from the template
+    const emailHtml = EmailTemplate({ name, email, message });
+
     const { data, error } = await resend.emails.send({
-      from: 'onboarding@resend.dev', // Replace with your verified domain
-      to: 'hello@limiai.co', // Your email to receive the form
+      from: 'Limi AI <onboarding@resend.dev>',
+      to: 'ammar7298@gmail.com',
       subject: `New Contact from ${name}`,
-      react: EmailTemplate({ name, email, message }),
+      html: emailHtml,
       reply_to: email,
     });
 
     if (error) {
       console.error('Resend error:', error);
       return NextResponse.json(
-        { error: 'Failed to send email' },
+        { error: error.message || 'Failed to send email' },
         { status: 500 }
       );
     }
@@ -40,7 +44,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Server error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: error.message || 'Internal server error' },
       { status: 500 }
     );
   }

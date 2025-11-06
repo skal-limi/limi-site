@@ -1,57 +1,28 @@
-import { Html, Head, Body, Container, Section, Text, Heading } from '@react-email/components';
-
-export const EmailTemplate = ({ name, email, message }) => (
-  <Html>
-    <Head />
-    <Body style={main}>
-      <Container style={container}>
-        <Section style={section}>
-          <Heading as="h2" style={heading}>New Contact Form Submission</Heading>
-          <Text style={text}><strong>Name:</strong> {name}</Text>
-          <Text style={text}><strong>Email:</strong> {email}</Text>
-          <Text style={text}><strong>Message:</strong></Text>
-          <Text style={messageStyle}>{message}</Text>
-        </Section>
-      </Container>
-    </Body>
-  </Html>
-);
-
-const main = {
-  backgroundColor: '#ffffff',
-  fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif',
-};
-
-const container = {
-  margin: '0 auto',
-  padding: '20px 0 48px',
-  maxWidth: '600px',
-};
-
-const section = {
-  padding: '24px',
-  border: '1px solid #eaeaea',
-  borderRadius: '8px',
-};
-
-const heading = {
-  fontSize: '24px',
-  color: '#333',
-  marginBottom: '20px',
-};
-
-const text = {
-  fontSize: '16px',
-  lineHeight: '1.5',
-  color: '#333',
-  margin: '10px 0',
-};
-
-const messageStyle = {
-  backgroundColor: '#f8f9fa',
-  padding: '15px',
-  borderRadius: '4px',
-  marginTop: '10px',
-  borderLeft: '4px solid #93CFA2',
-  fontStyle: 'italic',
-};
+export const EmailTemplate = ({ name, email, message }) => `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <meta charset="utf-8">
+      <title>New Contact Form Submission</title>
+      <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+        h1 { color: #111; font-size: 24px; margin-bottom: 20px; }
+        p { margin: 10px 0; }
+        .message { 
+          background-color: #f8f9fa; 
+          padding: 15px; 
+          border-radius: 4px; 
+          border-left: 4px solid #93CFA2;
+          margin-top: 10px;
+        }
+      </style>
+    </head>
+    <body>
+      <h1>New Contact Form Submission</h1>
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Message:</strong></p>
+      <div class="message">${message.replace(/\n/g, '<br>')}</div>
+    </body>
+  </html>
+`;

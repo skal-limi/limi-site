@@ -10,6 +10,7 @@
   "dependencies": {
     "@lottiefiles/react-lottie-player": "^3.6.0",
     "@react-email/components": "^0.5.7",
+    "@react-email/render": "^1.4.0",
     "aos": "^2.3.4",
     "framer-motion": "^12.23.24",
     "gsap": "^3.13.0",
