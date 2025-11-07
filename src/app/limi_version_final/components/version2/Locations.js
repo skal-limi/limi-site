@@ -20,16 +20,16 @@ const Locations = () => {
   ];
 
   return (
-    <div className="w-full p-10">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-12">
+    <div className="w-full p-8 min-h-[70vh] flex items-center">
+      <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row h-full">
         {/* Left Content */}
-        <div className="w-full md:w-1/2 space-y-8">
+        <div className="w-full bg-[#E2E3E3] p-8 md:w-1/2 space-y-8 flex flex-col justify-center">
           <div className="mb-8">
             <Image 
-              src="/limi-logo.png" 
+              src="/logo/logo-full-black.svg" 
               alt="LIMI Logo" 
-              width={120} 
-              height={40} 
+              width={150} 
+              height={50} 
             />
           </div>
           
@@ -59,7 +59,7 @@ const Locations = () => {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold">{location.country}</h3>
-                  <p className="text-gray-400">{location.address}</p>
+                  <p className="text-black">{location.address}</p>
                 </div>
               </div>
             ))}
@@ -67,8 +67,8 @@ const Locations = () => {
         </div>
 
         {/* Right Image */}
-        <div className="w-full md:w-1/2">
-          <div className="relative w-full h-96 md:h-full bg-gray-100 rounded-lg overflow-hidden">
+        <div className="w-full md:w-1/2 flex items-center">
+          <div className="relative w-full h-full min-h-96 bg-gray-100 overflow-hidden">
             {/* Replace with your actual image */}
             <div className="w-full h-full flex items-center justify-center text-gray-400">
               Map or Office Image

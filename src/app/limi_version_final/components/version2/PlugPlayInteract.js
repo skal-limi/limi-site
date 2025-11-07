@@ -49,10 +49,10 @@ const PlugPlayInteract = () => {
                 <source src="/limiai/step1.mp4" type="video/mp4" />
               </video>
             </div>
-            <div className="mb-2">
+            <div className="">
               <span
                 data-aos="zoom-in"
-                className="text-sm font-semibold text-black/60 tracking-widest uppercase"
+                className="text-lg font-semibold text-black/60 tracking-widest uppercase"
               >
                 STEP 01
               </span>
@@ -64,14 +64,7 @@ const PlugPlayInteract = () => {
             >
               Plug into Power
             </h3>
-            <p
-              data-aos="zoom-in"
-              className="text-black/80 leading-relaxed"
-              style={{ fontFamily: "Poppins, sans-serif" }}
-            >
-              Mount the intelligent base unit to your ceiling. Zero-config
-              installation with built-in power management.
-            </p>
+        
           </div>
 
           {/* Step 02 */}
@@ -88,10 +81,10 @@ const PlugPlayInteract = () => {
                 <source src="/limiai/step2.mp4" type="video/mp4" />
               </video>
             </div>
-            <div className="mb-2">
+            <div className="">
               <span
                 data-aos="zoom-in"
-                className="text-sm font-semibold text-black/60 tracking-widest uppercase"
+                className="text-lg font-semibold text-black/60 tracking-widest uppercase"
               >
                 STEP 02
               </span>
@@ -103,14 +96,7 @@ const PlugPlayInteract = () => {
             >
               Snap in the Module
             </h3>
-            <p
-              data-aos="zoom-in"
-              className="text-black/80 leading-relaxed"
-              style={{ fontFamily: "Poppins, sans-serif" }}
-            >
-              Choose your module — light, sense, interact or vision — and
-              click it into place.
-            </p>
+          
           </div>
 
           {/* Step 03 */}
@@ -126,10 +112,10 @@ const PlugPlayInteract = () => {
                 <source src="/limiai/03_step.mp4" type="video/mp4" />
               </video>
             </div>
-            <div className="mb-2">
+            <div className="">
               <span
                 data-aos="zoom-in"
-                className="text-sm font-semibold text-black/60 tracking-widest uppercase"
+                className="text-lg font-semibold text-black/60 tracking-widest uppercase"
               >
                 STEP 03
               </span>
@@ -141,14 +127,7 @@ const PlugPlayInteract = () => {
             >
               The Ambient AI Activates
             </h3>
-            <p
-              data-aos="zoom-in"
-              className="text-black/80 leading-relaxed"
-              style={{ fontFamily: "Poppins, sans-serif" }}
-            >
-              Your space comes to life with ambient intelligence that learns
-              and adapts to you.
-            </p>
+        
           </div>
         </div>
       </div>

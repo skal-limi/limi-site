@@ -195,7 +195,7 @@ export default function IntegrationShowcaseSection() {
     >
       {/* Container */}
       <div
-        className="mx-auto max-w-7xl grid items-center px-4"
+        className="mx-auto max-w-7xl grid items-center px-8"
         style={{
           gridTemplateColumns: "minmax(0, 1fr)",
           gap: "clamp(32px, 6vw, 96px)",
@@ -204,9 +204,9 @@ export default function IntegrationShowcaseSection() {
       >
         {/* Content - Left */}
         <div className="max-w-none w-full order-2 md:order-1">
-          <h2
+          <p
             ref={headingRef}
-            className="font-bold mb-4 text-left"
+            className="font-medium mb-4 text-left"
             style={{
               fontSize: "clamp(32px, 4vw, 42px)",
               lineHeight: "1.2",
@@ -217,7 +217,7 @@ export default function IntegrationShowcaseSection() {
             }}
           >
             Seamless Connect with Your Favorite Tools
-          </h2>
+          </p>
 
           <p
             ref={paragraphRef}
@@ -237,14 +237,13 @@ export default function IntegrationShowcaseSection() {
             ref={ctaRef}
             className="flex flex-col sm:flex-row gap-4 justify-start"
           >
-            <Button
-              variant="outline"
-              size="lg"
-              className="px-8 py-4 text-base font-medium"
+            <button
+           
+              className="px-4 py-1  rounded-md text-white bg-[#6D6E70] text-xl font-medium"
               onClick={() => setIsModalOpen(true)}
             >
             Discover more
-            </Button>
+            </button>
           
           </div>
         </div>

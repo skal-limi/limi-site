@@ -77,10 +77,10 @@ export default function MobileAppSection() {
     <section 
       id="mobile-app"
       ref={sectionRef}
-      className="w-full flex items-center px-4 py-8 md:px-8 md:py-12 lg:px-32 lg:py-16 light-section-white"
+      className="w-full flex items-center px-4 py-8 md:px-8 md:py-12 lg:px-32 lg:py-16"
       aria-label="Mobile app"
       style={{
-        backgroundColor: "#ffffff"
+        backgroundColor: "#000000"
       }}
     >
       {/* Content Container */}
@@ -97,10 +97,9 @@ export default function MobileAppSection() {
             fontWeight: 800,
             lineHeight: 1.1,
             letterSpacing: "0.02em",
-            color: "#1f2937"
+            color: "white"
           }}
-        >
-          Your Space, Powered by a Hub and Controlled by You.
+        >AI Powered by a Hub. Controlled by You.
         </h2>
 
         {/* Subtext */}
@@ -112,12 +111,12 @@ export default function MobileAppSection() {
             fontSize: "clamp(0.875rem, 2.5vw, 1.125rem)",
             fontWeight: 400,
             lineHeight: "clamp(1.6, 1.7, 1.8)",
-            color: "#6b7280",
+            color: "white",
             maxWidth: "clamp(18rem, 90vw, 52rem)",
             textAlign: "center"
           }}
         >
-          The LIMI AI applications extends that intelligence into your hand, allowing you to interact, monitor, teach, and personalize your environment effortlessly.
+          All features are integrated and orchestrated by the Limi  Ambient Intelligence Hub to allow  your space  to response to your needs instantly and effortlessly.
         </p>
 
         {/* LIMI AI Dashboard Video */}
@@ -135,7 +134,7 @@ export default function MobileAppSection() {
             ref={el => videosRef.current[0] = el}
             className="video-container"
             style={{
-              backgroundColor: "#d9d9d9",
+              backgroundColor: "black",
               borderRadius: "clamp(8px, 2vw, 12px)",
               boxShadow: "0 12px 32px rgba(0,0,0,0.08)",
               overflow: "hidden",
@@ -143,9 +142,9 @@ export default function MobileAppSection() {
               alignItems: "center",
               justifyContent: "center",
               width: "100%",
-              maxWidth: "1200px",
-              aspectRatio: "16/9",
-              minHeight: "300px"
+              maxWidth: "1000px",
+              aspectRatio: "16/10",
+              minHeight: "280px"
             }}
           >
             <video 

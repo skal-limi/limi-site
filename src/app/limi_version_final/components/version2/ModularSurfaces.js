@@ -4,19 +4,19 @@ import Image from 'next/image';
 const surfaces = [
   {
     name: 'Ceiling',
-    image: '/images/ceiling.jpg', // Update with your image path
+    image: '/light-images/light-ceiling.png', // Update with your image path
   },
   {
     name: 'Floor',
-    image: '/images/floor.jpg', // Update with your image path
+    image: '/light-images/light-floor.png', // Update with your image path
   },
   {
     name: 'Wall',
-    image: '/images/wall.jpg', // Update with your image path
+    image: '/light-images/light-wall.png', // Update with your image path
   },
   {
     name: 'Table',
-    image: '/images/table.jpg', // Update with your image path
+    image: '/light-images/light-table.jpg', // Update with your image path
   },
 ];
 
@@ -56,13 +56,13 @@ const ModularSurfaces = () => {
           <div className="flex w-full flex-col justify-center lg:w-1/2">
             <div className="max-w-md">
               <div className="relative pb-8 mb-8">
-                <h2 className="mb-6 text-3xl font-bold leading-tight tracking-tight text-black md:text-4xl lg:text-5xl">
+                <p className="mb-6 text-3xl font-medium leading-tight tracking-tight text-black md:text-4xl lg:text-5xl">
                   Modular Intelligent for Every Surface
-                </h2>
+                </p>
                 <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gray-200"></div>
               </div>
               <p className="mb-8 text-lg leading-relaxed text-gray-600 md:text-xl">
-                The same modules power every surface - ceiling, wall, floor, and table - connected through the universal port system. A seamless, integrated solution for all your spatial needs.
+                The same modules power every surface - Ceiling, Wall, Floor, and Table - connected through the universal port system. 
               </p>
             
             </div>

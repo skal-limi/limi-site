@@ -126,7 +126,7 @@ const FinalHeroSection = () => {
           </p>
           <Link
             href="#"
-            className="inline-block rounded-3xl mt-8 px-8 mb-10 py-3 border-2 border-white text-white font-medium hover:bg-white hover:text-black transition-colors duration-300"
+            className="inline-block rounded-md mt-8 px-4 mb-10 py-1 border-2 border-white text-white font-medium hover:bg-white hover:text-black transition-colors duration-300"
           >
             Discover more
           </Link>
