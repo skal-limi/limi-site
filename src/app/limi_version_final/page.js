@@ -34,7 +34,6 @@ import MobileAppSection from "./components/mobile-app/MobileAppSection";
 import PrinciplesSection from "./components/principles/PrinciplesSection";
 import IntegrationShowcaseSection from "./components/integration/IntegrationShowcaseSection";
 import StickyImagesSection from "./components/sticky-images/StickyImagesSection";
-import Footer from "./components/Footer";
 import Bento from "./components/bento/Bento";
 import ModularHeroSection from "./components/hero/ModularHeroSection";
 import HowItWorks from "./components/HowItWorks";
@@ -44,7 +43,12 @@ import LightSection from "./components/LightSection";
 import MapSection from "./components/MapSection";
 import OfferingsSection from "./components/OfferingsSection";
 import FinalHeroSection from "./components/hero/FinalHeroSection";
-
+import ImageShowcase from "./components/version2/ImageShowcase";
+import ModulesShowcase from "./components/version2/ModulesShowcase";
+import PlugPlayInteract from "./components/version2/PlugPlayInteract";
+import ModularSurfaces from "./components/version2/ModularSurfaces";
+import Locations from "./components/version2/Locations";
+import Footer from "./components/version2/Footer";
 
 // Simplified dynamic imports with error handling
 const TM01ShowcaseSection = dynamic(
@@ -409,43 +413,52 @@ export default function LimiVersionFinalPage() {
         <main className="transition-opacity duration-300 opacity-100">
           {/* Video Hero Section */}
           <FinalHeroSection />
-          <div id="about">
+          <ImageShowcase />
+          <ModulesShowcase />
+          <ModularSurfaces />
+          <PlugPlayInteract />
+          <MobileAppSection />
+          <IntegrationShowcaseSection />
+          <ComplexCarousel />
+          <Locations />
+          <Footer />
+          {/* <div id="about">
             <VideoHeroSection />
-          </div>
+          </div> */}
           {/* Transform Section */}
           {/* <TransformHeroSection /> */}
           {/* Problem Section */}
           {/* <HeroInfoSection /> */}
-          <KhalahHeroSection />
-          <div id="technology">
+          {/* <KhalahHeroSection /> */}
+          {/* <div id="technology">
             <ModularHeroSection />
-          </div>
+          </div> */}
           {/*  Section 5*/}
-          <MobileAppSection />
+
           {/* Integration Showcase Section - Seamlessly connect with your favorite tools */}
-          <div id="integration">
+          {/* <div id="integration">
             <IntegrationShowcaseSection />
-          </div>
+          </div> */}
           {/* Modular Intelligence Section */}
-          <AssemblyScroll />
+          {/* <AssemblyScroll /> */}
           {/* The Hub Section */}
           {/*Modularity Section */}
-          <ReimagineSection />
+          {/* <ReimagineSection /> */}
           {/*  Section 4*/}
-          <PrinciplesSection />
-          <LightSection />
+          {/* <PrinciplesSection /> */}
+          {/* <LightSection />
           <MapSection />
           <div id="modules">
             <OfferingsSection />
-          </div>
+          </div> */}
           {/* Section 10 */}
           {/* <div id="features">
             <BentoFeaturesSection />
           </div> */}
           {/* New Bento Section */}
-          <BentoNewSection />
+          {/* <BentoNewSection /> */}
           {/*  Ecosystem Section */}
-          <TM01ShowcaseSection />
+          {/* <TM01ShowcaseSection /> */}
           {/* Sticky Images Section - Wrapper for 3 scrolls */}
           {/* <div className="relative hidden md:block" style={{ height: "400vh" }}>
             <div className="sticky top-0 h-screen">
@@ -461,18 +474,18 @@ export default function LimiVersionFinalPage() {
           {/* Section 11 */}
           {/* <MainHeroSection /> */}
           {/* Complex Carousel Section */}
-          <div className="py-16 bg-white light-section-white">
+          {/* <div className="py-16 bg-white light-section-white">
             <ComplexCarousel />
-          </div>
-          <div id="contact">
+          </div> */}
+          {/* <div id="contact">
             <FutureSection />
-          </div>
+          </div> */}
         </main>
 
         {/* Footer Container with Scroll  */}
-        <div ref={footerContainerRef} className="w-full pb-4 bg-[#F7F7F7]">
+        {/* <div ref={footerContainerRef} className="w-full pb-4 bg-[#F7F7F7]">
           <Footer />
-        </div>
+        </div> */}
       </div>
     </>
   );

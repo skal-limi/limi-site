@@ -1,0 +1,83 @@
+"use client";
+
+import React from 'react';
+import Image from 'next/image';
+
+const Locations = () => {
+  const locations = [
+    {
+      country: "United Kingdom",
+      address: "123 Tech Park, London, UK"
+    },
+    {
+      country: "Dubai",
+      address: "Dubai Internet City, Dubai, UAE"
+    },
+    {
+      country: "China",
+      address: "Shenzhen Hi-Tech Park, China"
+    }
+  ];
+
+  return (
+    <div className="w-full p-10">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-12">
+        {/* Left Content */}
+        <div className="w-full md:w-1/2 space-y-8">
+          <div className="mb-8">
+            <Image 
+              src="/limi-logo.png" 
+              alt="LIMI Logo" 
+              width={120} 
+              height={40} 
+            />
+          </div>
+          
+          <div className="space-y-8">
+            {locations.map((location, index) => (
+              <div key={index} className="flex items-start space-x-4">
+                <div className="mt-1">
+                  <svg 
+                    className="w-6 h-6 text-gray-400" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round" 
+                      strokeWidth={2} 
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" 
+                    />
+                    <path 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round" 
+                      strokeWidth={2} 
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" 
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold">{location.country}</h3>
+                  <p className="text-gray-400">{location.address}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Image */}
+        <div className="w-full md:w-1/2">
+          <div className="relative w-full h-96 md:h-full bg-gray-100 rounded-lg overflow-hidden">
+            {/* Replace with your actual image */}
+            <div className="w-full h-full flex items-center justify-center text-gray-400">
+              Map or Office Image
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Locations;

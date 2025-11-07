@@ -40,10 +40,16 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         {/* Theme and Viewport */}
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="msapplication-TileColor" content="#000000" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
+        
+        {/* Favicon for light/dark mode */}
+        <link rel="icon" href="/logo/limi-logo-black.svg" media="(prefers-color-scheme: light)" />
+        <link rel="icon" href="/logo/limi-logo-white.svg" media="(prefers-color-scheme: dark)" />
+        <link rel="alternate icon" href="/favicon.ico" />
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
