@@ -33,7 +33,7 @@ const ModulesShowcase = () => {
               </p>
               <Link
                 href="/modules"
-                className="inline-flex items-center justify-center rounded-md bg-[#6B6C70] px-4 py-2 text-base font-medium text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 md:text-lg"
+                className="inline-flex items-center justify-center rounded-md bg-[#6B6C70] px-4 py-2 text-base font-medium text-white transition-colors hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 md:text-lg"
               >
                 Explore our modules
               </Link>
