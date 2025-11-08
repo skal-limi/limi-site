@@ -92,19 +92,16 @@ export default function MobileAppSection() {
         }}
       >
         {/* Heading */}
-        <h2 
+        <p 
           ref={headingRef}
-          className="mb-3"
+          className="mb-3 text-3xl font-medium text-white md:text-4xl lg:text-5xl"
           style={{
-            fontFamily: "var(--font-amenti), serif",
-            fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
-            fontWeight: 800,
             lineHeight: 1.1,
             letterSpacing: "0.02em",
             color: "white"
           }}
         >AI Powered by a Hub. Controlled by You.
-        </h2>
+        </p>
 
         {/* Subtext */}
         <p 

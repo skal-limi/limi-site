@@ -9,7 +9,7 @@ const ModulesShowcase = () => {
         <div className="flex flex-col items-center justify-center gap-12 lg:flex-row lg:gap-16">
           {/* Image Section - Left Side - Slightly larger */}
           <div className="w-full lg:w-[60%]">
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-gray-100">
+            <div className="relative aspect-[16/11] w-full overflow-hidden bg-gray-100">
               <Image
                 src="/images/modules-showcase.jpg" // Update this path to your actual image
                 alt="Adaptive System Modules"
@@ -28,7 +28,7 @@ const ModulesShowcase = () => {
                 <span className="text-[#98cca5]">One</span> install.<br />
                 <span className="text-[#98cca5]">Infinite</span> possibilities
               </p>
-              <p className="mb-8 text-lg leading-relaxed text-black md:text-3xl">
+              <p className="mb-8 text-lg font-normal text-[#A4A5A6] md:text-3xl">
                 An adaptive system according to your evolving needs
               </p>
               <Link
