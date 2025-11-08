@@ -254,7 +254,7 @@ export default function IntegrationShowcaseSection() {
           className="relative overflow-hidden order-1 md:order-2"
           style={{
             borderRadius: "20px",
-            padding: "20px 40px 20px 20px",
+            padding: "20px",
             minHeight: "clamp(300px, 50vh, 500px)",
             maxHeight: "500px",
           }}
@@ -313,6 +313,7 @@ export default function IntegrationShowcaseSection() {
                   style={{
                     display: "flex",
                     flexDirection: "column",
+                    alignItems: "center",
                     gap: "20px",
                   }}
                 >

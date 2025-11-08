@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { gsap } from 'gsap';
-import { useMediaQuery } from '../hooks/useMediaQuery';
 import Image from 'next/image';
 
 const cards = [
@@ -33,11 +32,15 @@ export default function ComplexCarousel() {
       const cardWidth = firstChild?.offsetWidth || 300;
 
       // read gap from computed style on track (fallback 24px)
-      const gapPx = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '24') || 24;
+      const gapPx =
+        parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '24') || 24;
 
       const vw = el.clientWidth;
       // how many full cards can fit? clamp 1..3
-      const count = Math.max(1, Math.min(3, Math.floor((vw + gapPx) / (cardWidth + gapPx))));
+      const count = Math.max(
+        1,
+        Math.min(3, Math.floor((vw + gapPx) / (cardWidth + gapPx)))
+      );
       setVisibleCount(count);
 
       // clamp index and snap position (no animation)
@@ -67,15 +70,10 @@ export default function ComplexCarousel() {
   const atStart = currentIndex <= 0;
   const atEnd = currentIndex >= maxIndex;
 
-  // Progress (no overrun)
-  const lastVisible = Math.min(currentIndex + visibleCount, cards.length);
-  const progress = Math.min(1, lastVisible / cards.length);
-  const progressPercentage = Math.round(progress * 100);
-
   // Pixel-based animation only (no inline translateX%)
   const animateToIndex = useCallback((targetIndex, { duration = 0.6 } = {}) => {
     if (!trackRef.current || isAnimating) return;
-    
+
     const firstChild = trackRef.current.children[0];
     if (!firstChild) return;
 
@@ -85,13 +83,13 @@ export default function ComplexCarousel() {
 
     // Kill any existing animations on this element
     gsap.killTweensOf(trackRef.current);
-    
+
     // Set initial state
     gsap.set(trackRef.current, { willChange: 'transform' });
-    
+
     // Start animation
     setIsAnimating(true);
-    
+
     gsap.to(trackRef.current, {
       x: offset,
       duration,
@@ -114,12 +112,10 @@ export default function ComplexCarousel() {
     e?.preventDefault();
     e?.stopPropagation();
     if (isAnimating || atEnd) return;
-    
-    // Calculate next index and update state in one go
+
     const nextIndex = Math.min(currentIndex + visibleCount, maxIndex);
     setCurrentIndex(nextIndex);
-    
-    // Use requestAnimationFrame to ensure state is updated before animation starts
+
     requestAnimationFrame(() => {
       animateToIndex(nextIndex);
     });
@@ -129,12 +125,10 @@ export default function ComplexCarousel() {
     e?.preventDefault();
     e?.stopPropagation();
     if (isAnimating || atStart) return;
-    
-    // Calculate previous index and update state in one go
+
     const prevIndex = Math.max(currentIndex - visibleCount, 0);
     setCurrentIndex(prevIndex);
-    
-    // Use requestAnimationFrame to ensure state is updated before animation starts
+
     requestAnimationFrame(() => {
       animateToIndex(prevIndex);
     });
@@ -172,29 +166,117 @@ export default function ComplexCarousel() {
 
   return (
     <section className="bg-white text-black py-12 sm:py-16 lg:py-20 w-full overflow-hidden">
-      <div className="w-full">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-8  px-6 sm:px-12 lg:px-24 xl:px-32">
-          <h2
-            className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.5rem] lg:text-[4rem] font-bold leading-tight max-w-4xl"
-            style={{ fontFamily: 'var(--font-amenti, Poppins, system-ui, sans-serif)' }}
-          >
-            Where It Changes Everything
-         </h2>
+        <div className="w-full mb-6">
+          <p className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.5rem] lg:text-[3.5rem] font-[600] text-center">
+            Where Our System can be used
+          </p>
+        </div>
 
-          <div className="flex gap-2 self-end">
+        {/* Carousel Container */}
+        <div className="relative">
+          {/* Desktop Navigation Buttons (left/right) */}
+          <div className="hidden md:block">
+            <div className="absolute inset-y-0 left-0 flex items-center -ml-12 lg:-ml-20 z-10">
+              <button
+                onClick={goToPrev}
+                disabled={atStart}
+                aria-label="Previous slide"
+                className={`p-3 rounded-full transition-all cursor-pointer duration-200 transform active:scale-95 ${
+                  atStart
+                    ? 'text-gray-400 cursor-not-allowed'
+                    : 'text-gray-800 hover:scale-105 focus:outline-none'
+                }`}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="absolute inset-y-0 right-0 flex items-center -mr-12 lg:-mr-20 z-10">
+              <button
+                onClick={goToNext}
+                disabled={atEnd}
+                aria-label="Next slide"
+                className={`p-3 rounded-full transition-all cursor-pointer duration-200 transform active:scale-95 ${
+                  atEnd
+                    ? 'text-gray-400 cursor-not-allowed'
+                    : 'text-gray-800 hover:scale-105 focus:outline-none'
+                }`}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {/* Carousel */}
+          <div
+            ref={viewportRef}
+            className="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          >
+            <div
+              ref={trackRef}
+              className="flex gap-6 will-change-transform w-max py-4"
+            >
+              {cards.map((card) => (
+                <div key={card.id} className="flex-shrink-0">
+                  <div className="relative overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 w-[260px] h-[320px] sm:w-[280px] sm:h-[340px] md:w-[360px] md:h-[450px] lg:w-[400px] lg:h-[450px] rounded-lg">
+                    <div className="absolute inset-0 bg-gray-200">
+                      <Image
+                        src={card.img}
+                        alt={card.alt}
+                        fill
+                        className="object-cover w-full h-full"
+                        sizes="(max-width: 640px) 260px, (max-width: 768px) 280px, (max-width: 1024px) 360px, 400px"
+                        priority={card.id === "c1"}
+                      />
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 px-4 sm:px-6 pb-4 pt-8 bg-gradient-to-t from-black/80 to-transparent">
+                      <div className="inline-block bg-black/60 text-white px-3 py-1.5 mb-2 rounded">
+                        <h3 className="text-lg sm:text-xl font-bold">{card.title}</h3>
+                      </div>
+                      <p className="text-white/90 text-xs sm:text-sm">{card.sub}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* A11y live region */}
+            <div className="sr-only" aria-live="polite" aria-atomic="true">
+              {`Slide ${Math.min(currentIndex + 1, cards.length)} of ${cards.length}`}
+            </div>
+          </div>
+
+          {/* Mobile Navigation Buttons (below carousel) */}
+          <div className="mt-4 flex items-center justify-center gap-6 md:hidden">
             <button
               onClick={goToPrev}
               disabled={atStart}
               aria-label="Previous slide"
-              className={`p-2 rounded-full transition-all duration-200 transform active:scale-95 ${
+              className={`p-2 rounded-full border transition-all duration-200 transform active:scale-95 ${
                 atStart
-                  ? 'text-gray-300 cursor-not-allowed'
-                  : 'text-emerald-600 hover:bg-emerald-50 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-200 focus:ring-opacity-50'
+                  ? 'text-gray-400 border-gray-200 cursor-not-allowed'
+                  : 'text-gray-800 border-gray-300 hover:scale-105'
               }`}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 19l-7-7 7-7"
+                />
               </svg>
             </button>
 
@@ -202,70 +284,29 @@ export default function ComplexCarousel() {
               onClick={goToNext}
               disabled={atEnd}
               aria-label="Next slide"
-              className={`p-2 rounded-full transition-all duration-200 transform active:scale-95 ${
+              className={`p-2 rounded-full border transition-all duration-200 transform active:scale-95 ${
                 atEnd
-                  ? 'text-gray-300 cursor-not-allowed'
-                  : 'text-emerald-600 hover:bg-emerald-50 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-200 focus:ring-opacity-50'
+                  ? 'text-gray-400 border-gray-200 cursor-not-allowed'
+                  : 'text-gray-800 border-gray-300 hover:scale-105'
               }`}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
               </svg>
             </button>
           </div>
         </div>
-
-        {/* Carousel */}
-        <div ref={viewportRef} className="relative w-full overflow-x-visible">
-          <div
-            ref={trackRef}
-            className="flex gap-6 will-change-transform w-max pl-6 sm:pl-12 lg:pl-24 xl:pl-32"
-            // IMPORTANT: no inline transform here; GSAP controls x
-          >
-            {cards.map((card) => (
-              <div key={card.id} className="flex-shrink-0">
-                <div className="relative overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 w-[280px] h-[350px] md:w-[360px] md:h-[450px] lg:w-[400px] rounded-lg lg:h-[450px]">
-                  <div className="absolute inset-0 bg-gray-200">
-                    <Image
-                      src={card.img}
-                      alt={card.alt}
-                      fill
-                      className="object-cover w-full h-full"
-                      sizes="(max-width: 768px) 280px, (max-width: 1024px) 360px, 400px"
-                      priority={card.id === "c1"}
-                    />
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 px-6 pb-4 pt-10 bg-gradient-to-t from-black/80 to-transparent">
-                    <div className="inline-block bg-black/60 text-white px-3 py-1.5 mb-2 rounded">
-                      <h3 className="text-xl font-bold">{card.title}</h3>
-                    </div>
-                    <p className="text-white/90 text-sm">{card.sub}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        {/* Progress Bar */}
-        <div className="mt-10 max-w-5xl mx-auto">
-          <div
-            className="relative h-1.5 bg-gray-200 rounded-full overflow-hidden"
-            role="progressbar"
-            aria-valuenow={progressPercentage}
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <div
-              className="absolute top-0 left-0 h-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600 transition-[width] duration-300"
-              style={{ width: `${progressPercentage}%` }}
-            />
-          </div>
-        </div>
-
-        {/* A11y live region */}
-        <div className="sr-only" aria-live="polite" aria-atomic="true">
-          {`Slide ${Math.min(currentIndex + 1, cards.length)} of ${cards.length}`}
-        </div>
-      </div>
       </div>
     </section>
   );
