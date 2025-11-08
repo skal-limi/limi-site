@@ -17,7 +17,7 @@ const PlugPlayInteract = () => {
   }, []);
 
   return (
-    <div className="w-full bg-white py-16">
+    <div className="w-full bg-white py-16 relative" style={{ minHeight: '100vh', position: 'relative' }}>
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16 relative">
@@ -127,10 +127,10 @@ const PlugPlayInteract = () => {
             >
               The Ambient AI Activates
             </h3>
-        
           </div>
         </div>
       </div>
+
     </div>
   );
 };

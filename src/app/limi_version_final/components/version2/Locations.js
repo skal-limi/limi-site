@@ -58,7 +58,7 @@ const Locations = () => {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold">{location.country}</h3>
+                  <p className="text-xl font-semibold">{location.country}</p>
                   <p className="text-black">{location.address}</p>
                 </div>
               </div>

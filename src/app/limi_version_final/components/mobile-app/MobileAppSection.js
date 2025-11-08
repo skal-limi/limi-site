@@ -77,7 +77,7 @@ export default function MobileAppSection() {
     <section 
       id="mobile-app"
       ref={sectionRef}
-      className="w-full flex items-center px-4 py-8 md:px-8 md:py-12 lg:px-32 lg:py-16"
+      className="w-full flex items-center justify-center min-h-screen max-h-screen overflow-hidden px-4 py-8 md:px-8 lg:px-32"
       aria-label="Mobile app"
       style={{
         backgroundColor: "#000000"
@@ -85,7 +85,11 @@ export default function MobileAppSection() {
     >
       {/* Content Container */}
       <div 
-        className="w-full max-w-7xl mx-auto text-center"
+        className="w-full max-w-7xl mx-auto text-center flex flex-col justify-center items-center"
+        style={{
+          height: "calc(100vh - 8rem)",
+          padding: '1rem 0'
+        }}
       >
         {/* Heading */}
         <h2 
@@ -144,7 +148,8 @@ export default function MobileAppSection() {
               width: "100%",
               maxWidth: "1000px",
               aspectRatio: "16/10",
-              minHeight: "280px"
+              maxHeight: "60vh",
+              minHeight: "200px"
             }}
           >
             <video 
@@ -171,6 +176,12 @@ export default function MobileAppSection() {
       <style jsx>{`
         .dashboard-video-container {
           padding: 0 1rem;
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex: 1;
+          min-height: 0;
         }
         
         @media (max-width: 768px) {
@@ -178,10 +189,6 @@ export default function MobileAppSection() {
             padding: 0 0.5rem !important;
           }
           
-          .gallery-grid {
-            flex-direction: column !important;
-            gap: clamp(1.5rem, 4vw, 2.5rem) !important;
-          }
           
           .video-container {
             width: 100% !important;
