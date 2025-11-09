@@ -130,8 +130,8 @@ const TransformHeroSection = () => {
                   "px-[clamp(1rem,3vw,1.25rem)] py-[clamp(0.75rem,2.5vw,0.9rem)]",
                   "rounded-[clamp(6px,2vw,10px)] text-[clamp(0.9rem,2.5vw,1rem)] font-semibold transition-all",
                   isPrimary
-                    ? "bg-[#3BAE5E] text-white shadow-[0_6px_16px_rgba(0,0,0,0.12)] hover:bg-[#319C53] hover:-translate-y-[1px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#3BAE5E]"
-                    : "bg-transparent text-white border-2 border-white hover:bg-white/5 hover:-translate-y-[1px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white",
+                    ? "bg-[#3BAE5E] text-white shadow-[0_6px_16px_rgba(0,0,0,0.12)] hover:bg-[#319C53] hover:-translate-y-[1px] focus-visible:outline focus-visible:outline-[#3BAE5E]"
+                    : "bg-transparent text-white border-2 border-white hover:bg-white/5 hover:-translate-y-[1px] focus-visible:outline focus-visible:outline-white",
                 ].join(" ")}
               >
                 {cta.text}
