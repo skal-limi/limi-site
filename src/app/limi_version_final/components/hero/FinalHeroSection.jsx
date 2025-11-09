@@ -154,7 +154,7 @@ const FinalHeroSection = () => {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-y-0 left-0 z-40 transition-all duration-500 ease-in-out transform ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-[9999] transition-all duration-500 ease-in-out transform ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'
           } sm:w-[50%] w-[100%] bg-white flex overflow-hidden`}
       >
         {/* Left Side - Menu Items */}
