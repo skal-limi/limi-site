@@ -24,7 +24,7 @@ const ModularSurfaces = () => {
   return (
     <section className="w-full min-h-screen bg-white py-16 md:py-24 flex items-center justify-center">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-center gap-12 lg:flex-row lg:gap-16">
+        <div className="flex flex-col items-center justify-center gap-12 lg:flex-row lg:gap-8">
           {/* Left Side - Surface Cards */}
           <div className="w-full lg:w-1/2">
             <div className="grid grid-cols-2 gap-4">
@@ -54,14 +54,14 @@ const ModularSurfaces = () => {
           
           {/* Right Side - Content */}
           <div className="flex w-full flex-col justify-center lg:w-1/2">
-            <div className="max-w-md">
-              <div className="relative pb-8 mb-8">
-                <p className="mb-6 text-3xl font-medium leading-tight tracking-tight text-black md:text-4xl lg:text-5xl">
+            <div className="max-w-lg">
+              <div className="relative pb-8 mb-4">
+                <p className=" text-3xl font-medium leading-tight tracking-tight text-black md:text-4xl lg:text-5xl">
                   Modular Intelligent for Every Surface
                 </p>
                 <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gray-200"></div>
               </div>
-              <p className="mb-8 text-lg leading-relaxed text-gray-600 md:text-xl">
+              <p className="mb-8 text-lg font-medium  text-gray-600 md:text-2xl">
                 The same modules power every surface - Ceiling, Wall, Floor, and Table - connected through the universal port system. 
               </p>
             

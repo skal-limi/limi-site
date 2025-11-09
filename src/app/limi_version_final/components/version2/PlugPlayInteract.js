@@ -122,7 +122,7 @@ const PlugPlayInteract = () => {
           className="px-4 py-1 bg-[#6B6C70] text-white rounded text-xl font-medium shadow-md  transition-all active:scale-95"
           style={{ fontFamily: "Poppins, sans-serif" }}
         >
-          Configure →
+          Configure &gt;
         </button>
       </div>
     </div>

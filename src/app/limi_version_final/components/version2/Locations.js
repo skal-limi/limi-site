@@ -58,8 +58,8 @@ const Locations = () => {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-xl font-semibold">{location.country}</p>
-                  <p className="text-black">{location.address}</p>
+                  <p className="text-xl font-medium">{location.country}</p>
+                  <p className="text-black font-medium">{location.address}</p>
                 </div>
               </div>
             ))}
@@ -71,7 +71,7 @@ const Locations = () => {
           <div className="relative w-full h-full min-h-96 bg-gray-100 overflow-hidden">
             {/* Replace with your actual image */}
             <div className="w-full h-full flex items-center justify-center text-gray-400">
-              Map or Office Image
+              <span className="font-medium">Map or Office Image</span>
             </div>
           </div>
         </div>

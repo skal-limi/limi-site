@@ -235,8 +235,8 @@ export default function ComplexCarousel() {
                         priority={card.id === "c1"}
                       />
                     </div>
-                    <div className="absolute bottom-0 left-0 right-0 px-4 sm:px-6 pb-4 pt-8 bg-gradient-to-t from-black/90 via-black/70 to-transparent">
-                      <div className="inline-block bg-gradient-to-r from-black/90 to-black/70 text-white px-4 py-1.5 mb-2 rounded-md shadow-md">
+                    <div className="absolute bottom-0 left-0 right-0 px-4 sm:px-6 pb-8 pt-8 bg-gradient-to-t from-black/95 via-black/85 to-transparent">
+                      <div className="inline-block text-white py-1.5 rounded-md shadow-md">
                         <p className="text-lg sm:text-xl font-bold">{card.title}</p>
                       </div>
                       <p className="text-white/90 text-xs sm:text-sm">{card.sub}</p>

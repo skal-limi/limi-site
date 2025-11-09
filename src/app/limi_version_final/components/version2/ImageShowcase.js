@@ -20,12 +20,12 @@ const ImageShowcase = () => {
           </div>
           
           {/* Text Content */}
-          <div className="relative z-10 flex h-full flex-col justify-end p-8 text-white md:p-12 lg:p-16">
+          <div className="relative z-10 flex h-full flex-col pb-[8rem] justify-end p-8 text-white">
             <div className="max-w-4xl">
               <p className="mb-4 text-3xl font-bold md:text-4xl lg:text-5xl">
                 An Invisible System For Spatial AI
               </p>
-              <p className="mb-8 text-lg leading-relaxed md:text-2xl">
+              <p className="mb-12 text-lg  leading-relaxed md:text-2xl">
                 Blending cutting-edge technology<br />
                 with design seamlessly
               </p>

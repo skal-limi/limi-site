@@ -8,6 +8,7 @@ const FinalHeroSection = () => {
   const [activeItem, setActiveItem] = useState(0); // Set default to About Limi
   const [mobileExpandedItem, setMobileExpandedItem] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   // Check if we're on mobile after component mounts (client-side only)
   useEffect(() => {
@@ -15,15 +16,27 @@ const FinalHeroSection = () => {
       setIsMobile(window.innerWidth < 640);
     };
     
-    // Set initial value
-    checkIfMobile();
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 10;
+      if (scrolled !== isScrolled) {
+        setIsScrolled(scrolled);
+      }
+    };
     
-    // Add event listener for window resize
+    // Set initial values
+    checkIfMobile();
+    handleScroll();
+    
+    // Add event listeners
     window.addEventListener('resize', checkIfMobile);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     
     // Cleanup
-    return () => window.removeEventListener('resize', checkIfMobile);
-  }, []);
+    return () => {
+      window.removeEventListener('resize', checkIfMobile);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [isScrolled]);
 
   // Prevent body scroll when menu is open
   useEffect(() => {
@@ -57,7 +70,7 @@ const FinalHeroSection = () => {
     };
   }, [isMenuOpen]);
   return (
-    <div className="relative h-screen w-full overflow-visible">
+    <div className="relative h-screen w-full overflow-visible pt-[76px] sm:pt-[96px]">
       {/* Background Video */}
       <div className="absolute inset-0 z-0">
         <video
@@ -74,7 +87,13 @@ const FinalHeroSection = () => {
       </div>
 
       {/* Header */}
-      <header className="relative z-10 w-full px-6 sm:px-20 pt-10">
+      <header 
+        className={`fixed top-0 left-0 right-0 z-50 w-full px-6 sm:px-8 pt-4 pb-4 transition-all duration-300 ease-in-out transform ${
+          isScrolled 
+            ? 'bg-black/80 backdrop-blur-sm -translate-y-full hover:translate-y-0' 
+            : 'bg-gradient-to-b from-black to-transparent pt-10'
+        }`}
+      >
         <div className="flex items-center justify-between">
           {/* Left - Menu - Always visible */}
           <div
@@ -118,7 +137,7 @@ const FinalHeroSection = () => {
       </header>
 
       {/* Hero Content */}
-      <div className="relative z-10 h-full flex items-end pb-[10rem] px-6 sm:px-20">
+      <div className="relative z-10 h-full flex items-end pb-[8rem] px-6 sm:px-20">
         <div className="max-w-3xl text-white">
           <p className="text-5xl md:text-5xl font-medium mb-2 leading-tight w-full">
             Introducing<br />
@@ -126,7 +145,7 @@ const FinalHeroSection = () => {
           </p>
           <Link
             href="#"
-            className="inline-block rounded-md mt-8 px-4 mb-10 py-1 border-2 border-white text-white font-medium hover:bg-white hover:text-black transition-colors duration-300"
+            className="inline-block rounded-md mt-8 px-4 mb-10 py-1 border-2 border-white/85 text-white font-medium hover:bg-white hover:text-black transition-colors duration-300"
           >
             Discover more
           </Link>
