@@ -5,17 +5,22 @@ import dynamic from "next/dynamic";
 import { gsap } from "./lib/gsapConfig";
 
 // Polyfill for requestIdleCallback
-const requestIdleCallback = typeof window !== 'undefined' 
-  ? (window.requestIdleCallback || ((cb) => setTimeout(() => cb({ didTimeout: false, timeRemaining: () => 0 }), 1)))
-  : () => {};
+const requestIdleCallback =
+  typeof window !== "undefined"
+    ? window.requestIdleCallback ||
+      ((cb) =>
+        setTimeout(() => cb({ didTimeout: false, timeRemaining: () => 0 }), 1))
+    : () => {};
 
-const cancelIdleCallback = typeof window !== 'undefined'
-  ? (window.cancelIdleCallback || clearTimeout)
-  : () => {};
+const cancelIdleCallback =
+  typeof window !== "undefined"
+    ? window.cancelIdleCallback || clearTimeout
+    : () => {};
 
 // Check if iOS
-const isIOS = typeof window !== 'undefined' && 
-  /iPad|iPhone|iPod/.test(navigator.userAgent) && 
+const isIOS =
+  typeof window !== "undefined" &&
+  /iPad|iPhone|iPod/.test(navigator.userAgent) &&
   !window.MSStream;
 import Header from "./components/header/Header";
 import MainHeroSection from "./components/hero/MainHeroSection";
@@ -29,7 +34,6 @@ import MobileAppSection from "./components/mobile-app/MobileAppSection";
 import PrinciplesSection from "./components/principles/PrinciplesSection";
 import IntegrationShowcaseSection from "./components/integration/IntegrationShowcaseSection";
 import StickyImagesSection from "./components/sticky-images/StickyImagesSection";
-import Footer from "./components/Footer";
 import Bento from "./components/bento/Bento";
 import ModularHeroSection from "./components/hero/ModularHeroSection";
 import HowItWorks from "./components/HowItWorks";
@@ -38,45 +42,66 @@ import FutureSection from "./components/FutureSection";
 import LightSection from "./components/LightSection";
 import MapSection from "./components/MapSection";
 import OfferingsSection from "./components/OfferingsSection";
+import FinalHeroSection from "./components/hero/FinalHeroSection";
+import ImageShowcase from "./components/version2/ImageShowcase";
+import ModulesShowcase from "./components/version2/ModulesShowcase";
+import PlugPlayInteract from "./components/version2/PlugPlayInteract";
+import ModularSurfaces from "./components/version2/ModularSurfaces";
+import Locations from "./components/version2/Locations";
+import Footer from "./components/version2/Footer";
 
 // Simplified dynamic imports with error handling
 const TM01ShowcaseSection = dynamic(
-  () => import("./components/showcase/TM01ShowcaseSection")
-    .then(mod => mod?.default || (() => <div className="h-screen bg-gray-100" />))
-    .catch(() => () => <div className="h-screen bg-gray-100" />),
-  { 
-    ssr: false, 
-    loading: () => <div className="h-screen bg-gray-100" /> 
+  () =>
+    import("./components/showcase/TM01ShowcaseSection")
+      .then(
+        (mod) =>
+          mod?.default || (() => <div className="h-screen bg-gray-100" />)
+      )
+      .catch(() => () => <div className="h-screen bg-gray-100" />),
+  {
+    ssr: false,
+    loading: () => <div className="h-screen bg-gray-100" />,
   }
 );
 
 const BentoFeaturesSection = dynamic(
-  () => import("./components/bento/BentoFeaturesSection")
-    .then(mod => mod?.default || (() => <div className="min-h-screen bg-gray-900" />))
-    .catch(() => () => <div className="min-h-screen bg-gray-900" />),
-  { 
-    ssr: false, 
-    loading: () => <div className="min-h-screen bg-gray-900" /> 
+  () =>
+    import("./components/bento/BentoFeaturesSection")
+      .then(
+        (mod) =>
+          mod?.default || (() => <div className="min-h-screen bg-gray-900" />)
+      )
+      .catch(() => () => <div className="min-h-screen bg-gray-900" />),
+  {
+    ssr: false,
+    loading: () => <div className="min-h-screen bg-gray-900" />,
   }
 );
 
 const FeaturesCarousel = dynamic(
-  () => import("./components/features/FeaturesCarousel")
-    .then(mod => mod?.default || (() => <div className="h-screen bg-white" />))
-    .catch(() => () => <div className="h-screen bg-white" />),
-  { 
-    ssr: false, 
-    loading: () => <div className="h-screen bg-white" /> 
+  () =>
+    import("./components/features/FeaturesCarousel")
+      .then(
+        (mod) => mod?.default || (() => <div className="h-screen bg-white" />)
+      )
+      .catch(() => () => <div className="h-screen bg-white" />),
+  {
+    ssr: false,
+    loading: () => <div className="h-screen bg-white" />,
   }
 );
 
 const ProcessHorizontalSlider = dynamic(
-  () => import("./components/process/ProcessHorizontalSlider")
-    .then(mod => mod?.default || (() => <div className="h-screen bg-black" />))
-    .catch(() => () => <div className="h-screen bg-black" />),
-  { 
-    ssr: false, 
-    loading: () => <div className="h-screen bg-black" /> 
+  () =>
+    import("./components/process/ProcessHorizontalSlider")
+      .then(
+        (mod) => mod?.default || (() => <div className="h-screen bg-black" />)
+      )
+      .catch(() => () => <div className="h-screen bg-black" />),
+  {
+    ssr: false,
+    loading: () => <div className="h-screen bg-black" />,
   }
 );
 
@@ -86,12 +111,16 @@ const SupportedAppsSection = dynamic(
 );
 
 const BentoNewSection = dynamic(
-  () => import("./components/BentoNewSection")
-    .then(mod => mod?.default || (() => <div className="min-h-screen bg-black" />))
-    .catch(() => () => <div className="min-h-screen bg-black" />),
-  { 
-    ssr: false, 
-    loading: () => <div className="min-h-screen bg-black" /> 
+  () =>
+    import("./components/BentoNewSection")
+      .then(
+        (mod) =>
+          mod?.default || (() => <div className="min-h-screen bg-black" />)
+      )
+      .catch(() => () => <div className="min-h-screen bg-black" />),
+  {
+    ssr: false,
+    loading: () => <div className="min-h-screen bg-black" />,
   }
 );
 
@@ -100,12 +129,15 @@ import "lenis/dist/lenis.css";
 
 // Dynamic import for ComplexCarousel with error handling
 const ComplexCarousel = dynamic(
-  () => import("@/app/components/ComplexCarousel")
-    .then(mod => mod?.default || (() => <div className="h-screen bg-white" />))
-    .catch(() => () => <div className="h-screen bg-white" />),
-  { 
-    ssr: false, 
-    loading: () => <div className="h-screen bg-white" /> 
+  () =>
+    import("@/app/components/ComplexCarousel")
+      .then(
+        (mod) => mod?.default || (() => <div className="h-screen bg-white" />)
+      )
+      .catch(() => () => <div className="h-screen bg-white" />),
+  {
+    ssr: false,
+    loading: () => <div className="h-screen bg-white" />,
   }
 );
 
@@ -129,110 +161,115 @@ export default function LimiVersionFinalPage() {
   // Initialize Lenis with iOS compatibility
   useEffect(() => {
     // Skip on server-side
-    if (typeof window === 'undefined') return;
-    
+    if (typeof window === "undefined") return;
+
     // Apply iOS-specific fixes
     if (isIOS) {
-      document.documentElement.style.scrollBehavior = 'auto';
+      document.documentElement.style.scrollBehavior = "auto";
     }
-    
+
     // Defer Lenis initialization until after first paint
-    const idleId = requestIdleCallback(() => {
-      // Ultra-responsive Lenis configuration for smooth, fast scrolling at 60+ FPS
-      lenisRef.current = new Lenis({
-        duration: 1.0, // Balanced duration for smooth but responsive feel
-        easing: (t) => 1 - Math.pow(1 - t, 3), // Cubic ease-out for natural deceleration
-        direction: "vertical",
-        gestureDirection: "vertical",
-        smooth: true,
-        mouseMultiplier: 1.2, // Increased for more responsive mouse scrolling
-        smoothTouch: false, // Disabled for performance
-        touchMultiplier: 2, // Enhanced touch responsiveness
-        wheelMultiplier: 1.2, // Increased for faster wheel scrolling
-        infinite: false,
-        autoResize: true,
-        normalizeWheel: true,
-        syncTouch: false, // Disable for better performance
-      });
+    const idleId = requestIdleCallback(
+      () => {
+        // Ultra-responsive Lenis configuration for smooth, fast scrolling at 60+ FPS
+        lenisRef.current = new Lenis({
+          duration: 1.0, // Balanced duration for smooth but responsive feel
+          easing: (t) => 1 - Math.pow(1 - t, 3), // Cubic ease-out for natural deceleration
+          direction: "vertical",
+          gestureDirection: "vertical",
+          smooth: true,
+          mouseMultiplier: 1.2, // Increased for more responsive mouse scrolling
+          smoothTouch: false, // Disabled for performance
+          touchMultiplier: 2, // Enhanced touch responsiveness
+          wheelMultiplier: 1.2, // Increased for faster wheel scrolling
+          infinite: false,
+          autoResize: true,
+          normalizeWheel: true,
+          syncTouch: false, // Disable for better performance
+        });
 
-      // High-performance scroll handle with minimal operations
-      let scrollTicking = false;
-      const handleScroll = (lenis) => {
-        if (!lenis || !lenis.scroll) return;
-        
-        if (!scrollTicking) {
-          scrollTicking = true;
+        // High-performance scroll handle with minimal operations
+        let scrollTicking = false;
+        const handleScroll = (lenis) => {
+          if (!lenis || !lenis.scroll) return;
 
-          // Use RAF for scroll updates
-          requestAnimationFrame(() => {
-            try {
-              const currentScrollY = lenis.scroll || 0;
-              const scrollDiff = Math.abs(currentScrollY - (lastScrollY.current || 0));
+          if (!scrollTicking) {
+            scrollTicking = true;
 
-              // Responsive header visibility updates with iOS consideration
-              if (scrollDiff > 5) {
-                setHeaderVisible(
-                  currentScrollY <= 50 || 
-                  currentScrollY < (lastScrollY.current || 0)
+            // Use RAF for scroll updates
+            requestAnimationFrame(() => {
+              try {
+                const currentScrollY = lenis.scroll || 0;
+                const scrollDiff = Math.abs(
+                  currentScrollY - (lastScrollY.current || 0)
                 );
-                lastScrollY.current = currentScrollY;
+
+                // Responsive header visibility updates with iOS consideration
+                if (scrollDiff > 5) {
+                  setHeaderVisible(
+                    currentScrollY <= 50 ||
+                      currentScrollY < (lastScrollY.current || 0)
+                  );
+                  lastScrollY.current = currentScrollY;
+                }
+
+                // Always show header at top
+                if (currentScrollY <= 50) {
+                  setHeaderVisible(true);
+                }
+              } catch (error) {
+                console.error("Scroll handler error:", error);
               }
 
-              // Always show header at top
-              if (currentScrollY <= 50) {
-                setHeaderVisible(true);
+              // More responsive custom event dispatch (every 2nd frame)
+              if (frameCountRef.current % 2 === 0) {
+                const progress =
+                  lenis.limit > 0 ? currentScrollY / lenis.limit : 0;
+                window.dispatchEvent(
+                  new CustomEvent("limi-final-scroll", {
+                    detail: {
+                      scroll: currentScrollY,
+                      limit: lenis.limit,
+                      velocity: lenis.velocity,
+                      direction: lenis.direction,
+                      progress,
+                    },
+                  })
+                );
               }
-            } catch (error) {
-              console.error('Scroll handler error:', error);
-            }
 
-            // More responsive custom event dispatch (every 2nd frame)
-            if (frameCountRef.current % 2 === 0) {
-              const progress =
-                lenis.limit > 0 ? currentScrollY / lenis.limit : 0;
-              window.dispatchEvent(
-                new CustomEvent("limi-final-scroll", {
-                  detail: {
-                    scroll: currentScrollY,
-                    limit: lenis.limit,
-                    velocity: lenis.velocity,
-                    direction: lenis.direction,
-                    progress,
-                  },
-                })
-              );
-            }
+              scrollTicking = false;
+            });
+          }
+        };
 
-            scrollTicking = false;
-          });
-        }
-      };
+        // Add optimized scroll listener
+        lenisRef.current.on("scroll", handleScroll);
 
-      // Add optimized scroll listener
-      lenisRef.current.on("scroll", handleScroll);
+        // Ultra-responsive animation loop for smooth 60+ FPS scrolling
+        function ultraResponsiveRaf(currentTime) {
+          frameCountRef.current++;
 
-      // Ultra-responsive animation loop for smooth 60+ FPS scrolling
-      function ultraResponsiveRaf(currentTime) {
-        frameCountRef.current++;
+          // Update Lenis every frame for maximum responsiveness
+          if (lenisRef.current) {
+            lenisRef.current.raf(currentTime);
+          }
 
-        // Update Lenis every frame for maximum responsiveness
-        if (lenisRef.current) {
-          lenisRef.current.raf(currentTime);
+          rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
         }
 
+        // Initialize performance monitor (development only) - commented out to fix prerender
+        // if (process.env.NODE_ENV === 'development') {
+        //   performanceMonitorRef.current = new PerformanceMonitor();
+        //   performanceMonitorRef.current.start();
+        //   performanceMonitorRef.current.showFPSCounter();
+        // }
+
+        // Start the ultra-responsive animation loop
         rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
-      }
-
-      // Initialize performance monitor (development only) - commented out to fix prerender
-      // if (process.env.NODE_ENV === 'development') {
-      //   performanceMonitorRef.current = new PerformanceMonitor();
-      //   performanceMonitorRef.current.start();
-      //   performanceMonitorRef.current.showFPSCounter();
-      // }
-
-      // Start the ultra-responsive animation loop
-      rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
-    }, { timeout: 2000 });
+      },
+      { timeout: 2000 }
+    );
 
     return () => {
       // Clean up idle callback
@@ -259,8 +296,8 @@ export default function LimiVersionFinalPage() {
 
   // Optimized resize handler with iOS support
   const handleResize = useCallback(() => {
-    if (typeof window === 'undefined') return;
-    
+    if (typeof window === "undefined") return;
+
     // Use RAF for better performance
     if (window.resizeRAF) {
       cancelAnimationFrame(window.resizeRAF);
@@ -363,7 +400,7 @@ export default function LimiVersionFinalPage() {
         }}
       >
         {/* Header Navigation */}
-        <div
+        {/* <div
           className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
             headerVisible
               ? "opacity-100 translate-y-0"
@@ -371,58 +408,61 @@ export default function LimiVersionFinalPage() {
           }`}
         >
           <Header />
-        </div>
+        </div> */}
 
         <main className="transition-opacity duration-300 opacity-100">
           {/* Video Hero Section */}
-          <div id="about">
-            <VideoHeroSection />
+          <FinalHeroSection />
+          <ImageShowcase />
+          <div id="modules-showcase">
+            <ModulesShowcase />
           </div>
-          
+          <ModularSurfaces />
+          <div id="plug-play-section">
+            <PlugPlayInteract />
+          </div>
+          <MobileAppSection />
+          <IntegrationShowcaseSection />
+          <ComplexCarousel />
+          <Locations />
+          <Footer />
+          {/* <div id="about">
+            <VideoHeroSection />
+          </div> */}
           {/* Transform Section */}
           {/* <TransformHeroSection /> */}
-
           {/* Problem Section */}
           {/* <HeroInfoSection /> */}
-          <KhalahHeroSection />
-          <div id="technology">
+          {/* <KhalahHeroSection /> */}
+          {/* <div id="technology">
             <ModularHeroSection />
-          </div>
-               {/*  Section 5*/}
-          <MobileAppSection />
+          </div> */}
+          {/*  Section 5*/}
 
           {/* Integration Showcase Section - Seamlessly connect with your favorite tools */}
-          <div id="integration">
+          {/* <div id="integration">
             <IntegrationShowcaseSection />
-          </div>
-
+          </div> */}
           {/* Modular Intelligence Section */}
-          <AssemblyScroll />
-
+          {/* <AssemblyScroll /> */}
           {/* The Hub Section */}
-
           {/*Modularity Section */}
-          <ReimagineSection />
-
+          {/* <ReimagineSection /> */}
           {/*  Section 4*/}
-          <PrinciplesSection />
-           <LightSection />
-          
-      
+          {/* <PrinciplesSection /> */}
+          {/* <LightSection />
           <MapSection />
           <div id="modules">
             <OfferingsSection />
-          </div>
-                 {/* Section 10 */}
+          </div> */}
+          {/* Section 10 */}
           {/* <div id="features">
             <BentoFeaturesSection />
           </div> */}
-          
           {/* New Bento Section */}
-          <BentoNewSection />
-          
+          {/* <BentoNewSection /> */}
           {/*  Ecosystem Section */}
-          <TM01ShowcaseSection />
+          {/* <TM01ShowcaseSection /> */}
           {/* Sticky Images Section - Wrapper for 3 scrolls */}
           {/* <div className="relative hidden md:block" style={{ height: "400vh" }}>
             <div className="sticky top-0 h-screen">
@@ -433,28 +473,23 @@ export default function LimiVersionFinalPage() {
           {/* <FeaturesCarousel /> */}
           {/* Section 9 */}
           {/* <Bento/> */}
-
           {/* Section 9 */}
           {/* <NewHeroSection /> */}
-
           {/* Section 11 */}
           {/* <MainHeroSection /> */}
-
-              {/* Complex Carousel Section */}
-          <div className="py-16 bg-white light-section-white">
+          {/* Complex Carousel Section */}
+          {/* <div className="py-16 bg-white light-section-white">
             <ComplexCarousel />
-          </div>
-          
-           <div id="contact">
+          </div> */}
+          {/* <div id="contact">
             <FutureSection />
-          </div>
-
+          </div> */}
         </main>
 
         {/* Footer Container with Scroll  */}
-        <div ref={footerContainerRef} className="w-full pb-4 bg-[#F7F7F7]">
+        {/* <div ref={footerContainerRef} className="w-full pb-4 bg-[#F7F7F7]">
           <Footer />
-        </div>
+        </div> */}
       </div>
     </>
   );

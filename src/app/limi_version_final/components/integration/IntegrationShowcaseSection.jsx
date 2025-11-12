@@ -4,15 +4,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { renderBrandLogo } from "./brandLogos";
-import Button from '../../../components/ui/Button';
-import dynamic from 'next/dynamic';
+import Button from "../../../components/ui/Button";
+import dynamic from "next/dynamic";
 
 // Dynamically import the modal to avoid SSR issues
 const GetInTouchModal = dynamic(
-  () => import('../FutureSection').then(mod => mod.GetInTouchModal),
-  { 
+  () => import("../FutureSection").then((mod) => mod.GetInTouchModal),
+  {
     ssr: false,
-    loading: () => null
+    loading: () => null,
   }
 );
 
@@ -77,7 +77,7 @@ export default function IntegrationShowcaseSection() {
     { name: "Wattpad", icon: "/svg/Size=Large, Brand=watppad.svg", color: "#FF5001" },
     { name: "Xing", icon: "/svg/Size=Large, Brand=xing.svg", color: "#006567" },
     { name: "Yelp", icon: "/svg/Size=Large, Brand=yelp.svg", color: "#D32323" },
-    { name: "YouTube", icon: "/svg/Size=Large, Brand=youtube.svg", color: "#FF0000" }
+    { name: "YouTube", icon: "/svg/Size=Large, Brand=youtube.svg", color: "#FF0000" },
   ];
 
   // Create 4 columns with 10 icons each
@@ -85,22 +85,21 @@ export default function IntegrationShowcaseSection() {
     allIcons.slice(0, 10),
     allIcons.slice(10, 20),
     allIcons.slice(20, 30),
-    allIcons.slice(30, 40)
+    allIcons.slice(30, 40),
   ];
-
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       // Set initial states
       gsap.set([headingRef.current, paragraphRef.current, ctaRef.current], {
         opacity: 0,
-        y: 30
+        y: 30,
       });
 
       gsap.set(iconsPanelRef.current, {
         opacity: 0,
         x: -50,
-        scale: 0.95
+        scale: 0.95,
       });
 
       // Create timeline for entrance animation
@@ -110,8 +109,8 @@ export default function IntegrationShowcaseSection() {
           start: "top 70%",
           end: "bottom 30%",
           toggleActions: "play none none reverse",
-          onToggle: (self) => setIsVisible(self.isActive)
-        }
+          onToggle: (self) => setIsVisible(self.isActive),
+        },
       });
 
       // Animate icons panel first
@@ -120,32 +119,43 @@ export default function IntegrationShowcaseSection() {
         x: 0,
         scale: 1,
         duration: 0.8,
-        ease: "power3.out"
+        ease: "power3.out",
       })
         // Then animate content
-        .to(headingRef.current, {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power3.out"
-        }, "-=0.4")
-        .to(paragraphRef.current, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "power3.out"
-        }, "-=0.3")
-        .to(ctaRef.current, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "back.out(1.7)"
-        }, "-=0.2");
+        .to(
+          headingRef.current,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+          },
+          "-=0.4"
+        )
+        .to(
+          paragraphRef.current,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power3.out",
+          },
+          "-=0.3"
+        )
+        .to(
+          ctaRef.current,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "back.out(1.7)",
+          },
+          "-=0.2"
+        );
 
       // Create infinite carousel animations for each column
       columnRefs.current.forEach((column, index) => {
         if (column) {
-          const items = column.children;
           const itemHeight = 116; // 96px icon + 20px gap
           const totalHeight = itemHeight * 10; // 10 items per column
 
@@ -159,16 +169,15 @@ export default function IntegrationShowcaseSection() {
           // Create seamless infinite loop
           gsap.to(column, {
             y: -totalHeight,
-            duration: duration,
+            duration,
             ease: "none",
             repeat: -1,
             modifiers: {
-              y: gsap.utils.unitize(y => parseFloat(y) % totalHeight)
-            }
+              y: gsap.utils.unitize((y) => parseFloat(y) % totalHeight),
+            },
           });
         }
       });
-
     }, sectionRef);
 
     return () => ctx.revert();
@@ -186,52 +195,98 @@ export default function IntegrationShowcaseSection() {
     >
       {/* Container */}
       <div
-        className="mx-auto max-w-7xl grid items-center px-4"
+        className="mx-auto max-w-7xl grid items-center px-8"
         style={{
-
           gridTemplateColumns: "minmax(0, 1fr)",
-          gap: "clamp(32px, 6vw, 96px)"
+          gap: "clamp(32px, 6vw, 96px)",
         }}
         data-layout="mobile"
       >
-        {/* Left Panel - Icons Carousel */}
+        {/* Content - Left */}
+        <div className="max-w-none w-full order-2 md:order-1">
+          <p
+            ref={headingRef}
+            className="font-medium mb-4 text-left"
+            style={{
+              fontSize: "clamp(32px, 4vw, 42px)",
+              lineHeight: "1.2",
+              letterSpacing: "-0.5px",
+              maxWidth: "600px",
+              margin: "0 0 24px 0",
+              textAlign: "left",
+            }}
+          >
+            Seamless Connect with Your Favorite Tools
+          </p>
+
+          <p
+            ref={paragraphRef}
+            className="mb-8 text-gray-600 text-left"
+            style={{
+              fontSize: "clamp(16px, 2vw, 18px)",
+              lineHeight: "1.6",
+              maxWidth: "600px",
+              margin: "0 0 32px 0",
+              textAlign: "left",
+            }}
+          >
+            Our specialized AI system integrations with the real-world services, from OpenAI, Google Calendar, to Stripe and Spotify - all through one unified interface.
+          </p>
+
+          <div
+            ref={ctaRef}
+            className="flex flex-col sm:flex-row gap-4 justify-start"
+          >
+            <button
+           
+              className="px-4 py-1  rounded-md text-white bg-[#6D6E70] text-xl font-medium"
+              onClick={() => setIsModalOpen(true)}
+            >
+            Discover more
+            </button>
+          
+          </div>
+        </div>
+
+        {/* Icons Carousel - Right */}
         <div
-          // ref={iconsPanelRef}
-          className="relative overflow-hidden"
+          ref={iconsPanelRef}
+          className="relative overflow-hidden order-1 md:order-2"
           style={{
             borderRadius: "20px",
+            padding: "20px",
             minHeight: "clamp(300px, 50vh, 500px)",
-            maxHeight: "500px"
+            maxHeight: "500px",
           }}
         >
           {/* Grid Overlay */}
           <div
             className="absolute inset-0 pointer-events-none bg-gray-200"
             style={{
-          backgroundSize: "30px 30px",
-              opacity: 0.8
+              backgroundSize: "30px 30px",
+              opacity: 0.8,
             }}
           />
 
-          {/* Fade overlays for smooth edges */}
-          {/* Top blur effect */}
+          {/* Fade Overlays */}
           <div
             className="absolute top-0 left-0 right-0 pointer-events-none z-20"
             style={{
               height: "30px",
-              background: "linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0))",
+              background:
+                "linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0))",
               backdropFilter: "blur(4px)",
-              WebkitBackdropFilter: "blur(4px)"
+              WebkitBackdropFilter: "blur(4px)",
             }}
           />
-          {/* Bottom blur effect */}
           <div
             className="absolute bottom-0 left-0 right-0 pointer-events-none z-20"
             style={{
               height: "30px",
-              background: "linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0))",
+              background:
+                "linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0))",
               backdropFilter: "blur(4px)",
-              WebkitBackdropFilter: "blur(4px)"
+              WebkitBackdropFilter: "blur(4px)",
             }}
           />
 
@@ -239,7 +294,7 @@ export default function IntegrationShowcaseSection() {
           <div
             className="relative z-10 grid h-full grid-cols-3 md:grid-cols-4"
             style={{
-              gap: "20px"
+              gap: "20px",
             }}
           >
             {columns.map((columnIcons, columnIndex) => (
@@ -250,114 +305,62 @@ export default function IntegrationShowcaseSection() {
               >
                 {/* Scrolling column container */}
                 <div
-                  ref={el => columnRefs.current[columnIndex] = el}
+                  ref={(el) => {
+                    if (el) {
+                      columnRefs.current[columnIndex] = el;
+                    }
+                  }}
                   style={{
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
-                    gap: "20px"
+                    gap: "20px",
                   }}
                 >
-                  {/* Render icons twice for seamless loop */}
-                  {[...columnIcons, ...columnIcons].map((integration, iconIndex) => (
-                    <div
-                      key={`${columnIndex}-${iconIndex}`}
-                      className="flex-shrink-0"
-                      style={{
-                        width: "92px",
-                        height: "92px"
-                      }}
-                    >
+                  {[...columnIcons, ...columnIcons].map(
+                    (integration, iconIndex) => (
                       <div
-                        className="flex items-center justify-center"
+                        key={`${columnIndex}-${iconIndex}`}
+                        className="flex-shrink-0"
                         style={{
-                          width: "100%",
-                          height: "100%",
-                          backgroundColor: "#fff",
-                          borderRadius: "14px",
-                          borderTop: "1px solid rgba(255,255,255,0.15)",
-                          color: "#EAEAEA"
+                          width: "96px",
+                          height: "96px",
                         }}
                       >
-                        {renderBrandLogo(integration.icon, integration.color)}
+                        <div
+                          className="flex items-center justify-center"
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            backgroundColor: "#fff",
+                            borderRadius: "14px",
+                            borderTop: "1px solid rgba(255,255,255,0.15)",
+                            color: "#EAEAEA",
+                          }}
+                        >
+                          {renderBrandLogo(
+                            integration.icon,
+                            integration.color
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    )
+                  )}
                 </div>
               </div>
             ))}
           </div>
         </div>
-
-        {/* Right Content */}
-        <div
-          className="max-w-none w-full"
-        >
-          {/* Heading */}
-          <h2
-            ref={headingRef}
-            className="font-bold mb-4"
-            style={{
-              fontSize: "clamp(22px, 4.2vw, 42px)",
-              lineHeight: 1.05,
-              fontWeight: 700,
-              letterSpacing: "-0.01em"
-            }}
-          >
-            Seamlessly Connect with Your Favorite Tools
-          </h2>
-
-          {/* Paragraph */}
-          <p
-            ref={paragraphRef}
-            className="mb-8"
-            style={{
-              fontSize: "clamp(14px, 1.8vw, 18px)",
-              lineHeight: 1.6,
-              color: "#000",
-              maxWidth: "60ch"
-            }}
-          >
-            Integrate specialized AIs and real-world services — from OpenAI, Google Calendar to Stripe or Spotify — all through one unified interface.
-          </p>
-
-          {/* CTA Button */}
-          <div ref={ctaRef}>
-      
-              <Button
-                type="button"
-                variant="green"
-                onClick={() => setIsModalOpen(true)}
-                className="group flex items-center"
-              >
-                <span className="text-lg mr-2 font-medium">Discover more</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="group-hover:translate-x-1 transition-transform"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </Button>
-
-          </div>
-        </div>
       </div>
 
-      {/* Responsive Sty */}
+      {/* Responsive Styles */}
       <style jsx>{`
         @media (min-width: 1024px) {
           [data-layout="mobile"] {
             grid-template-columns: minmax(0, 56%) minmax(0, 44%) !important;
           }
         }
-        
+
         @media (prefers-reduced-motion: reduce) {
           * {
             transition: none !important;
@@ -365,11 +368,11 @@ export default function IntegrationShowcaseSection() {
           }
         }
       `}</style>
-      
+
       {/* Get in Touch Modal */}
-      <GetInTouchModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
+      <GetInTouchModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
       />
     </section>
   );

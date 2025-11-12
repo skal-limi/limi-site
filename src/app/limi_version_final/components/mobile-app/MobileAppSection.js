@@ -77,31 +77,31 @@ export default function MobileAppSection() {
     <section 
       id="mobile-app"
       ref={sectionRef}
-      className="w-full flex items-center px-4 py-8 md:px-8 md:py-12 lg:px-32 lg:py-16 light-section-white"
+      className="w-full flex items-center justify-center min-h-screen max-h-screen overflow-hidden px-4 py-8 md:px-8 lg:px-32"
       aria-label="Mobile app"
       style={{
-        backgroundColor: "#ffffff"
+        backgroundColor: "#000000"
       }}
     >
       {/* Content Container */}
       <div 
-        className="w-full max-w-7xl mx-auto text-center"
+        className="w-full max-w-7xl mx-auto text-center flex flex-col justify-center items-center"
+        style={{
+          height: "calc(100vh - 8rem)",
+          padding: '1rem 0'
+        }}
       >
         {/* Heading */}
-        <h2 
+        <p 
           ref={headingRef}
-          className="mb-3"
+          className="mb-3 text-3xl font-medium text-white md:text-4xl lg:text-5xl"
           style={{
-            fontFamily: "var(--font-amenti), serif",
-            fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
-            fontWeight: 800,
             lineHeight: 1.1,
             letterSpacing: "0.02em",
-            color: "#1f2937"
+            color: "white"
           }}
-        >
-          Your Space, Powered by a Hub and Controlled by You.
-        </h2>
+        >AI Powered by a Hub. Controlled by You.
+        </p>
 
         {/* Subtext */}
         <p 
@@ -112,12 +112,12 @@ export default function MobileAppSection() {
             fontSize: "clamp(0.875rem, 2.5vw, 1.125rem)",
             fontWeight: 400,
             lineHeight: "clamp(1.6, 1.7, 1.8)",
-            color: "#6b7280",
+            color: "white",
             maxWidth: "clamp(18rem, 90vw, 52rem)",
             textAlign: "center"
           }}
         >
-          The LIMI AI applications extends that intelligence into your hand, allowing you to interact, monitor, teach, and personalize your environment effortlessly.
+          All features are integrated and orchestrated by the Limi  Ambient Intelligence Hub to allow  your space  to response to your needs instantly and effortlessly.
         </p>
 
         {/* LIMI AI Dashboard Video */}
@@ -135,7 +135,7 @@ export default function MobileAppSection() {
             ref={el => videosRef.current[0] = el}
             className="video-container"
             style={{
-              backgroundColor: "#d9d9d9",
+              backgroundColor: "black",
               borderRadius: "clamp(8px, 2vw, 12px)",
               boxShadow: "0 12px 32px rgba(0,0,0,0.08)",
               overflow: "hidden",
@@ -143,9 +143,10 @@ export default function MobileAppSection() {
               alignItems: "center",
               justifyContent: "center",
               width: "100%",
-              maxWidth: "1200px",
-              aspectRatio: "16/9",
-              minHeight: "300px"
+              maxWidth: "1000px",
+              aspectRatio: "16/10",
+              maxHeight: "60vh",
+              minHeight: "200px"
             }}
           >
             <video 
@@ -172,6 +173,12 @@ export default function MobileAppSection() {
       <style jsx>{`
         .dashboard-video-container {
           padding: 0 1rem;
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex: 1;
+          min-height: 0;
         }
         
         @media (max-width: 768px) {
@@ -179,10 +186,6 @@ export default function MobileAppSection() {
             padding: 0 0.5rem !important;
           }
           
-          .gallery-grid {
-            flex-direction: column !important;
-            gap: clamp(1.5rem, 4vw, 2.5rem) !important;
-          }
           
           .video-container {
             width: 100% !important;
