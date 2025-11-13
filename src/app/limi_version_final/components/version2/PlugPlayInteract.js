@@ -46,8 +46,8 @@ const PlugPlayInteract = () => {
           <div className="text-center">
             <div className="mb-6 aspect-video bg-gray-800 rounded-lg overflow-hidden">
               <video autoPlay loop muted playsInline className="w-full h-full object-cover">
-                <source src="/limiai/01_Compressed.m4v" type="video/mp4" />
-                <source src="/limiai/step1.mp4" type="video/mp4" />
+                <source src="/step-videos/01.m4v" type="video/mp4" />
+                <source src="/step-videos/step1.mp4" type="video/mp4" />
               </video>
             </div>
             <div>
@@ -71,8 +71,8 @@ const PlugPlayInteract = () => {
           <div className="text-center">
             <div className="mb-6 aspect-video bg-gray-800 rounded-lg overflow-hidden">
               <video autoPlay loop muted playsInline className="w-full h-full object-cover">
-                <source src="/limiai/02_Compressed.m4v" type="video/mp4" />
-                <source src="/limiai/step2.mp4" type="video/mp4" />
+                <source src="/step-videos/02.m4v" type="video/mp4" />
+                <source src="/step-videos/step2.mp4" type="video/mp4" />
               </video>
             </div>
             <div>
@@ -96,7 +96,7 @@ const PlugPlayInteract = () => {
           <div className="text-center">
             <div className="mb-6 aspect-video bg-gray-800 rounded-lg overflow-hidden">
               <video autoPlay loop muted playsInline className="w-full h-full object-cover">
-                <source src="/limiai/03_step.mp4" type="video/mp4" />
+                <source src="/step-videos/03.mp4" type="video/mp4" />
               </video>
             </div>
             <div>

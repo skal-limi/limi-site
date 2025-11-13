@@ -80,7 +80,6 @@ const FinalHeroSection = () => {
           playsInline
           preload="auto"
           className="w-full h-full object-cover"
-          priority
         >
           <source src="/limiFinal/base_new.m4v" type="video/mp4" />
           Your browser does not support the video tag.

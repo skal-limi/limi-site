@@ -150,7 +150,7 @@ export default function MobileAppSection() {
             }}
           >
             <video 
-              src="/limiai/LIMI_AI_Dashboard.mp4"
+              src="/limiai/limi-ai-dashboard.mp4"
               autoPlay
               loop
               muted
