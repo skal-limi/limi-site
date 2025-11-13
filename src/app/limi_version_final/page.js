@@ -399,16 +399,6 @@ export default function LimiVersionFinalPage() {
           perspective: "1000px",
         }}
       >
-        {/* Header Navigation */}
-        {/* <div
-          className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
-            headerVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-100 -translate-y-full"
-          }`}
-        >
-          <Header />
-        </div> */}
 
         <main className="transition-opacity duration-300 opacity-100">
           {/* Video Hero Section */}
@@ -423,73 +413,12 @@ export default function LimiVersionFinalPage() {
           </div>
           <MobileAppSection />
           <IntegrationShowcaseSection />
-          <ComplexCarousel />
-          <Locations />
-          <Footer />
-          {/* <div id="about">
-            <VideoHeroSection />
-          </div> */}
-          {/* Transform Section */}
-          {/* <TransformHeroSection /> */}
-          {/* Problem Section */}
-          {/* <HeroInfoSection /> */}
-          {/* <KhalahHeroSection /> */}
-          {/* <div id="technology">
-            <ModularHeroSection />
-          </div> */}
-          {/*  Section 5*/}
-
-          {/* Integration Showcase Section - Seamlessly connect with your favorite tools */}
-          {/* <div id="integration">
-            <IntegrationShowcaseSection />
-          </div> */}
-          {/* Modular Intelligence Section */}
-          {/* <AssemblyScroll /> */}
-          {/* The Hub Section */}
-          {/*Modularity Section */}
-          {/* <ReimagineSection /> */}
-          {/*  Section 4*/}
-          {/* <PrinciplesSection /> */}
-          {/* <LightSection />
-          <MapSection />
-          <div id="modules">
-            <OfferingsSection />
-          </div> */}
-          {/* Section 10 */}
-          {/* <div id="features">
-            <BentoFeaturesSection />
-          </div> */}
-          {/* New Bento Section */}
-          {/* <BentoNewSection /> */}
-          {/*  Ecosystem Section */}
-          {/* <TM01ShowcaseSection /> */}
-          {/* Sticky Images Section - Wrapper for 3 scrolls */}
-          {/* <div className="relative hidden md:block" style={{ height: "400vh" }}>
-            <div className="sticky top-0 h-screen">
-              <StickyImagesSection />
-            </div>
-          </div> */}
-          {/* Section 8 */}
-          {/* <FeaturesCarousel /> */}
-          {/* Section 9 */}
-          {/* <Bento/> */}
-          {/* Section 9 */}
-          {/* <NewHeroSection /> */}
-          {/* Section 11 */}
-          {/* <MainHeroSection /> */}
-          {/* Complex Carousel Section */}
-          {/* <div className="py-16 bg-white light-section-white">
+          <div id="complex-carousel">
             <ComplexCarousel />
-          </div> */}
-          {/* <div id="contact">
-            <FutureSection />
-          </div> */}
+          </div>
+          <Locations />
+          <Footer />      
         </main>
-
-        {/* Footer Container with Scroll  */}
-        {/* <div ref={footerContainerRef} className="w-full pb-4 bg-[#F7F7F7]">
-          <Footer />
-        </div> */}
       </div>
     </>
   );

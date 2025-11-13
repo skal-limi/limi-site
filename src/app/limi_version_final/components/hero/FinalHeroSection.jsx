@@ -70,7 +70,7 @@ const FinalHeroSection = () => {
     };
   }, [isMenuOpen]);
   return (
-    <div className="relative h-screen w-full overflow-visible pt-[76px] sm:pt-[96px]">
+    <div className="relative h-screen w-full bg-black overflow-visible pt-[76px] sm:pt-[96px]">
       {/* Background Video */}
       <div className="absolute inset-0 z-0">
         <video
@@ -78,7 +78,9 @@ const FinalHeroSection = () => {
           loop
           muted
           playsInline
+          preload="auto"
           className="w-full h-full object-cover"
+          priority
         >
           <source src="/limiFinal/base_new.m4v" type="video/mp4" />
           Your browser does not support the video tag.

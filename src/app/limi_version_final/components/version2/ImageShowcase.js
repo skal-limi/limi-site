@@ -29,12 +29,12 @@ const ImageShowcase = () => {
                 Blending cutting-edge technology<br />
                 with design seamlessly
               </p>
-              <Link 
-                href="/design-series" 
-                className="inline-flex items-center justify-center rounded-md border-2 border-white px-4 py-1 text-xl font-medium text-white transition-colors hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
+              <a 
+                href="#complex-carousel" 
+                className="inline-flex items-center justify-center rounded-md border-2 border-white px-4 py-1 text-xl font-medium text-white transition-colors hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 cursor-pointer"
               >
                 Explore Our Design Series
-              </Link>
+              </a>
             </div>
           </div>
         </div>
