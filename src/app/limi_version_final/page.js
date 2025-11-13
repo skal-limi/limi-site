@@ -62,7 +62,7 @@ export default function LimiVersionFinalPage() {
   const rafIdRef = useRef(null);
   const frameCountRef = useRef(0);
 
-  // Initialize Lenis with iOS compatibility
+  // Initialize Lenis with iOS compatibili
   useEffect(() => {
     if (typeof window === "undefined") return;
 
