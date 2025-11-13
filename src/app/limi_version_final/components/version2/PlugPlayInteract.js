@@ -118,7 +118,7 @@ const PlugPlayInteract = () => {
         </div>
       </div>
 
-      {/* Bottom Right Configure Button */}
+      {/* Bottom Right Configure Butn */}
       <div className="max-w-7xl mx-auto px-4 flex justify-end mt-18">
         <button
           onClick={() => router.push('/configurator')}
