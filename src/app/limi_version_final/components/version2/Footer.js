@@ -156,16 +156,7 @@ const Footer = () => {
             <p className="text-white text-sm mt-2">Invisible BY design, Intelligent by nature</p>
           </div>
           <div className="flex flex-col items-center space-y-2">
-            <div className="flex items-center space-x-2 text-sm text-white">
-              <FaEnvelope className="text-white" />
-              <a 
-                href="#" 
-                onClick={openModal}
-                className="hover:underline"
-              >
-                Contact Us
-              </a>
-            </div>
+           
             <div className="text-sm text-white">
               © {new Date().getFullYear()} LIMI. All rights reserved.
             </div>
