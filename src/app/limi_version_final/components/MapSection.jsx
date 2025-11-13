@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import dynamic from 'next/dynamic';
 
-// Dynamically import the modal to avoid SSR issues
+// Dynamically import the modal to avoid SSR
 const GetInTouchModal = dynamic(
   () => import('./FutureSection').then(mod => mod.GetInTouchModal),
   { ssr: false }
