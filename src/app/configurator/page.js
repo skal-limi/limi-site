@@ -10,8 +10,8 @@ export default function ConfiguratorPage() {
     <div className="relative h-[100svh] w-full m-0 p-0 overflow-hidden">
       {/* Configurator Iframe */}
       <iframe
-        // src="https://limiai-dev-configurator.vercel.app/configurator"
-        src='https://limi-configurator-amber.vercel.app/configurator'
+        src="https://limiai-dev-configurator.vercel.app/configurator"
+        // src='https://limi-configurator-amber.vercel.app/configurator'
         className="absolute inset-0 h-full w-full border-0"
         allow="clipboard-read; clipboard-write; fullscreen; autoplay"
         loading="eager"
