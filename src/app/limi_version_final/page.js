@@ -1,62 +1,74 @@
 "use client";
 
-import React, { useRef, useEffect, useCallback } from "react";
+import React, { useRef, useEffect, useCallback, Suspense } from "react";
 import dynamic from "next/dynamic";
-
-// Polyfill for requestIdleCallback
-const requestIdleCallback =
-  typeof window !== "undefined"
-    ? window.requestIdleCallback ||
-      ((cb) =>
-        setTimeout(
-          () =>
-            cb({
-              didTimeout: false,
-              timeRemaining: () => 0,
-            }),
-          1
-        ))
-    : () => {};
-
-const cancelIdleCallback =
-  typeof window !== "undefined"
-    ? window.cancelIdleCallback || clearTimeout
-    : () => {};
-
-// Check if iOS
-const isIOS =
-  typeof window !== "undefined" &&
-  /iPad|iPhone|iPod/.test(navigator.userAgent) &&
-  !window.MSStream;
-
-import MobileAppSection from "./components/mobile-app/MobileAppSection";
-import IntegrationShowcaseSection from "./components/integration/IntegrationShowcaseSection";
-import FinalHeroSection from "./components/hero/FinalHeroSection";
-import ImageShowcase from "./components/version2/ImageShowcase";
-import ModulesShowcase from "./components/version2/ModulesShowcase";
-import PlugPlayInteract from "./components/version2/PlugPlayInteract";
-import ModularSurfaces from "./components/version2/ModularSurfaces";
-import Locations from "./components/version2/Locations";
-import Footer from "./components/version2/Footer";
+import { useReportWebVitals } from 'next/web-vitals';
+import Head from 'next/head';
 
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
-// Dynamic import for ComplexCarousel with error handling
+// Lazy load non-critical components
+const MobileAppSection = dynamic(() => import("./components/mobile-app/MobileAppSection"), {
+  loading: () => <div className="min-h-screen" />,
+  ssr: false
+});
+
+const IntegrationShowcaseSection = dynamic(() => import("./components/integration/IntegrationShowcaseSection"), {
+  loading: () => <div className="min-h-screen" />
+});
+
+const FinalHeroSection = dynamic(() => import("./components/hero/FinalHeroSection"), {
+  loading: () => <div className="h-screen" />
+});
+
+const ImageShowcase = dynamic(() => import("./components/version2/ImageShowcase"));
+const ModulesShowcase = dynamic(() => import("./components/version2/ModulesShowcase"));
+const PlugPlayInteract = dynamic(() => import("./components/version2/PlugPlayInteract"));
+const ModularSurfaces = dynamic(() => import("./components/version2/ModularSurfaces"));
+const Locations = dynamic(() => import("./components/version2/Locations"));
+const Footer = dynamic(() => import("./components/version2/Footer"));
+
+// Polyfill for requestIdleCallback with proper type checking
+const requestIdleCallback = 
+  (typeof window !== 'undefined' && window.requestIdleCallback) || 
+  ((cb) => setTimeout(() => cb({ didTimeout: false, timeRemaining: () => 1 }), 1));
+
+const cancelIdleCallback = 
+  (typeof window !== 'undefined' && (window.cancelIdleCallback || clearTimeout)) || 
+  ((id) => clearTimeout(id));
+
+// Check if iOS
+const isIOS = 
+  typeof window !== 'undefined' && 
+  /iPad|iPhone|iPod/.test(navigator.userAgent) && 
+  !window.MSStream;
+
+// Web Vitals Reporting
+export function reportWebVitals(metric) {
+  if (process.env.NODE_ENV === 'development') {
+    console.log(metric);
+  }
+  // You can also send metrics to an analytics service here
+}
+
+// Dynamic import for ComplexCarousel with better error handling and loading state
 const ComplexCarousel = dynamic(
   () =>
     import("@/app/components/ComplexCarousel")
-      .then(
-        (mod) => mod?.default || (() => <div className="h-screen bg-white" />)
-      )
-      .catch(() => () => <div className="h-screen bg-white" />),
+      .then((mod) => mod?.default || (() => null))
+      .catch(() => () => null),
   {
     ssr: false,
-    loading: () => <div className="h-screen bg-white" />,
+    loading: () => (
+      <div className="h-screen bg-white flex items-center justify-center">
+        <div className="animate-pulse">Loading...</div>
+      </div>
+    ),
   }
 );
 
-export default function LimiVersionFinalPage() {
+function LimiVersionFinalPage() {
   const pageRef = useRef(null);
   const lenisRef = useRef(null);
   const rafIdRef = useRef(null);
@@ -196,35 +208,58 @@ export default function LimiVersionFinalPage() {
     };
   }, [handleResize]);
 
+  // Report web vitals
+  useReportWebVitals(reportWebVitals);
+
   return (
-    <div
-      ref={pageRef}
-      className="limi-final-page loaded"
-      style={{
-        transform: "translateZ(0)",
-        willChange: "transform",
-        backfaceVisibility: "hidden",
-        perspective: "1000px",
-      }}
-    >
-      <main className="transition-opacity duration-300 opacity-100">
-        <FinalHeroSection />
-        <ImageShowcase />
-        <div id="modules-showcase">
-          <ModulesShowcase />
-        </div>
-        <ModularSurfaces />
-        <div id="plug-play-section">
-          <PlugPlayInteract />
-        </div>
-        <MobileAppSection />
-        <IntegrationShowcaseSection />
-        <div id="complex-carousel">
-          <ComplexCarousel />
-        </div> 
-        <Locations />
-        <Footer />
-      </main>
-    </div>
+    <>
+      <Head>
+        {/* Preload critical resources */}
+        <link 
+          rel="preload" 
+          href="/font/Amenti Medium.ttf" 
+          as="font" 
+          type="font/ttf" 
+          crossOrigin="anonymous"
+        />
+        {/* Preconnect to external domains */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </Head>
+      
+      <div
+        ref={pageRef}
+        className="limi-final-page loaded"
+        style={{
+          transform: "translateZ(0)",
+          willChange: "transform",
+          backfaceVisibility: "hidden",
+          perspective: "1000px",
+        }}
+      >
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <main className="transition-opacity duration-300 opacity-100">
+            <FinalHeroSection />
+            <ImageShowcase />
+            <div id="modules-showcase">
+              <ModulesShowcase />
+            </div>
+            <ModularSurfaces />
+            <div id="plug-play-section">
+              <PlugPlayInteract />
+            </div>
+            <MobileAppSection />
+            <IntegrationShowcaseSection />
+            <div id="complex-carousel">
+              <ComplexCarousel />
+            </div>
+            <Locations />
+            <Footer />
+          </main>
+        </Suspense>
+      </div>
+    </>
   );
 }
+
+export default React.memo(LimiVersionFinalPage);
