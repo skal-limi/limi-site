@@ -78,7 +78,7 @@ const FinalHeroSection = () => {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="w-full h-full object-cover"
         >
           <source src="/limiFinal/base_new.webm" type="video/webm" />

@@ -39,7 +39,6 @@ import ModularSurfaces from "./components/version2/ModularSurfaces";
 import Locations from "./components/version2/Locations";
 import Footer from "./components/version2/Footer";
 
-import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 // Dynamic import for ComplexCarousel with error handling
@@ -70,77 +69,91 @@ export default function LimiVersionFinalPage() {
       document.documentElement.style.scrollBehavior = "auto";
     }
 
+    let cancelled = false;
+
     const idleId = requestIdleCallback(
       () => {
-        lenisRef.current = new Lenis({
-          duration: 1.0,
-          easing: (t) => 1 - Math.pow(1 - t, 3),
-          direction: "vertical",
-          gestureDirection: "vertical",
-          smooth: true,
-          mouseMultiplier: 1.2,
-          smoothTouch: false,
-          touchMultiplier: 2,
-          wheelMultiplier: 1.2,
-          infinite: false,
-          autoResize: true,
-          normalizeWheel: true,
-          syncTouch: false,
-        });
+        import("lenis")
+          .then((mod) => {
+            if (cancelled) return;
 
-        let scrollTicking = false;
-        const handleScroll = (lenis) => {
-          if (!lenis || typeof lenis.scroll === "undefined") return;
+            const LenisClass = mod.default || mod;
 
-          if (!scrollTicking) {
-            scrollTicking = true;
+            lenisRef.current = new LenisClass({
+              duration: 1.0,
+              easing: (t) => 1 - Math.pow(1 - t, 3),
+              direction: "vertical",
+              gestureDirection: "vertical",
+              smooth: true,
+              mouseMultiplier: 1.2,
+              smoothTouch: false,
+              touchMultiplier: 2,
+              wheelMultiplier: 1.2,
+              infinite: false,
+              autoResize: true,
+              normalizeWheel: true,
+              syncTouch: false,
+            });
 
-            requestAnimationFrame(() => {
-              try {
-                const currentScrollY = lenis.scroll || 0;
+            let scrollTicking = false;
+            const handleScroll = (lenis) => {
+              if (!lenis || typeof lenis.scroll === "undefined") return;
 
-                if (frameCountRef.current % 2 === 0) {
-                  const progress =
-                    lenis.limit > 0 ? currentScrollY / lenis.limit : 0;
-                  window.dispatchEvent(
-                    new CustomEvent("limi-final-scroll", {
-                      detail: {
-                        scroll: currentScrollY,
-                        limit: lenis.limit,
-                        velocity: lenis.velocity,
-                        direction: lenis.direction,
-                        progress,
-                      },
-                    })
-                  );
-                }
-              } catch (error) {
-                console.error("Scroll handler error:", error);
+              if (!scrollTicking) {
+                scrollTicking = true;
+
+                requestAnimationFrame(() => {
+                  try {
+                    const currentScrollY = lenis.scroll || 0;
+
+                    if (frameCountRef.current % 2 === 0) {
+                      const progress =
+                        lenis.limit > 0 ? currentScrollY / lenis.limit : 0;
+                      window.dispatchEvent(
+                        new CustomEvent("limi-final-scroll", {
+                          detail: {
+                            scroll: currentScrollY,
+                            limit: lenis.limit,
+                            velocity: lenis.velocity,
+                            direction: lenis.direction,
+                            progress,
+                          },
+                        })
+                      );
+                    }
+                  } catch (error) {
+                    console.error("Scroll handler error:", error);
+                  }
+
+                  scrollTicking = false;
+                });
+              }
+            };
+
+            lenisRef.current.on("scroll", handleScroll);
+
+            function ultraResponsiveRaf(currentTime) {
+              frameCountRef.current++;
+
+              if (lenisRef.current) {
+                lenisRef.current.raf(currentTime);
               }
 
-              scrollTicking = false;
-            });
-          }
-        };
+              rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
+            }
 
-        lenisRef.current.on("scroll", handleScroll);
-
-        function ultraResponsiveRaf(currentTime) {
-          frameCountRef.current++;
-
-          if (lenisRef.current) {
-            lenisRef.current.raf(currentTime);
-          }
-
-          rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
-        }
-
-        rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
+            rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
+          })
+          .catch((error) => {
+            console.error("Lenis import error:", error);
+          });
       },
       { timeout: 2000 }
     );
 
     return () => {
+      cancelled = true;
+
       if (idleId) cancelIdleCallback(idleId);
 
       if (rafIdRef.current) {
@@ -196,73 +209,7 @@ export default function LimiVersionFinalPage() {
     };
   }, [handleResize]);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const imageUrls = [
-      "/version2/section_2.webp",
-      "/version2/section_3.webp",
-      "/light-images/light-ceiling.webp",
-      "/light-images/light-floor.webp",
-      "/light-images/light-wall.webp",
-      "/light-images/light-table.webp",
-      "/version2/section_9.webp",
-      "/carouselimages/hospitality.webp",
-      "/carouselimages/seniorcare.webp",
-      "/carouselimages/realestate.webp",
-      "/carouselimages/retail.webp",
-      "/carouselimages/advancehome.webp",
-      "/logo/logo.svg",
-      "/logo/logo-white.svg",
-      "/logo/logo-full-black.svg",
-    ];
-
-    imageUrls.forEach((src) => {
-      try {
-        const img = new window.Image();
-        img.src = src;
-      } catch (error) {
-        console.error("Image preload error:", src, error);
-      }
-    });
-
-    const videoUrls = [
-      "/limiai/01_Compressed.m4v",
-      "/limiai/step1.mp4",
-      "/limiai/02_Compressed.m4v",
-      "/limiai/step2.mp4",
-      "/limiai/03_step.mp4",
-      "/limiai/LIMI_AI_Dashboard.mp4",
-    ];
-
-    const videoElements = videoUrls.map((src) => {
-      try {
-        const video = document.createElement("video");
-        video.src = src;
-        video.preload = "auto";
-        video.muted = true;
-        video.playsInline = true;
-        video.load();
-        return video;
-      } catch (error) {
-        console.error("Video preload error:", src, error);
-        return null;
-      }
-    });
-
-    return () => {
-      videoElements.forEach((video) => {
-        if (!video) return;
-        try {
-          video.pause();
-          video.removeAttribute("src");
-          video.load();
-        } catch (error) {
-          console.error("Video preload cleanup error:", error);
-        }
-      });
-    };
-  }, []);
+  
 
   return (
     <div
