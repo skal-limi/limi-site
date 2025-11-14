@@ -47,7 +47,7 @@ const VideoHeroSection = () => {
           playsInline
           className="w-full h-full object-cover opacity-80"
         >
-          <source src="/limiFinal/base_new.m4v" type="video/mp4" />
+          <source src="/limiFinal/base_new.webm" type="video/webm" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute inset-0 bg-black/40" />
