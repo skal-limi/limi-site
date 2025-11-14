@@ -201,7 +201,7 @@ export default function LimiVersionFinalPage() {
 
     const imageUrls = [
       "/version2/section_2.webp",
-      "/version2/section_3.png",
+      "/version2/section_3.webp",
       "/light-images/light-ceiling.webp",
       "/light-images/light-floor.webp",
       "/light-images/light-wall.webp",

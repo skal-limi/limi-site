@@ -11,7 +11,7 @@ const ModulesShowcase = () => {
           <div className="w-full lg:w-[60%]">
             <div className="relative aspect-[16/11] w-full overflow-hidden bg-gray-100">
               <Image
-                src="/version2/section_3.png" // Update this path to your actual image
+                src="/version2/section_3.webp" // Update this path to your actual image
                 alt="Adaptive System Modules"
                 fill
                 loading="eager"
