@@ -4,7 +4,7 @@ import Image from 'next/image';
 const surfaces = [
   {
     name: 'Ceiling',
-    image: '/light-images/light-ceiling.webP', // Update with your image path
+    image: '/light-images/light-ceiling.webp', // Update with your image path
   },
   {
     name: 'Floor',
@@ -12,11 +12,11 @@ const surfaces = [
   },
   {
     name: 'Wall',
-    image: '/light-images/light-wall.webP', // Update with your image path
+    image: '/light-images/light-wall.webp', // Update with your image path
   },
   {
     name: 'Table',
-    image: '/light-images/light-table.webP', // Update with your image path
+    image: '/light-images/light-table.webp', // Update with your image path
   },
 ];
 

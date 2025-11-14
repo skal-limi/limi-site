@@ -200,13 +200,13 @@ export default function LimiVersionFinalPage() {
     if (typeof window === "undefined") return;
 
     const imageUrls = [
-      "/version2/section_2.webP",
+      "/version2/section_2.webp",
       "/version2/section_3.png",
-      "/light-images/light-ceiling.webP",
-      "/light-images/light-floor.webP",
-      "/light-images/light-wall.webP",
-      "/light-images/light-table.webP",
-      "/version2/section_9.webP",
+      "/light-images/light-ceiling.webp",
+      "/light-images/light-floor.webp",
+      "/light-images/light-wall.webp",
+      "/light-images/light-table.webp",
+      "/version2/section_9.webp",
       "/carouselimages/hospitality.png",
       "/carouselimages/seniorcare.png",
       "/carouselimages/realestate.png",
