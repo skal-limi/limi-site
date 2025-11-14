@@ -199,66 +199,58 @@ export default function LimiVersionFinalPage() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    let videoElements = [];
+    const imageUrls = [
+      "/version2/section_2.webP",
+      "/version2/section_3.png",
+      "/light-images/light-ceiling.webP",
+      "/light-images/light-floor.webP",
+      "/light-images/light-wall.webP",
+      "/light-images/light-table.webP",
+      "/version2/section_9.webP",
+      "/carouselimages/hospitality.png",
+      "/carouselimages/seniorcare.png",
+      "/carouselimages/realestate.png",
+      "/carouselimages/retail.png",
+      "/carouselimages/advancehome.png",
+      "/logo/logo.svg",
+      "/logo/logo-white.svg",
+      "/logo/logo-full-black.svg",
+    ];
 
-    const idleId = requestIdleCallback(() => {
-      const imageUrls = [
-        "/version2/section_2.png",
-        "/version2/section_3.png",
-        "/light-images/light-ceiling.png",
-        "/light-images/light-floor.png",
-        "/light-images/light-wall.png",
-        "/light-images/light-table.jpg",
-        "/version2/section_9.png",
-        "/carouselimages/hospitality.png",
-        "/carouselimages/seniorcare.png",
-        "/carouselimages/realestate.png",
-        "/carouselimages/retail.png",
-        "/carouselimages/advancehome.png",
-        "/logo/logo.svg",
-        "/logo/logo-white.svg",
-        "/logo/logo-full-black.svg",
-      ];
+    imageUrls.forEach((src) => {
+      try {
+        const img = new window.Image();
+        img.src = src;
+      } catch (error) {
+        console.error("Image preload error:", src, error);
+      }
+    });
 
-      imageUrls.forEach((src) => {
-        try {
-          const img = new window.Image();
-          img.src = src;
-        } catch (error) {
-          console.error("Image preload error:", src, error);
-        }
-      });
+    const videoUrls = [
+      "/limiai/01_Compressed.m4v",
+      "/limiai/step1.mp4",
+      "/limiai/02_Compressed.m4v",
+      "/limiai/step2.mp4",
+      "/limiai/03_step.mp4",
+      "/limiai/LIMI_AI_Dashboard.mp4",
+    ];
 
-      const videoUrls = [
-        "/limiai/01_Compressed.m4v",
-        "/limiai/step1.mp4",
-        "/limiai/02_Compressed.m4v",
-        "/limiai/step2.mp4",
-        "/limiai/03_step.mp4",
-        "/limiai/LIMI_AI_Dashboard.mp4",
-      ];
-
-      videoElements = videoUrls.map((src) => {
-        try {
-          const video = document.createElement("video");
-          video.src = src;
-          video.preload = "auto";
-          video.muted = true;
-          video.playsInline = true;
-          video.load();
-          return video;
-        } catch (error) {
-          console.error("Video preload error:", src, error);
-          return null;
-        }
-      });
-    }, { timeout: 3000 });
+    const videoElements = videoUrls.map((src) => {
+      try {
+        const video = document.createElement("video");
+        video.src = src;
+        video.preload = "auto";
+        video.muted = true;
+        video.playsInline = true;
+        video.load();
+        return video;
+      } catch (error) {
+        console.error("Video preload error:", src, error);
+        return null;
+      }
+    });
 
     return () => {
-      if (idleId) {
-        cancelIdleCallback(idleId);
-      }
-
       videoElements.forEach((video) => {
         if (!video) return;
         try {

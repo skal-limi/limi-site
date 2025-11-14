@@ -14,6 +14,7 @@ const ModulesShowcase = () => {
                 src="/version2/section_3.png" // Update this path to your actual image
                 alt="Adaptive System Modules"
                 fill
+                loading="eager"
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />

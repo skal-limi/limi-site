@@ -26,7 +26,7 @@ const AssemblyScroll = () => {
       description: 'Install the ceiling base and connect the main modules for full spatial coverage and ambient control.',
       icon: HiCube,
       color: '#19b576',
-      image: '/light-images/light-ceiling.png',
+      image: '/light-images/light-ceiling.webP',
       size: 'large' // Takes 2 columns
     },
     {
@@ -35,7 +35,7 @@ const AssemblyScroll = () => {
       description: 'Mount the wall unit securely to enhance your ambient lighting experience and add vertical illumination dynamics.',
       icon: HiOutlineLightBulb,
       color: '#19b576',
-      image: '/light-images/light-wall.png',
+      image: '/light-images/light-wall.webP',
       size: 'medium' // Takes 1 col
     },
     {
@@ -44,7 +44,7 @@ const AssemblyScroll = () => {
       description: 'Position the floor lamp or standing unit to complement the lighting environment and balance spatial tone.',
       icon: HiHome,
       color: '#19b576',
-      image: '/light-images/light-floor.png',
+      image: '/light-images/light-floor.webP',
       size: 'medium' // Takes 1 column
     },
     {
@@ -53,7 +53,7 @@ const AssemblyScroll = () => {
       description: 'Place the table lamp for focused ambient lighting — perfect for workspaces or mood enhancement zones.',
       icon: HiDesktopComputer,
       color: '#19b576',
-      image: '/light-images/light-table.jpg',
+      image: '/light-images/light-table.webP',
       size: 'large' // Takes 2 columns
     }
   ];
