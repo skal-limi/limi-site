@@ -14,7 +14,6 @@ const ImageShowcase = () => {
               alt="Spatial AI Showcase"
               fill
               className="object-cover object-center"
-              priority
             />
             <div className="absolute inset-0 bg-black/40" />
           </div>

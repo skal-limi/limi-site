@@ -16,7 +16,6 @@ const ModulesShowcase = () => {
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
               />
             </div>
           </div>

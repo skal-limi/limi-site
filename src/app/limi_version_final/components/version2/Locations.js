@@ -74,7 +74,6 @@ const Locations = () => {
               alt="Our Global Locations"
               fill
               className="object-cover"
-              priority
             />
           </div>
         </div>
