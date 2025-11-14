@@ -11,6 +11,7 @@ export default function MobileAppSection() {
   const headingRef = useRef(null);
   const descriptionRef = useRef(null);
   const videosRef = useRef([]);
+  const dashboardVideoRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -71,6 +72,43 @@ export default function MobileAppSection() {
     }, sectionRef);
 
     return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const videoEl = dashboardVideoRef.current;
+    if (!videoEl) return;
+
+    const tryPlay = () => {
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.catch(() => {});
+      }
+    };
+
+    tryPlay();
+
+    const handleInteraction = () => {
+      tryPlay();
+    };
+
+    const handleVisibility = () => {
+      if (!dashboardVideoRef.current) return;
+      const rect = dashboardVideoRef.current.getBoundingClientRect();
+      const visible = rect.top < window.innerHeight && rect.bottom > 0;
+      if (visible) {
+        tryPlay();
+      } else {
+        dashboardVideoRef.current.pause();
+      }
+    };
+
+    window.addEventListener("scroll", handleVisibility, { passive: true });
+    window.addEventListener("touchstart", handleInteraction, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleVisibility);
+      window.removeEventListener("touchstart", handleInteraction);
+    };
   }, []);
 
   return (
@@ -150,12 +188,12 @@ export default function MobileAppSection() {
             }}
           >
             <video 
-              src="/limiai/LIMI_AI_Dashboard.mp4"
+              ref={dashboardVideoRef}
               autoPlay
               loop
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               style={{
                 width: "100%",
                 height: "100%",
@@ -165,7 +203,10 @@ export default function MobileAppSection() {
                 e.target.style.display = 'none';
                 e.target.parentElement.innerHTML = '<div style="color: #9ca3af; font-size: 0.875rem;">LIMI AI Dashboard Preview</div>';
               }}
-            />
+            >
+              <source src="/limiai/LIMI_AI_Dashboard.webm" type="video/webm" />
+              <source src="/limiai/LIMI_AI_Dashboard.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>
