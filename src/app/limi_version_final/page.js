@@ -23,6 +23,7 @@ const cancelIdleCallback =
     ? window.cancelIdleCallback || clearTimeout
     : () => {};
 
+    
 // Check if iOS
 const isIOS =
   typeof window !== "undefined" &&
