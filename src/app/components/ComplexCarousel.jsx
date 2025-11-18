@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import Image from 'next/image';
 
 const cards = [
@@ -18,6 +19,39 @@ export default function ComplexCarousel() {
   const [isAnimating, setIsAnimating] = useState(false);
   const trackRef = useRef(null);
   const viewportRef = useRef(null);
+  const headerRef = useRef(null);
+
+  // Top-to-bottom animation for header text
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    
+    if (headerRef.current) {
+      // Set initial state
+      gsap.set(headerRef.current, { opacity: 0, y: -50 });
+      
+      // Create timeline for animation
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: headerRef.current,
+          start: "top 80%",
+          end: "bottom 20%",
+          toggleActions: "play none none play"
+        }
+      });
+      
+      // Animate from top to bottom
+      tl.to(headerRef.current, {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: "power3.out"
+      });
+    }
+    
+    return () => {
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+    };
+  }, []);
 
   // Replace media queries with ResizeObserver
   useEffect(() => {
@@ -169,7 +203,7 @@ export default function ComplexCarousel() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="w-full mb-6">
-          <p className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.5rem] lg:text-[3.5rem] font-[600] text-center">
+          <p ref={headerRef} className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.5rem] lg:text-[3.5rem] font-[600] text-center">
             Where Our System can be used
           </p>
         </div>

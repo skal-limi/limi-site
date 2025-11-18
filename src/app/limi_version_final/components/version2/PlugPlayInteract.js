@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
@@ -26,7 +27,7 @@ const PlugPlayInteract = () => {
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16 relative">
-          <h2
+          <motion.h2
             ref={(el) => {
               if (el) headingTitleRef.current = el;
             }}
@@ -35,9 +36,13 @@ const PlugPlayInteract = () => {
               fontFamily: "var(--font-amenti), serif",
               transform: "translateZ(0)", // Forces hardware acceleration
             }}
+            initial={{ y: -80, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.9, ease: 'easeOut' }}
           >
             Plug. Play. Interact.
-          </h2>
+          </motion.h2>
         </div>
 
         {/* Steps Grid */}

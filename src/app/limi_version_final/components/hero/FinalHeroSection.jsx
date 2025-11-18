@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FiMenu, FiX, FiHeart, FiShoppingBag, FiMapPin, FiUser, FiChevronRight } from 'react-icons/fi';
@@ -9,6 +9,8 @@ const FinalHeroSection = () => {
   const [mobileExpandedItem, setMobileExpandedItem] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  
+  const heroTextRef = useRef(null);
 
   // Check if we're on mobile after component mounts (client-side only)
   useEffect(() => {
@@ -69,6 +71,29 @@ const FinalHeroSection = () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, [isMenuOpen]);
+
+  // Top-to-bottom animation for hero text
+  useEffect(() => {
+    const initAnimation = async () => {
+      const { gsap } = await import("gsap");
+      
+      if (heroTextRef.current) {
+        // Set initial state (above viewport)
+        gsap.set(heroTextRef.current, { opacity: 0, y: -50 });
+        
+        // Animate from top to bottom
+        gsap.to(heroTextRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 1.2,
+          ease: "power3.out",
+          delay: 0.5
+        });
+      }
+    };
+    
+    initAnimation();
+  }, []);
   return (
     <div className="relative h-screen w-full bg-black overflow-visible pt-[76px] sm:pt-[96px]">
       {/* Background Video */}
@@ -142,7 +167,7 @@ const FinalHeroSection = () => {
       {/* Hero Content */}
       <div className="relative z-10 h-full flex items-end pb-[8rem] px-6 sm:px-20">
         <div className="max-w-3xl text-white">
-          <p className="text-5xl md:text-5xl font-medium mb-2 leading-tight w-full">
+          <p ref={heroTextRef} className="text-5xl md:text-5xl font-medium mb-2 leading-tight w-full">
             Introducing<br />
             <span className="text-white">Ambient Intelligent</span>
           </p>
