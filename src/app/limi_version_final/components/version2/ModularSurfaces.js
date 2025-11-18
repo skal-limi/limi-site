@@ -75,7 +75,7 @@ const ModularSurfaces = () => {
           {/* Right Side - Text Content */}
           <motion.div 
             className="flex w-full flex-col justify-center lg:w-1/2"
-            initial={{ x: 50, opacity: 0 }}
+            initial={{ x: -50, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: false, amount: 0.3 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
