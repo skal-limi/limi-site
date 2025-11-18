@@ -78,10 +78,10 @@ const FinalHeroSection = () => {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="w-full h-full object-cover"
         >
-          <source src="/limiFinal/base_new.m4v" type="video/mp4" />
+          <source src="/limiFinal/base_new.webm" type="video/webm" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute inset-0 bg-black/30"></div>
@@ -113,6 +113,7 @@ const FinalHeroSection = () => {
               width={120}
               height={40}
               className="w-auto h-10"
+              priority
             />
           </div>
 
@@ -124,6 +125,7 @@ const FinalHeroSection = () => {
               width={100}
               height={34}
               className="w-auto h-8"
+              priority
             />
           </div>
 

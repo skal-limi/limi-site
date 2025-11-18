@@ -4,19 +4,19 @@ import Image from 'next/image';
 const surfaces = [
   {
     name: 'Ceiling',
-    image: '/light-images/light-ceiling.png', // Update with your image path
+    image: '/light-images/light-ceiling.webp', // Update with your image path
   },
   {
     name: 'Floor',
-    image: '/light-images/light-floor.png', // Update with your image path
+    image: '/light-images/light-floor.webp', // Update with your image path
   },
   {
     name: 'Wall',
-    image: '/light-images/light-wall.png', // Update with your image path
+    image: '/light-images/light-wall.webp', // Update with your image path
   },
   {
     name: 'Table',
-    image: '/light-images/light-table.jpg', // Update with your image path
+    image: '/light-images/light-table.webp', // Update with your image path
   },
 ];
 
@@ -38,6 +38,7 @@ const ModularSurfaces = () => {
                       src={surface.image}
                       alt={`${surface.name} surface`}
                       fill
+                      loading="eager"
                       className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/20" />

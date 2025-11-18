@@ -21,7 +21,7 @@ const TransformHeroSection = () => {
         { text: "Contact Us", href: "#contact", variant: "secondary" },
       ],
       video: {
-        src: "/limiFinal/base_new.m4v",
+        src: "/limiFinal/base_new.webm",
         poster: "/images/video-poster.jpg",
         muted: true,
         autoplay: true,

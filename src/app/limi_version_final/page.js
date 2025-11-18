@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { useReportWebVitals } from 'next/web-vitals';
 import Head from 'next/head';
 
-import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 // Lazy load non-critical components
@@ -74,7 +73,7 @@ function LimiVersionFinalPage() {
   const rafIdRef = useRef(null);
   const frameCountRef = useRef(0);
 
-  // Initialize Lenis with iOS compatibility
+  // Initialize Lenis with iOS compatibili
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -82,77 +81,91 @@ function LimiVersionFinalPage() {
       document.documentElement.style.scrollBehavior = "auto";
     }
 
+    let cancelled = false;
+
     const idleId = requestIdleCallback(
       () => {
-        lenisRef.current = new Lenis({
-          duration: 1.0,
-          easing: (t) => 1 - Math.pow(1 - t, 3),
-          direction: "vertical",
-          gestureDirection: "vertical",
-          smooth: true,
-          mouseMultiplier: 1.2,
-          smoothTouch: false,
-          touchMultiplier: 2,
-          wheelMultiplier: 1.2,
-          infinite: false,
-          autoResize: true,
-          normalizeWheel: true,
-          syncTouch: false,
-        });
+        import("lenis")
+          .then((mod) => {
+            if (cancelled) return;
 
-        let scrollTicking = false;
-        const handleScroll = (lenis) => {
-          if (!lenis || typeof lenis.scroll === "undefined") return;
+            const LenisClass = mod.default || mod;
 
-          if (!scrollTicking) {
-            scrollTicking = true;
+            lenisRef.current = new LenisClass({
+              duration: 1.0,
+              easing: (t) => 1 - Math.pow(1 - t, 3),
+              direction: "vertical",
+              gestureDirection: "vertical",
+              smooth: true,
+              mouseMultiplier: 1.2,
+              smoothTouch: false,
+              touchMultiplier: 2,
+              wheelMultiplier: 1.2,
+              infinite: false,
+              autoResize: true,
+              normalizeWheel: true,
+              syncTouch: false,
+            });
 
-            requestAnimationFrame(() => {
-              try {
-                const currentScrollY = lenis.scroll || 0;
+            let scrollTicking = false;
+            const handleScroll = (lenis) => {
+              if (!lenis || typeof lenis.scroll === "undefined") return;
 
-                if (frameCountRef.current % 2 === 0) {
-                  const progress =
-                    lenis.limit > 0 ? currentScrollY / lenis.limit : 0;
-                  window.dispatchEvent(
-                    new CustomEvent("limi-final-scroll", {
-                      detail: {
-                        scroll: currentScrollY,
-                        limit: lenis.limit,
-                        velocity: lenis.velocity,
-                        direction: lenis.direction,
-                        progress,
-                      },
-                    })
-                  );
-                }
-              } catch (error) {
-                console.error("Scroll handler error:", error);
+              if (!scrollTicking) {
+                scrollTicking = true;
+
+                requestAnimationFrame(() => {
+                  try {
+                    const currentScrollY = lenis.scroll || 0;
+
+                    if (frameCountRef.current % 2 === 0) {
+                      const progress =
+                        lenis.limit > 0 ? currentScrollY / lenis.limit : 0;
+                      window.dispatchEvent(
+                        new CustomEvent("limi-final-scroll", {
+                          detail: {
+                            scroll: currentScrollY,
+                            limit: lenis.limit,
+                            velocity: lenis.velocity,
+                            direction: lenis.direction,
+                            progress,
+                          },
+                        })
+                      );
+                    }
+                  } catch (error) {
+                    console.error("Scroll handler error:", error);
+                  }
+
+                  scrollTicking = false;
+                });
+              }
+            };
+
+            lenisRef.current.on("scroll", handleScroll);
+
+            function ultraResponsiveRaf(currentTime) {
+              frameCountRef.current++;
+
+              if (lenisRef.current) {
+                lenisRef.current.raf(currentTime);
               }
 
-              scrollTicking = false;
-            });
-          }
-        };
+              rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
+            }
 
-        lenisRef.current.on("scroll", handleScroll);
-
-        function ultraResponsiveRaf(currentTime) {
-          frameCountRef.current++;
-
-          if (lenisRef.current) {
-            lenisRef.current.raf(currentTime);
-          }
-
-          rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
-        }
-
-        rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
+            rafIdRef.current = requestAnimationFrame(ultraResponsiveRaf);
+          })
+          .catch((error) => {
+            console.error("Lenis import error:", error);
+          });
       },
       { timeout: 2000 }
     );
 
     return () => {
+      cancelled = true;
+
       if (idleId) cancelIdleCallback(idleId);
 
       if (rafIdRef.current) {
@@ -208,8 +221,7 @@ function LimiVersionFinalPage() {
     };
   }, [handleResize]);
 
-  // Report web vitals
-  useReportWebVitals(reportWebVitals);
+  
 
   return (
     <>

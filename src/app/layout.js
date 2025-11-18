@@ -32,6 +32,13 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/limi-logoblack.svg" media="(prefers-color-scheme: light)" />
         <link rel="icon" href="/limi-logo-white.svg" media="(prefers-color-scheme: dark)" />
         <link rel="alternate icon" href="/limi-logoblack.svg" />
+
+        <link
+          rel="preload"
+          as="video"
+          href="/limiFinal/base_new.webm"
+          type="video/webm"
+        />
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />

@@ -10,11 +10,11 @@ const ImageShowcase = () => {
           {/* Background Image */}
           <div className="absolute inset-0">
             <Image
-              src="/version2/section_2.png" // Update this path to your actual image
+              src="/version2/section_2.webp" // Update this path to your actual image
               alt="Spatial AI Showcase"
               fill
+              loading="eager"
               className="object-cover object-center"
-              priority
             />
             <div className="absolute inset-0 bg-black/40" />
           </div>

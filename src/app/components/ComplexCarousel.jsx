@@ -5,11 +5,11 @@ import { gsap } from 'gsap';
 import Image from 'next/image';
 
 const cards = [
-  { id: "c1", title: "Hospitality", sub: "Adaptive lighting and voice concierge experiences.", img: "/carouselimages/hospitality.png", alt: "Luxury hotel lobby with ambient lighting" },
-  { id: "c2", title: "Senior Care", sub: "Privacy-first monitoring and frailty alerts.", img: "/carouselimages/seniorcare.png", alt: "Elderly care facility with ambient monitoring" },
-  { id: "c3", title: "Real Estate", sub: "Occupancy insight and energy optimization.", img: "/carouselimages/realestate.png", alt: "Modern office building with smart lighting" },
-  { id: "c4", title: "Retail", sub: "Dynamic ambience that responds to customer flow.", img: "/carouselimages/retail.png", alt: "Retail store with responsive lighting" },
-  { id: "c5", title: "Advanced Homes", sub: "Effortless comfort without apps or screens.", img: "/carouselimages/advancehome.png", alt: "Modern smart home with ambient intelligence" }
+  { id: "c1", title: "Hospitality", sub: "Adaptive lighting and voice concierge experiences.", img: "/carouselimages/hospitality.webp", alt: "Luxury hotel lobby with ambient lighting" },
+  { id: "c2", title: "Senior Care", sub: "Privacy-first monitoring and frailty alerts.", img: "/carouselimages/seniorcare.webp", alt: "Elderly care facility with ambient monitoring" },
+  { id: "c3", title: "Real Estate", sub: "Occupancy insight and energy optimization.", img: "/carouselimages/realestate.webp", alt: "Modern office building with smart lighting" },
+  { id: "c4", title: "Retail", sub: "Dynamic ambience that responds to customer flow.", img: "/carouselimages/retail.webp", alt: "Retail store with responsive lighting" },
+  { id: "c5", title: "Advanced Homes", sub: "Effortless comfort without apps or screens.", img: "/carouselimages/advancehome.webp", alt: "Modern smart home with ambient intelligence" }
 ];
 
 export default function ComplexCarousel() {

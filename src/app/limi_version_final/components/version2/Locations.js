@@ -70,11 +70,11 @@ const Locations = () => {
         <div className="w-full md:w-1/2 flex items-center">
           <div className="relative w-full h-full min-h-96 overflow-hidden">
             <Image
-              src="/version2/section_9.png"
+              src="/version2/section_9.webp"
               alt="Our Global Locations"
               fill
+              loading="eager"
               className="object-cover"
-              priority
             />
           </div>
         </div>
