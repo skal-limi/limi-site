@@ -8,7 +8,7 @@ const ModulesShowcase = () => {
   return (
     <section className="w-full min-h-[calc(100vh-80px)] flex items-center justify-center bg-white py-12 md:py-16">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-center gap-12 lg:flex-row lg:gap-8">
+        <div className="flex flex-col items-center justify-center gap-6 sm:gap-8 lg:flex-row lg:gap-8">
           {/* Image Section - Left Side - Slightly larger */}
           <motion.div
             className="w-full lg:w-[60%]"
@@ -39,7 +39,7 @@ const ModulesShowcase = () => {
           >
             <div className="max-w-md">
               <motion.p
-                className="mb-12 mt-8 text-3xl font-medium leading-tight tracking-tight text-black md:text-4xl lg:text-5xl"
+                className="mb-10 mt-4 md:mt-8 text-3xl font-medium leading-tight tracking-tight text-black md:text-4xl lg:text-5xl"
                 initial={{ y: 60, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, amount: 0.4 }}
