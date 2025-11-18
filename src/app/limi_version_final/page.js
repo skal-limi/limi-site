@@ -17,13 +17,14 @@ const requestIdleCallback =
           1
         ))
     : () => {};
+  
 
 const cancelIdleCallback =
   typeof window !== "undefined"
     ? window.cancelIdleCallback || clearTimeout
     : () => {};
 
-    
+
 // Check if iOS
 const isIOS =
   typeof window !== "undefined" &&
