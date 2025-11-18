@@ -7,7 +7,7 @@ import Head from 'next/head';
 
 import "lenis/dist/lenis.css";
 
-// Lazy load non-critical components
+// Lazy load non-critical component
 const MobileAppSection = dynamic(() => import("./components/mobile-app/MobileAppSection"), {
   loading: () => <div className="min-h-screen" />,
   ssr: false
