@@ -252,7 +252,7 @@ export function Limiroad() {
 
         {/* MOBILE VIEW */}
         <div className="md:hidden space-y-16">
-          {/* Mobile vertical lines */}
+          {/* Mobile vertical line */}
           <div
             className="absolute left-6 top-0 bottom-0 w-[2px] bg-[#8bc799]"
             aria-hidden
