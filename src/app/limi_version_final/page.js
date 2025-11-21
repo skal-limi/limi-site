@@ -266,7 +266,7 @@ function LimiVersionFinalPage() {
               <ComplexCarousel />
             </div>
             <Locations />
-            <Footer />
+     
           </main>
         </Suspense>
       </div>

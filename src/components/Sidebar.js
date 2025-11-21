@@ -1,0 +1,136 @@
+"use client";
+
+import React, { useState, useCallback, memo } from "react";
+import { useRouter } from "next/navigation";
+import { FiX, FiChevronRight } from "react-icons/fi";
+
+const menuItems = [
+  { label: "About Limi", path: "/About-us" },
+  { label: "Products", path: "/Products" },
+  { label: "Design Tool", path: "/configurator" },
+  { label: "Be a partner", path: "/PartenerShips" },
+];
+
+// Reusable Desktop Card
+const DesktopCard = memo(({ title, onClick }) => (
+  <button
+    onClick={onClick}
+    className="
+      w-full bg-white rounded-2xl p-6 h-40 flex flex-col justify-between 
+      shadow-sm hover:bg-gray-50 transition will-change-transform
+    "
+  >
+    <div className="flex-1" />
+    <div className="flex justify-between items-center">
+      <span className="text-lg font-medium">{title}</span>
+      <span className="text-2xl">→</span>
+    </div>
+  </button>
+));
+DesktopCard.displayName = "DesktopCard";
+
+export default function LimiSidebarExact({ onClose }) {
+  const router = useRouter();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // callback to prevent re-creations
+  const handleNavigation = useCallback(
+    (index, section = null) => {
+      const item = menuItems[index];
+      if (!item?.path) return;
+
+      onClose();
+
+      const url = section ? `${item.path}?scrollTo=${section}` : item.path;
+      router.push(url, { scroll: false });
+    },
+    [onClose, router]
+  );
+
+  return (
+    <div
+      className="
+        fixed inset-0 z-50 h-screen 
+        bg-white shadow-xl flex
+        transition-transform duration-300 ease-out
+        overflow-hidden w-full md:w-[45vw]
+        will-change-transform
+      "
+      aria-modal="true"
+      role="dialog"
+    >
+      {/* LEFT COLUMN */}
+      <div className="w-full h-full bg-white p-6 border-r border-gray-200 overflow-y-auto">
+        
+        {/* Close Button */}
+        <button
+          className="text-black mb-8"
+          onClick={onClose}
+          aria-label="Close Sidebar"
+        >
+          <FiX className="text-2xl" />
+        </button>
+
+        {/* Menu */}
+        <nav className="space-y-2" role="navigation">
+          {menuItems.map((item, index) => {
+            const isActive = activeIndex === index;
+
+            return (
+              <button
+                key={item.label}
+                onClick={() => {
+                  setActiveIndex(index);
+                  handleNavigation(index);
+                }}
+                className={`
+                  w-full flex items-center justify-between 
+                  px-4 py-3 rounded text-[15px] select-none
+                  transition-all duration-200
+                  ${
+                    isActive
+                      ? "bg-gray-200 text-black font-medium"
+                      : "text-black hover:bg-gray-100"
+                  }
+                `}
+              >
+                <span className="truncate">{item.label}</span>
+                <FiChevronRight
+                  className={`
+                    transition-transform duration-200
+                    ${isActive ? "rotate-90" : ""}
+                  `}
+                />
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* RIGHT COLUMN (DESKTOP ONLY) */}
+      <div
+        className="
+          hidden md:flex flex-col space-y-6 
+          w-full h-full bg-[#E6E8ED] p-8 overflow-y-auto
+        "
+      >
+        {activeIndex === 0 && (
+          <>
+            <DesktopCard
+              title="Our Story"
+              onClick={() => handleNavigation(0, "story")}
+            />
+            <DesktopCard
+              title="Our Philosophy"
+              onClick={() => handleNavigation(0, "philosophy")}
+            />
+            <DesktopCard
+              title="Our Team"
+              onClick={() => handleNavigation(0, "team")}
+            />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

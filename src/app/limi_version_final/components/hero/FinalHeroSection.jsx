@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FiMenu, FiX, FiHeart, FiShoppingBag, FiMapPin, FiUser, FiChevronRight } from 'react-icons/fi';
+import HeroTopBar from './HeroTopBar';
 
 const FinalHeroSection = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -113,57 +114,7 @@ const FinalHeroSection = () => {
       </div>
 
       {/* Header */}
-      <header 
-        className={`fixed top-0 left-0 right-0 z-50 w-full px-6 sm:px-8 pt-4 pb-4 transition-all duration-300 ease-in-out transform ${
-          isScrolled 
-            ? 'bg-black/80 backdrop-blur-sm -translate-y-full hover:translate-y-0' 
-            : 'bg-gradient-to-b from-black to-transparent pt-10'
-        }`}
-      >
-        <div className="flex items-center justify-between">
-          {/* Left - Menu - Always visible */}
-          <div
-            className="flex items-center space-x-2 cursor-pointer z-50"
-            onClick={() => setIsMenuOpen(true)}
-          >
-            <FiMenu className="text-white text-2xl" />
-            <span className="text-white font-medium">MENU</span>
-          </div>
-
-          {/* Center - Logo - Hidden on mobile, visible on sm and up */}
-          <div className="hidden sm:block absolute left-1/2 transform -translate-x-1/2">
-            <Image
-              src="/logo/logo-white.svg"
-              alt="Logo"
-              width={120}
-              height={40}
-              className="w-auto h-10"
-              priority
-            />
-          </div>
-
-          {/* Right - Logo on mobile, Icons on larger screens */}
-          <div className="sm:hidden">
-            <Image
-              src="/logo/logo-white.svg"
-              alt="Logo"
-              width={100}
-              height={34}
-              className="w-auto h-8"
-              priority
-            />
-          </div>
-
-          {/* Icons - Hidden on mobile, visible on sm and up */}
-          <div className="hidden sm:flex items-center space-x-6">
-            <FiHeart className="text-white text-2xl cursor-pointer" />
-            <FiShoppingBag className="text-white text-2xl cursor-pointer" />
-            <FiMapPin className="text-white text-2xl cursor-pointer" />
-            <FiUser className="text-white text-2xl cursor-pointer" />
-          </div>
-        </div>
-      </header>
-
+   <HeroTopBar />
       {/* Hero Content */}
       <div className="relative z-10 h-full flex items-end pb-[8rem] px-6 sm:px-20">
         <div className="max-w-3xl text-white">

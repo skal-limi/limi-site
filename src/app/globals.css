@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+/* Smooth scrolling behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* Adjust based on your header height */
+}
+
+/* Scroll highlight animation */
+@keyframes highlight {
+  0% {
+    background-color: rgba(255, 255, 255, 0);
+  }
+  20% {
+    background-color: rgba(243, 244, 246, 0.8);
+  }
+  100% {
+    background-color: rgba(255, 255, 255, 0);
+  }
+}
+
+.scroll-highlight {
+  animation: highlight 2s ease-in-out;
+}
+
 /* Amenti Font Face Declarations */
 @font-face {
   font-family: 'Amenti';
@@ -67,3 +90,131 @@ p, a, button, span, div {
   font-family: 'Poppins', sans-serif;
    font-weight: 500;
 }
+/* ===== Custom Vertical Scrollbar (LIMI Theme) ===== */
+::-webkit-scrollbar {
+  width: 8px;           /* scrollbar width */
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;  /* dark background (matches your site) */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #98CCA5;     /* <=== THEME COLOR */
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7bb88b;     /* darker on hover */
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #98CCA5 #000000;
+}
+
+/* ===== Animation Keyframes ===== */
+
+/* Fade up animation for title */
+@keyframes fadeUpSlow {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeUpSlow {
+  animation: fadeUpSlow 0.4s ease-out forwards;
+}
+
+/* Fade up animation for text content */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.3s ease-out forwards;
+}
+
+/* Smooth reveal animation for product sections */
+@keyframes smoothReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-smoothReveal {
+  animation: smoothReveal 0.3s ease-out forwards;
+}
+
+/* Floating animation for images */
+@keyframes imageFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-imageFloat {
+  animation: imageFloat 2s ease-in-out infinite;
+}
+
+/* Hover animations for interactive elements */
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Staggered animation delays */
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-500 { animation-delay: 0.5s; }
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
