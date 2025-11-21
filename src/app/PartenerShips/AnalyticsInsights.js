@@ -24,7 +24,7 @@ const stats = [
 export const Analyticsinsights = () => {
   return (
     <section className="bg-white text-black">
-      <div className="bg-[#f6f6f4] px-6 sm:px-12 lg:px-24 py-10 text-center border-b border-gray-200">
+      <div className="bg-[#f6f6f4] px-4 md:px-8 lg:px-16 py-10 text-center border-b border-gray-200">
         <p className="text-xs sm:text-sm tracking-[0.35em] uppercase text-gray-500">
           Partnered with finance leaders around the world
         </p>
@@ -38,7 +38,7 @@ export const Analyticsinsights = () => {
         </div>
       </div>
 
-      <div className="px-6 sm:px-12 lg:px-24 py-16 space-y-12">
+      <div className="px-4 md:px-8 lg:px-16 py-16 space-y-12">
         <div className="grid gap-10 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] items-start">
           <div className="space-y-3">
             <h2 className="text-4xl sm:text-5xl font-semibold leading-tight text-[#111]">

@@ -115,7 +115,7 @@ export function Whylimi() {
   });
 
   return (
-    <section className="bg-[#fafafa] py-20 px-6 sm:px-12 lg:px-24 overflow-hidden">
+    <section className="bg-[#fafafa] py-20 px-4 md:px-8 lg:px-16 overflow-hidden">
       {/* Section Tag */}
       <motion.div 
         className="text-center mb-4"

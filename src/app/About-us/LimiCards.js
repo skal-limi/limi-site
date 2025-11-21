@@ -106,6 +106,16 @@ export default function LIMICards() {
 
 function HoverCard({ idx, itemData, anim, full, inView }) {
   const [hovered, setHovered] = useState(false);
+  const [flipped, setFlipped] = useState(false);
+
+  const handleClick = () => {
+    // Only flip on mobile/smaller screens
+    if (window.innerWidth < 768) {
+      setFlipped(!flipped);
+    }
+  };
+
+  const isMobileView = typeof window !== 'undefined' && window.innerWidth < 768;
 
   return (
     <motion.div
@@ -128,7 +138,15 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
         shadow-[0_8px_30px_rgba(0,0,0,0.3)]
         hover:shadow-[0_0_25px_5px_rgba(152,204,165,0.4)]
         transition-shadow duration-300
+        transform-gpu
+        preserve-3d
       "
+      onClick={handleClick}
+      style={{
+        transformStyle: 'preserve-3d',
+        transform: isMobileView ? (flipped ? 'rotateY(180deg)' : 'rotateY(0deg)') : 'rotateY(0deg)',
+        transition: 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
+      }}
     >
      
       
@@ -140,11 +158,20 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
         transition={{ duration: 0.3 }}
       />
 
-      {/* CONTENT SWAP — keeps original design */}
-      <div className="h-40 flex items-center justify-center px-4 text-center">
-        {/* Default LETTER + label */}
+      {/* FRONT SIDE - LETTER + label */}
+      <div 
+        className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center"
+        style={{
+          backfaceVisibility: 'hidden',
+          transform: 'rotateY(0deg)',
+          opacity: isMobileView ? (flipped ? 0 : 1) : (hovered ? 0 : 1)
+        }}
+      >
         <motion.div
-          animate={{ opacity: hovered ? 0 : 1, scale: hovered ? 0.9 : 1 }}
+          animate={{ 
+            scale: isMobileView ? (flipped ? 0.9 : 1) : (hovered ? 0.9 : 1),
+            opacity: isMobileView ? (flipped ? 0 : 1) : (hovered ? 0 : 1)
+          }}
           transition={{ duration: 0.25 }}
           className="flex flex-col items-center"
         >
@@ -155,12 +182,23 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
             {itemData.label}
           </p>
         </motion.div>
+      </div>
 
-        {/* Hover PARAGRAPH */}
+      {/* BACK SIDE - DESCRIPTION */}
+      <div 
+        className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center"
+        style={{
+          backfaceVisibility: 'hidden',
+          transform: 'rotateY(180deg)',
+          opacity: isMobileView ? (flipped ? 1 : 0) : (hovered ? 1 : 0)
+        }}
+      >
         <motion.div
-          className="absolute px-5"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: hovered ? 1 : 0 }}
+          className="px-5"
+          animate={{ 
+            opacity: isMobileView ? (flipped ? 1 : 0) : (hovered ? 1 : 0),
+            scale: isMobileView ? (flipped ? 1 : 0.9) : (hovered ? 1 : 0.9)
+          }}
           transition={{ duration: 0.25 }}
         >
           <h3 className="text-sm font-semibold mb-2">{full.title}</h3>

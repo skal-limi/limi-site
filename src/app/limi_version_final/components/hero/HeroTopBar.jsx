@@ -26,7 +26,7 @@ const HeroTopBar = ({ onMenuOpen }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 w-full px-6 sm:px-8 pt-4 pb-4 transition-all duration-300 ease-in-out transform ${
+      className={`fixed top-0 left-0 right-0 z-50 w-full px-4 md:px-6 pt-4 pb-4 transition-all duration-300 ease-in-out transform ${
         isScrolled
           ? "bg-black/80 backdrop-blur-sm -translate-y-full hover:translate-y-0"
           : "bg-gradient-to-b from-black to-transparent pt-10"
