@@ -131,7 +131,7 @@ export function Limiroad() {
   });
 
   return (
-    <section className="bg-white text-black px-6 sm:px-12 lg:px-24 py-24 overflow-hidden">
+    <section className="bg-white text-black px-4 md:px-8 lg:px-16 py-24 overflow-hidden">
       {/* Section Heading */}
       <motion.div 
         className="text-center mb-16 space-y-2"

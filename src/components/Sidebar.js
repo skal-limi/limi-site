@@ -9,6 +9,7 @@ const menuItems = [
   { label: "Products", path: "/Products" },
   { label: "Design Tool", path: "/configurator" },
   { label: "Be a partner", path: "/PartenerShips" },
+  { label: "Contact", path: "/Contact-us" },
 ];
 
 // Reusable Desktop Card
@@ -17,7 +18,7 @@ const DesktopCard = memo(({ title, onClick }) => (
     onClick={onClick}
     className="
       w-full bg-white rounded-2xl p-6 h-40 flex flex-col justify-between 
-      shadow-sm hover:bg-gray-50 transition will-change-transform
+      shadow-sm hover:bg-gray-50 transition will-change-transform cursor-pointer
     "
   >
     <div className="flex-1" />
@@ -64,7 +65,7 @@ export default function LimiSidebarExact({ onClose }) {
         
         {/* Close Button */}
         <button
-          className="text-black mb-8"
+          className="text-black mb-8 cursor-pointer hover:opacity-70 transition-opacity"
           onClick={onClose}
           aria-label="Close Sidebar"
         >
@@ -86,7 +87,7 @@ export default function LimiSidebarExact({ onClose }) {
                 className={`
                   w-full flex items-center justify-between 
                   px-4 py-3 rounded text-[15px] select-none
-                  transition-all duration-200
+                  transition-all duration-200 cursor-pointer
                   ${
                     isActive
                       ? "bg-gray-200 text-black font-medium"

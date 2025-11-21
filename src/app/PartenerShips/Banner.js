@@ -49,9 +49,9 @@ export const Banner = () => {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <section className="relative px-6 sm:px-12 lg:px-20 pt-32 pb-16">
+      <section className="relative px-4 md:px-8 lg:px-16 pt-32 pb-16">
         <div className="relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-black via-[#050506] to-[#0d0f13]">
-          <div className="relative z-10 flex flex-col lg:flex-row items-center gap-12 px-8 sm:px-12 lg:px-20 py-16">
+          <div className="relative z-10 flex flex-col lg:flex-row items-center gap-12 px-6 md:px-10 lg:px-16 py-16">
             <motion.div 
               ref={ref}
               initial="hidden"

@@ -53,7 +53,7 @@ export default function ProductsSection() {
   ];
 
   return (
-    <section className="w-full bg-white py-28 px-6">
+    <section className="w-full bg-white py-28 px-6 pr-8 md:pr-6">
       <div className="max-w-6xl mx-auto">
 
         {/* Title */}
