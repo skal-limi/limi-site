@@ -3,87 +3,99 @@
 import { Suspense, lazy } from "react";
 import OurValues from "./OurValues";
 
-// KEEPING ALL YOUR ORIGINAL IMPORT NAMES
+// Lazy imports (same as your original)
 const Banner = lazy(() =>
   import("./Banner").then(mod => ({ default: mod.Banner }))
 );
-
 const ValuesSection = lazy(() =>
   import("./ValuesSection").then(mod => ({ default: mod.default || mod.ValuesSection }))
 );
-
 const MissionSection = lazy(() =>
   import("./Mission").then(mod => ({ default: mod.default || mod.MissionSection }))
 );
-
 const LIMICards = lazy(() =>
   import("./LimiCards").then(mod => ({ default: mod.default || mod.LIMICards }))
 );
-
 const MeetOurTeam = lazy(() =>
   import("./MeetOurTeam").then(mod => ({ default: mod.default || mod.MeetOurTeam }))
 );
-
 const Readytotransfrom = lazy(() =>
   import("../PartenerShips/ReadyToTransfrom").then(mod => ({
     default: mod.default
   }))
 );
 
-const ContactUsPage = () => {
+// 🔥 IMPORTANT: Ensure no component can overflow
+const SectionWrapper = ({ children, label }) => (
+  <section
+    aria-label={label}
+    className="
+      w-full 
+      overflow-x-hidden 
+      max-w-[100vw] 
+      relative 
+      prevent-scroll
+    "
+  >
+    {children}
+  </section>
+);
+
+const AboutUsPage = () => {
   return (
-    <main className="w-full overflow-x-hidden flex flex-col">
+    <main className="w-full overflow-x-hidden max-w-[100vw] flex flex-col relative prevent-scroll">
 
       {/* Banner */}
       <Suspense fallback={<div className="h-[60vh] bg-black/10 animate-pulse" />}>
-        <section aria-label="Banner">
+        <SectionWrapper label="Banner">
           <Banner />
-        </section>
+        </SectionWrapper>
       </Suspense>
 
       {/* Values */}
       <Suspense fallback={<div className="h-[50vh] bg-black/10 animate-pulse" />}>
-        <section aria-label="Company Values">
+        <SectionWrapper label="Company Values">
           <ValuesSection />
-        </section>
+        </SectionWrapper>
       </Suspense>
 
       {/* Mission */}
       <Suspense fallback={<div className="h-[50vh] bg-black/10 animate-pulse" />}>
-        <section aria-label="Mission">
+        <SectionWrapper label="Mission">
           <MissionSection />
-        </section>
+        </SectionWrapper>
       </Suspense>
 
       {/* Limi Cards */}
       <Suspense fallback={<div className="h-[60vh] bg-black/10 animate-pulse" />}>
-        <section aria-label="LIMI Cards">
+        <SectionWrapper label="LIMI Cards">
           <LIMICards />
-        </section>
+        </SectionWrapper>
       </Suspense>
 
       {/* Team Section */}
       <Suspense fallback={<div className="h-[60vh] bg-black/10 animate-pulse" />}>
-        <section aria-label="Meet Our Team">
+        <SectionWrapper label="Meet Our Team">
           <MeetOurTeam />
-        </section>
+        </SectionWrapper>
       </Suspense>
+
       {/* Our Values */}
       <Suspense fallback={<div className="h-[60vh] bg-black/10 animate-pulse" />}>
-        <section aria-label="Our Values">
+        <SectionWrapper label="Our Values">
           <OurValues />
-        </section>
+        </SectionWrapper>
       </Suspense>
 
       {/* Ready To Transform CTA */}
       <Suspense fallback={<div className="h-[50vh] bg-black/10 animate-pulse" />}>
-        <section aria-label="Ready to Transform">
+        <SectionWrapper label="Ready to Transform">
           <Readytotransfrom />
-        </section>
+        </SectionWrapper>
       </Suspense>
 
     </main>
   );
 };
 
-export default ContactUsPage;
+export default AboutUsPage;

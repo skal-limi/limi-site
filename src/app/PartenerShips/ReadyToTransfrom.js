@@ -2,11 +2,24 @@
 
 import { motion } from 'framer-motion';
 import Image from "next/image";
+import { useState } from 'react';
 import bgLeft from "@/assets/images/Vector-left.png";
 import bgRight from "@/assets/images/Vector-right.png";
 import bgCenter from "@/assets/images/Vector-center.png";
+import dynamic from 'next/dynamic';
+
+// Dynamically import the modal to avoid SSR issues
+const GetInTouchModal = dynamic(
+  () => import('../limi_version_final/components/FutureSection').then((mod) => mod.GetInTouchModal),
+  { ssr: false }
+);
 
 export default function Readytotransfrom() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
   return (
     <motion.section 
       initial={{ opacity: 0, y: -20 }}
@@ -86,6 +99,7 @@ export default function Readytotransfrom() {
             transition={{ duration: 0.5, delay: 0.5 }}
           >
             <button
+              onClick={openModal}
               className="
                 mt-4 px-8 py-3 
                 bg-black text-white 
@@ -102,6 +116,10 @@ export default function Readytotransfrom() {
           </motion.div>
         </div>
       </div>
+      <GetInTouchModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </motion.section>
   );
 }

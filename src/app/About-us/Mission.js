@@ -58,22 +58,20 @@ export default function MissionSection() {
         >
           {/* Image Card - Order changes on mobile */}
           <motion.div 
-            className="order-2 lg:order-1"
+            className="order-2 lg:order-1 relative"
             variants={imageVariants}
           >
-           
-              <Image
-                src={missionImage}
-                alt="LIMI Mission"
-                width={600}
-                height={450}
-                className="w-full h-auto object-cover"
-                priority
-              />
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 border-2 border-[#A6E6B3]/30 rounded-xl rotate-12 z-10 hidden md:block" />
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 border-2 border-[#A6E6B3]/30 rounded-xl -rotate-6 z-10 hidden md:block" />
-         
+            <Image
+              src={missionImage}
+              alt="LIMI Mission"
+              width={600}
+              height={450}
+              className="w-full h-auto object-cover"
+              priority
+            />
+            {/* Decorative elements */}
+            <div className="absolute -top-4 -right-4 w-24 h-24 border-2 border-[#A6E6B3]/30 rounded-xl rotate-12 z-10 hidden md:block" />
+            <div className="absolute -bottom-4 -left-4 w-32 h-32 border-2 border-[#A6E6B3]/30 rounded-xl -rotate-6 z-10 hidden md:block" />
           </motion.div>
 
           {/* Content */}
