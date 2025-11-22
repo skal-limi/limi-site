@@ -154,16 +154,7 @@ export default function MeetOurTeam() {
               variants={item}
               whileHover={{ y: -10, transition: { duration: 0.3 } }}
             >
-              {/* Role badge */}
-              <motion.div
-                className="inline-block bg-white/10 border border-white/20 text-white text-[10px] px-3 py-1 rounded-full mb-2 sm:mb-3 uppercase tracking-wide"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 * index + 0.3 }}
-              >
-                {member.role}
-              </motion.div>
+
 
               {/* Image Card */}
               <motion.div
@@ -182,26 +173,14 @@ export default function MeetOurTeam() {
                   alt={member.name}
                   fill
                   sizes="(max-width: 768px) 100vw, 260px"
-                  className="object-fill object-center group-hover:scale-105 transition-transform duration-500"
+                  className="object-fill object-center "
                 />
 
                 {/* Hover gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0  group-hover:opacity-100 transition-opacity duration-300" />
               </motion.div>
 
-              {/* Member Name */}
-              <motion.h3
-                className="text-white mt-3 sm:mt-4 text-xs sm:text-sm font-semibold tracking-wide"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  delay: 0.1 * index + 0.5,
-                  duration: 0.5,
-                }}
-              >
-                {member.name}
-              </motion.h3>
+
             </motion.div>
           ))}
         </motion.div>

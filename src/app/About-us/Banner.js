@@ -46,7 +46,7 @@ export const Banner = () => {
   });
 
   return (
-    <div className="relative bg-[#0A0A0A] text-white py-20 md:py-28 lg:py-32 overflow-hidden">
+    <div id="story" className="relative bg-[#0A0A0A] text-white py-20 md:py-28 lg:py-32 overflow-hidden">
       {/* Background pattern */}
       <div
         className="absolute bottom-0 left-0 right-0 h-20 bg-repeat-x"
