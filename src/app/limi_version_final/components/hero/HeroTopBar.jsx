@@ -26,7 +26,7 @@ const HeroTopBar = ({ onMenuOpen }) => {
   };
 
   const handleLogoClick = () => {
-    router.push("/limi_version_final");
+    router.push("/");
   };
 
   return (
