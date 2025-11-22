@@ -200,10 +200,10 @@ export default function ValuesSection() {
         >
           <motion.div
             className="
-              w-[280px] 
-              h-[380px] 
-              md:w-[350px] 
-              md:h-[460px]
+              w-full
+              w-[600px]
+              h-auto
+              aspect-[600/450]
               bg-[#A3DDAE]
               rounded-2xl
               shadow-[0_20px_50px_rgba(0,0,0,0.08)]
