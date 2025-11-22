@@ -1,7 +1,7 @@
 
 import { motion } from 'framer-motion';
 import Image from "next/image";
-import missionImage from "@/assets/images/mission.png"; // replace with your actual image path
+import missionImage from "@/assets/images/mission.png"; 
 import { useInView } from 'react-intersection-observer';
 
 // Animation variants

@@ -18,31 +18,31 @@ export default function LIMICards() {
     },
   };
 
- const item = {
-  hidden: { 
-    y: -80,
-    opacity: 0,
-  },
-  show: (i) => ({
-    y: 0,
-    opacity: 1,
-    transition: {
-      type: 'spring',
-      damping: 12,
-      stiffness: 100,
-      mass: 0.8,
-      delay: i * 0.15,
+  const item = {
+    hidden: {
+      y: -80,
+      opacity: 0,
     },
-  }),
-  hover: {
-    y: -6,
-    transition: { 
-      type: "tween",
-      ease: [0.25, 0.1, 0.25, 1],
-      duration: 0.28
+    show: (i) => ({
+      y: 0,
+      opacity: 1,
+      transition: {
+        type: 'spring',
+        damping: 12,
+        stiffness: 100,
+        mass: 0.8,
+        delay: i * 0.15,
+      },
+    }),
+    hover: {
+      y: -6,
+      transition: {
+        type: "tween",
+        ease: [0.25, 0.1, 0.25, 1],
+        duration: 0.28
+      }
     }
-  }
-};
+  };
 
 
   // Long descriptions to replace content on hover
@@ -78,14 +78,14 @@ export default function LIMICards() {
 
   return (
     <section ref={ref} className="w-full bg-black py-20 overflow-hidden">
-      <motion.div 
+      <motion.div
         className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 px-6"
         variants={container}
         initial="hidden"
         animate={isInView ? "show" : "hidden"}
       >
         {items.map((itemData, idx) => (
-          <HoverCard 
+          <HoverCard
             key={idx}
             idx={idx}
             itemData={itemData}
@@ -110,7 +110,7 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
 
   const handleClick = () => {
     // Only flip on mobile/smaller screens
-    if (window.innerWidth < 768) {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
       setFlipped(!flipped);
     }
   };
@@ -136,22 +136,23 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
         cursor-pointer
         group
         shadow-[0_8px_30px_rgba(0,0,0,0.3)]
-        hover:shadow-[0_0_25px_5px_rgba(152,204,165,0.4)]
-        transition-shadow duration-300
+        hover:shadow-[0_0_25px_5px_rgba(152,204,165,0.6)]
+        transition-all duration-300 ease-in-out
         transform-gpu
         preserve-3d
+        hover:border-white/20
       "
       onClick={handleClick}
       style={{
         transformStyle: 'preserve-3d',
         transform: isMobileView ? (flipped ? 'rotateY(180deg)' : 'rotateY(0deg)') : 'rotateY(0deg)',
-        transition: 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
+        transition: 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out'
       }}
     >
-     
-      
 
-      <motion.div 
+
+
+      <motion.div
         className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/80 to-transparent"
         initial={{ opacity: 0.8 }}
         whileHover={{ opacity: 1 }}
@@ -159,18 +160,19 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
       />
 
       {/* FRONT SIDE - LETTER + label */}
-      <div 
-        className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center"
+      <div
+        className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center z-20"
         style={{
-          backfaceVisibility: 'hidden',
-          transform: 'rotateY(0deg)',
-          opacity: isMobileView ? (flipped ? 0 : 1) : (hovered ? 0 : 1)
+          opacity: isMobileView ? (flipped ? 0 : 1) : hovered ? 0 : 1,
+          pointerEvents: isMobileView ? (flipped ? "none" : "auto") : hovered ? "none" : "auto",
+          transition: "opacity 0.4s ease-in-out"
         }}
       >
+
         <motion.div
-          animate={{ 
+          animate={{
             scale: isMobileView ? (flipped ? 0.9 : 1) : (hovered ? 0.9 : 1),
-            opacity: isMobileView ? (flipped ? 0 : 1) : (hovered ? 0 : 1)
+            opacity: 1
           }}
           transition={{ duration: 0.25 }}
           className="flex flex-col items-center"
@@ -185,24 +187,25 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
       </div>
 
       {/* BACK SIDE - DESCRIPTION */}
-      <div 
-        className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center"
+      <div
+        className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center z-10"
         style={{
-          backfaceVisibility: 'hidden',
-          transform: 'rotateY(180deg)',
-          opacity: isMobileView ? (flipped ? 1 : 0) : (hovered ? 1 : 0)
+          opacity: isMobileView ? (flipped ? 1 : 0) : hovered ? 1 : 0,
+          pointerEvents: isMobileView ? (flipped ? "auto" : "none") : hovered ? "auto" : "none",
+          transition: "opacity 0.4s ease-in-out"
         }}
       >
+
         <motion.div
-          className="px-5"
-          animate={{ 
-            opacity: isMobileView ? (flipped ? 1 : 0) : (hovered ? 1 : 0),
+          className="px-5 sm:px-6"
+          animate={{
+            opacity: 1,
             scale: isMobileView ? (flipped ? 1 : 0.9) : (hovered ? 1 : 0.9)
           }}
           transition={{ duration: 0.25 }}
         >
-          <h3 className="text-sm font-semibold mb-2">{full.title}</h3>
-          <p className="text-[11px] text-white/70 leading-relaxed">
+          <h3 className="text-xs sm:text-sm font-semibold mb-2 sm:mb-3 text-center">{full.title}</h3>
+          <p className="text-[10px] sm:text-[11px] text-white/70 leading-relaxed text-center max-w-[200px] sm:max-w-none mx-auto">
             {full.desc}
           </p>
         </motion.div>

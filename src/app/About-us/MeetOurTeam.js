@@ -1,11 +1,10 @@
-
-
 "use client";
 
-import { useEffect, useRef } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
+import { motion } from "framer-motion";
 import Image from "next/image";
+
 import member1 from "@/assets/images/founder1.png";
 import member2 from "@/assets/images/founder2.png";
 import member3 from "@/assets/images/founder3.png";
@@ -34,37 +33,10 @@ export default function MeetOurTeam() {
     },
   };
 
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 20 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1],
-      },
-    },
-  };
-
   const teamMembers = [
-    {
-      id: 1,
-      image: member1,
-      role: 'Founder & CEO',
-      name: 'UMER ASIF'
-    },
-    {
-      id: 2,
-      image: member2,
-      role: 'Co-Founder & CTO',
-      name: 'SHAHRUKH AHMED'
-    },
-    {
-      id: 3,
-      image: member3,
-      role: 'Co-Founder & H&EI',
-      name: 'KAREN LAW'
-    }
+    { id: 1, image: member1, role: "FOUNDER & CEO", name: "UMER ASIF" },
+    { id: 2, image: member2, role: "CO-FOUNDER & CTO", name: "SHAHRUKH AHMED" },
+    { id: 3, image: member3, role: "CO-FOUNDER & H&EI", name: "KAREN LAW" },
   ];
 
   const searchParams = useSearchParams();
@@ -72,39 +44,33 @@ export default function MeetOurTeam() {
   const hasScrolled = useRef(false);
 
   useEffect(() => {
-    const scrollToSection = searchParams.get('scrollTo') === 'team' && !hasScrolled.current;
+    const scrollToSection =
+      searchParams.get("scrollTo") === "team" && !hasScrolled.current;
 
     if (scrollToSection && sectionRef.current) {
       hasScrolled.current = true;
 
-      // Add a class to start the transition
-      sectionRef.current.classList.add('scroll-highlight');
+      sectionRef.current.classList.add("scroll-highlight");
 
-      // Calculate the position to scroll to
       const element = sectionRef.current;
-      const headerOffset = 80; // Adjust this value based on your header height
+      const headerOffset = 80;
       const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      const offsetPosition =
+        elementPosition + window.pageYOffset - headerOffset;
 
-      // Smooth scroll to the element
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
 
-      // Remove highlight after animation
       const timer = setTimeout(() => {
         if (sectionRef.current) {
-          sectionRef.current.classList.remove('scroll-highlight');
+          sectionRef.current.classList.remove("scroll-highlight");
         }
-        // Update URL without the scroll parameter
-        window.history.replaceState({}, '', window.location.pathname);
+        window.history.replaceState({}, "", window.location.pathname);
       }, 2000);
 
       return () => {
         clearTimeout(timer);
         if (sectionRef.current) {
-          sectionRef.current.classList.remove('scroll-highlight');
+          sectionRef.current.classList.remove("scroll-highlight");
         }
       };
     }
@@ -114,16 +80,30 @@ export default function MeetOurTeam() {
     <section
       id="meet-our-team"
       ref={sectionRef}
-      className="w-full bg-[#000000] py-12 md:py-20 px-4 sm:px-6 relative overflow-hidden transition-all duration-1000 ease-in-out"
+      className="relative w-full bg-black py-12 md:py-20 px-4 sm:px-6 overflow-hidden"
     >
-      {/* Background subtle gradient */}
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-b from-black via-black to-[#063b1c] opacity-60"
-        initial={{ opacity: 0.6 }} // instantly visible
-        animate={{ opacity: 0.6 }}
-        transition={{ duration: 0 }} // no animation—no flash
-      />
+      {/* --- Background Radial Glow (MATCHES YOUR SCREENSHOT) --- */}
+      <div className="absolute inset-0 bg-black" />
 
+      <div className="absolute inset-0 pointer-events-none">
+        <div
+          className="
+            absolute bottom-0 left-1/2 -translate-x-1/2
+            w-[600px] h-[400px]
+            bg-[radial-gradient(circle,rgba(0,255,153,0.25)_0%,rgba(0,0,0,0)_70%)]
+            opacity-40 blur-3xl
+          "
+        />
+        {/* Bottom glow with #98CCA5 color - more visible */}
+        <div
+          className="
+            absolute bottom-0 left-0
+            w-[800px] h-[600px]
+            bg-[radial-gradient(ellipse_at_bottom_left,#98CCA5_0%,rgba(0,0,0,0)_40%)]
+            opacity-70 blur-3xl
+          "
+        />
+      </div>
 
       <div className="relative z-10 max-w-6xl mx-auto text-center">
         {/* Heading */}
@@ -143,18 +123,19 @@ export default function MeetOurTeam() {
             },
           }}
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white px-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white">
             Meet Our Team
           </h2>
 
           <motion.p
-            className="text-white/60 mt-3 sm:mt-4 max-w-xl mx-auto text-xs sm:text-sm md:text-base px-4"
+            className="text-white/60 mt-3 sm:mt-4 max-w-xl mx-auto text-xs sm:text-sm md:text-base"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 0.6, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
           >
-            Lorem ipsum dolor sit amet consectetur. Vel et consectetur turpis nec
-            integer pellentesque nisl arcu. Laoreet urna ridiculus nullam massa.
+            Lorem ipsum dolor sit amet consectetur. Vel et consectetur turpis
+            nec integer pellentesque nisl arcu. Laoreet urna ridiculus nullam
+            massa.
           </motion.p>
         </motion.div>
 
@@ -171,13 +152,11 @@ export default function MeetOurTeam() {
               key={member.id}
               className="text-center group"
               variants={item}
-              whileHover={{
-                y: -10,
-                transition: { duration: 0.3 }
-              }}
+              whileHover={{ y: -10, transition: { duration: 0.3 } }}
             >
+              {/* Role badge */}
               <motion.div
-                className="inline-block bg-white/10 border border-white/20 text-white text-[9px] xs:text-[10px] px-3 py-1 rounded-full mb-2 sm:mb-3 uppercase tracking-wide"
+                className="inline-block bg-white/10 border border-white/20 text-white text-[10px] px-3 py-1 rounded-full mb-2 sm:mb-3 uppercase tracking-wide"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -186,25 +165,31 @@ export default function MeetOurTeam() {
                 {member.role}
               </motion.div>
 
+              {/* Image Card */}
               <motion.div
-                className="w-[240px] sm:w-[260px] h-[280px] sm:h-[300px] rounded-xl overflow-hidden bg-[#D9D9D9] relative"
+                className="w-[240px] sm:w-[260px] h-[280px] sm:h-[300px] rounded-xl overflow-hidden relative flex items-center justify-center"
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{
                   delay: 0.1 * index + 0.4,
                   duration: 0.6,
-                  ease: [0.16, 1, 0.3, 1]
+                  ease: [0.16, 1, 0.3, 1],
                 }}
               >
                 <Image
                   src={member.image}
                   alt={member.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 260px"
+                  className="object-fill object-center group-hover:scale-105 transition-transform duration-500"
                 />
+
+                {/* Hover gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </motion.div>
 
+              {/* Member Name */}
               <motion.h3
                 className="text-white mt-3 sm:mt-4 text-xs sm:text-sm font-semibold tracking-wide"
                 initial={{ opacity: 0, y: 10 }}
@@ -212,7 +197,7 @@ export default function MeetOurTeam() {
                 viewport={{ once: true }}
                 transition={{
                   delay: 0.1 * index + 0.5,
-                  duration: 0.5
+                  duration: 0.5,
                 }}
               >
                 {member.name}

@@ -33,7 +33,7 @@ export default function FAQSection() {
   return (
     <section className="w-full bg-[#f8f8f8] py-20 px-6 md:px-20">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-        
+
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -44,7 +44,7 @@ export default function FAQSection() {
           <h2 className="text-4xl font-semibold text-[#111] leading-tight mb-6">
             Frequently asked <br /> questions
           </h2>
-          <motion.p 
+          <motion.p
             className="text-gray-500 max-w-sm mb-6"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -85,7 +85,7 @@ export default function FAQSection() {
                   <span className="font-medium text-black text-sm md:text-base flex-1">
                     {item.q}
                   </span>
-                  <motion.div 
+                  <motion.div
                     className="flex-shrink-0 w-8 h-8 flex items-center justify-center transition-all duration-300"
                     animate={{ rotate: isOpen ? 180 : 0 }}
                     transition={{ duration: 0.15, ease: "easeInOut" }}
@@ -97,19 +97,21 @@ export default function FAQSection() {
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ 
-                        height: { duration: 0.2, ease: [0.04, 0.62, 0.23, 0.98] },
-                        opacity: { duration: 0.15, ease: "easeInOut" }
+                      key="content"
+                      initial={{ clipPath: "inset(0 0 100% 0)", opacity: 0 }}
+                      animate={{ clipPath: "inset(0 0 0% 0)", opacity: 1 }}
+                      exit={{ clipPath: "inset(0 0 100% 0)", opacity: 0 }}
+                      transition={{
+                        duration: 0.35,
+                        ease: [0.25, 0.1, 0.25, 1],
                       }}
                       className="px-6 pb-4 text-gray-600 text-sm leading-relaxed overflow-hidden"
                     >
-                      {item.a || " "}
+                      {item.a}
                     </motion.div>
                   )}
                 </AnimatePresence>
+
               </motion.div>
             );
           })}
