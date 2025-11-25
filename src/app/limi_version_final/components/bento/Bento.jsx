@@ -22,7 +22,7 @@ const Bento = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Animate heading
+      // Animate head
       gsap.fromTo(headingRef.current, 
         { opacity: 0, y: 40 },
         { 
