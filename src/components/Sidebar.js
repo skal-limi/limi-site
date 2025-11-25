@@ -72,12 +72,18 @@ export default function LimiSidebarExact({ onClose }) {
     [handleClose, router]
   );
 
-  // Handle card navigation - always goes to About-us page with section
+  // Handle card navigation - goes to specific pages based on section
   const handleCardNavigation = useCallback(
     (section) => {
       handleClose();
-      const url = `/About-us?scrollTo=${section}`;
-      router.push(url, { scroll: false });
+      if (section === "values") {
+        router.push("/OurPhilosophy", { scroll: false });
+      } else if (section === "story") {
+        router.push("/OurPhilosophy?scrollTo=story", { scroll: false });
+      } else {
+        const url = `/About-us?scrollTo=${section}`;
+        router.push(url, { scroll: false });
+      }
     },
     [handleClose, router]
   );

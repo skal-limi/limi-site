@@ -2,10 +2,15 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function LIMICards() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const pathname = usePathname();
+  
+  // Check if we're on /OurPhilosophy route
+  const isOurPhilosophyRoute = pathname === '/OurPhilosophy';
 
   const container = {
     hidden: { opacity: 1 },
@@ -77,7 +82,7 @@ export default function LIMICards() {
   ];
 
   return (
-    <section ref={ref} className="w-full bg-black py-20 overflow-hidden">
+    <section ref={ref} className={`w-full py-20 overflow-hidden ${isOurPhilosophyRoute ? 'bg-white' : 'bg-black'}`}>
       <motion.div
         className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 px-6"
         variants={container}
@@ -92,6 +97,7 @@ export default function LIMICards() {
             anim={item}
             inView={isInView}
             full={fullText[idx]}
+            isOurPhilosophyRoute={isOurPhilosophyRoute}
           />
         ))}
       </motion.div>
@@ -104,7 +110,7 @@ export default function LIMICards() {
 //     INDIVIDUAL CARD
 // -----------------------------
 
-function HoverCard({ idx, itemData, anim, full, inView }) {
+function HoverCard({ idx, itemData, anim, full, inView, isOurPhilosophyRoute }) {
   const [hovered, setHovered] = useState(false);
   const [flipped, setFlipped] = useState(false);
 
@@ -126,11 +132,11 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
       whileHover="hover"
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      className="
+      className={`
         h-72 sm:h-80 
         rounded-xl 
-        bg-gradient-to-b from-[#1A1A1A] to-black 
-        border border-white/10 
+        ${isOurPhilosophyRoute ? 'bg-gradient-to-b from-[#1A1A1A] to-black text-white' : 'bg-gradient-to-b from-[#1A1A1A] to-black text-white'}
+        border ${isOurPhilosophyRoute ? 'border-black/20' : 'border-white/10'} 
         flex flex-col items-center justify-center
         text-white relative overflow-hidden
         cursor-pointer
@@ -140,8 +146,8 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
         transition-all duration-300 ease-in-out
         transform-gpu
         preserve-3d
-        hover:border-white/20
-      "
+        hover:${isOurPhilosophyRoute ? 'border-black/40' : 'border-white/20'}
+      `}
       onClick={handleClick}
       style={{
         transformStyle: 'preserve-3d',
@@ -180,7 +186,7 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
           <h2 className="text-3xl font-semibold tracking-widest">
             {itemData.letter}
           </h2>
-          <p className="mt-2 text-xs tracking-wide text-white/70">
+          <p className="mt-2 text-xs tracking-wide text-[#98CCA5] ">
             {itemData.label}
           </p>
         </motion.div>
@@ -204,7 +210,7 @@ function HoverCard({ idx, itemData, anim, full, inView }) {
           }}
           transition={{ duration: 0.25 }}
         >
-          <h3 className="text-xs sm:text-sm font-semibold mb-2 sm:mb-3 text-center">{full.title}</h3>
+          <h3 className="text-xs sm:text-sm font-semibold mb-2 sm:mb-3 text-center text-[#98CCA5]">{full.title}</h3>
           <p className="text-[10px] sm:text-[11px] text-white/70 leading-relaxed text-center max-w-[200px] sm:max-w-none mx-auto">
             {full.desc}
           </p>
