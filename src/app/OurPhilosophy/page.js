@@ -1,0 +1,9 @@
+import AboutUsToggle from "./AboutUsToggle";
+
+export default function OurphilosophyPage() {
+    return (
+     <div className="bg-white h-[800px] flex items-center justify-center">
+     <AboutUsToggle/>
+     </div>
+    );
+};
