@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
 import Image from "next/image";
-import img12 from "@/assets/images/img12.png"; // Replace with correct image if needed
+import img12 from "@/assets/images/img12.png"; 
 
 export default function StorySection() {
   const ref = useRef(null);
