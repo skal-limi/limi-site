@@ -238,10 +238,7 @@ const ProductsPage = () => {
         }}
       >
         <Suspense fallback={<div className="min-h-screen" />}>
-          {/* Above-the-fold: no lazy, no suspense */}
           <Banner />
-
-          {/* Below-the-fold lazy loading */}
           <Suspense fallback={<SectionSkeleton />}>
             <ProductsSection />
           </Suspense>

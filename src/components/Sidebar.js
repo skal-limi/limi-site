@@ -67,7 +67,7 @@ export default function LimiSidebarExact({ onClose }) {
       handleClose();
 
       const url = section ? `${item.path}?scrollTo=${section}` : item.path;
-      router.push(url, { scroll: false });
+      router.push(url);
     },
     [handleClose, router]
   );
@@ -77,12 +77,12 @@ export default function LimiSidebarExact({ onClose }) {
     (section) => {
       handleClose();
       if (section === "values") {
-        router.push("/OurPhilosophy", { scroll: false });
+        router.push("/OurPhilosophy");
       } else if (section === "story") {
-        router.push("/OurPhilosophy?scrollTo=story", { scroll: false });
+        router.push("/OurPhilosophy?scrollTo=story");
       } else {
         const url = `/About-us?scrollTo=${section}`;
-        router.push(url, { scroll: false });
+        router.push(url);
       }
     },
     [handleClose, router]
