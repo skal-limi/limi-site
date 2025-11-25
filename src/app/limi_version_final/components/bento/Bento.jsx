@@ -13,7 +13,7 @@ const Bento = () => {
   const subheadingRef = useRef(null);
   const bentoRefs = useRef([]);
 
-  // Add refs for each bento box
+  // Add refs for each bento 
   const addToBentoRefs = (el) => {
     if (el && !bentoRefs.current.includes(el)) {
       bentoRefs.current.push(el);
