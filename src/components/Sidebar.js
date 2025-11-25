@@ -171,10 +171,10 @@ export default function LimiSidebarExact({ onClose }) {
           title="Our Philosophy"
           onClick={() => handleCardNavigation("values")}
         />
-        <DesktopCard
+        {/* <DesktopCard
           title="Our Team"
           onClick={() => handleCardNavigation("team")}
-        />
+        /> */}
       </div>
     </div>
     </>
