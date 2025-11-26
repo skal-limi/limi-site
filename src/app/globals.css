@@ -246,3 +246,14 @@ p, a, button, span, div {
   60%  { transform: translateX(0); }       /* dot comes back writing new word */
   100% { transform: translateX(0); }
 }
+
+/* Breathing background animation for sidebar */
+@keyframes breathe {
+  0% { background-color: #ffffff }
+  50% { background-color: #f6f7fa }
+  100% { background-color: #ffffff }
+}
+
+.sidebar-background {
+  animation: breathe 6s ease-in-out infinite;
+}
