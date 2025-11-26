@@ -3,8 +3,16 @@
 import React, { useState, useEffect, useRef, memo } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { FiX, FiChevronRight } from "react-icons/fi";
-import { Player } from "@lottiefiles/react-lottie-player";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
+
+const Player = dynamic(
+  () =>
+    import("@lottiefiles/react-lottie-player").then(
+      (mod) => mod.Player || mod.default
+    ),
+  { ssr: false }
+);
 
 // LOTTIE ICONS
 import homeAnimation from "../utils/Animates/system-regular-41-home-hover-pinch.json";
