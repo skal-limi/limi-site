@@ -24,61 +24,79 @@ export const Banner = () => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
 
   useEffect(() => {
-  // Load particles.js dynamically for Next.js
-  const loadParticles = async () => {
-    if (typeof window === "undefined") return;
-    
-    try {
-      // Import particles.js
-      await import("particles.js");
-      
-      // Small delay to ensure DOM is ready
-      setTimeout(() => {
-        // Check if particlesJS is available on window
-        if (window.particlesJS) {
-          window.particlesJS("particles-js", {
-            particles: {
-              number: { value: 120, density: { enable: true, value_area: 1000 }},
-              color: { value: "#ffffff" }, // WHITE particles
-              opacity: { value: 0.6 },
-              size: { value: 2, random: true },
-              line_linked: {
-                enable: true,
-                distance: 150,
-                color: "#ffffff", // WHITE connecting lines
-                opacity: 0.4,
-                width: 1
-              },
-              move: {
-                enable: true,
-                speed: 1.5,
-                direction: "none",
-                out_mode: "out"
-              }
-            },
-            retina_detect: true,
-            interactivity: {
-              events: { onhover: { enable: true, mode: "grab" } },
-            }
-          });
-          console.log("Particles initialized successfully");
-        } else {
-          console.error("particlesJS not available on window");
-        }
-      }, 100);
-    } catch (error) {
-      console.error("Failed to load particles.js:", error);
-    }
-  };
+    // Load particles.js dynamically for Next.js
+    const loadParticles = async () => {
+      if (typeof window === "undefined") return;
 
-  loadParticles();
-}, []);
+      try {
+        // Import particles.js
+        await import("particles.js");
+
+        // Small delay to ensure DOM is ready
+        setTimeout(() => {
+          // Check if particlesJS is available on window
+          if (window.particlesJS) {
+            window.particlesJS("particles-js", {
+              particles: {
+                number: {
+                  value: 180,
+                  density: { enable: true, value_area: 900 }
+                },
+                color: { value: "#ffffff" },
+                size: { value: 3, random: true },
+                opacity: { value: 0.6 },
+                line_linked: {
+                  enable: true,
+                  distance: 150,
+                  color: "#ffffff",
+                  opacity: 0.4,
+                  width: 1
+                },
+                move: {
+                  enable: true,
+                  speed: 2,
+                  direction: "none",
+                  out_mode: "out"
+                }
+              },
+
+              /* ===================== 👇 REQUIRED PART (CURSOR INTERACTION) 👇 ===================== */
+              interactivity: {
+                detect_on: "canvas",
+                events: {
+                  onhover: { enable: true, mode: "grab" },   // ← particles follow cursor on hover
+                  onclick: { enable: true, mode: "push" },   // ← creates particles on click
+                  resize: true
+                },
+                modes: {
+                  grab: {
+                    distance: 180,
+                    line_linked: { opacity: 1 }
+                  },
+                  push: { particles_nb: 4 }
+                }
+              },
+              retina_detect: true
+            });
+
+            console.log("Particles initialized successfully");
+          } else {
+            console.error("particlesJS not available on window");
+          }
+        }, 100);
+      } catch (error) {
+        console.error("Failed to load particles.js:", error);
+      }
+    };
+
+    loadParticles();
+  }, []);
 
   return (
- <article id="story"
-  className="relative bg-[#0A0A0A] text-white py-24 overflow-hidden min-h-[600px]"
->
-  <div id="particles-js" className="absolute inset-0 h-full w-full opacity-70 pointer-events-none" style={{ zIndex: 1 }} />
+    <article id="story"
+      className="relative bg-[#0A0A0A] text-white py-24 overflow-hidden min-h-[600px]"
+    >
+     <div id="particles-js" className="absolute inset-0 h-full w-full opacity-70" style={{ zIndex: 1 }} />
 
 
 
@@ -98,17 +116,17 @@ export const Banner = () => {
             </motion.span>
 
             <motion.h1 variants={item} className="text-4xl lg:text-5xl font-bold leading-snug mb-6">
-              We're Not a Light Company <br/>
+              We're Not a Light Company <br />
               We're a Platform of <span className="text-[#A6E6B3]">AI.</span>
             </motion.h1>
 
             <motion.p variants={item} className="text-gray-300 mb-5 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              We began with light because every space already has one — 
+              We began with light because every space already has one —
               the perfect foundation for intelligence. But we aim far past illumination.
             </motion.p>
 
             <motion.p variants={item} className="text-gray-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              LIMI AI lets you install, upgrade, and orchestrate layers of ambient awareness — 
+              LIMI AI lets you install, upgrade, and orchestrate layers of ambient awareness —
               from motion to spatial cognition — all on a single modular system.
             </motion.p>
           </motion.section>
