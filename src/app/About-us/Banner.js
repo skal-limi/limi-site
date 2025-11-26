@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useInView } from "react-intersection-observer";
+
 import heroImage from "@/assets/images/About-us-hero.png";
 
 const container = {
@@ -22,7 +23,6 @@ const imageVariants = {
 export const Banner = () => {
 
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
-
   useEffect(() => {
     // Load particles.js dynamically for Next.js
     const loadParticles = async () => {
@@ -59,13 +59,11 @@ export const Banner = () => {
                   out_mode: "out"
                 }
               },
-
-              /* ===================== 👇 REQUIRED PART (CURSOR INTERACTION) 👇 ===================== */
               interactivity: {
                 detect_on: "canvas",
                 events: {
-                  onhover: { enable: true, mode: "grab" },   // ← particles follow cursor on hover
-                  onclick: { enable: true, mode: "push" },   // ← creates particles on click
+                  onhover: { enable: true, mode: "grab" },   
+                  onclick: { enable: true, mode: "push" },  
                   resize: true
                 },
                 modes: {
@@ -96,7 +94,7 @@ export const Banner = () => {
     <article id="story"
       className="relative bg-[#0A0A0A] text-white py-24 overflow-hidden min-h-[600px]"
     >
-     <div id="particles-js" className="absolute inset-0 h-full w-full opacity-70" style={{ zIndex: 1 }} />
+      <div id="particles-js" className="absolute inset-0 h-full w-full opacity-70" style={{ zIndex: 1 }} />
 
 
 
@@ -114,11 +112,16 @@ export const Banner = () => {
             <motion.span variants={item} className="text-[#A6E6B3] text-xs font-semibold mb-3 block tracking-wider">
               ABOUT US
             </motion.span>
-
             <motion.h1 variants={item} className="text-4xl lg:text-5xl font-bold leading-snug mb-6">
               We're Not a Light Company <br />
-              We're a Platform of <span className="text-[#A6E6B3]">AI.</span>
+              We're a Platform of{" "}
+              <span className="animate-word-container text-[#A6E6B3]">
+                <span >AI</span>
+               
+              </span>
             </motion.h1>
+
+
 
             <motion.p variants={item} className="text-gray-300 mb-5 max-w-xl mx-auto lg:mx-0 leading-relaxed">
               We began with light because every space already has one —

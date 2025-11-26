@@ -223,3 +223,26 @@ p, a, button, span, div {
   width: 100% !important;
   height: 100% !important;
 }
+.animate-word-container {
+  display: inline-flex;
+  font-weight: inherit;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.animate-dot {
+  display: inline-block;
+  font-size: 1em;
+  transform-origin: left;
+  animation: backspace 2.4s infinite;
+  color: #A6E6B3;
+}
+
+@keyframes backspace {
+  0%   { transform: translateX(0); }       /* dot on right side */
+  20%  { transform: translateX(-1.3em); }  /* dot travels and clears previous word */
+  40%  { transform: translateX(-1.3em); }  /* writing paused */
+  60%  { transform: translateX(0); }       /* dot comes back writing new word */
+  100% { transform: translateX(0); }
+}
