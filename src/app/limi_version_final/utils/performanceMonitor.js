@@ -23,7 +23,7 @@ class PerformanceMonitor {
     const delta = now - this.lastTime;
     this.lastTime = now;
 
-    // Keep last 60 frames for accurate FPS calculation
+    // Keep last 60 frames for accurate FPS 
     this.frames.push(delta);
     if (this.frames.length > 60) {
       this.frames.shift();
