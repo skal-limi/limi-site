@@ -3,8 +3,7 @@ import AboutUsToggle from "./AboutUsToggle";
 
 export default function OurphilosophyPage() {
   return (
-    //checking
-    <div className="bg-white h-[800px] flex items-center justify-center">
+    <div className="bg-white min-h-screen">
       <Suspense fallback={null}>
         <AboutUsToggle />
       </Suspense>

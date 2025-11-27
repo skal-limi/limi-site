@@ -5,6 +5,8 @@ import { useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
 import elementGrid from "@/assets/images/Element.png";
 import heroPortrait from "@/assets/images/Image.png";
+import AnoAI from "@/components/animated-shader-background";
+
 
 // Animation variants
 const container = {
@@ -48,9 +50,14 @@ export const Banner = () => {
   });
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <section className="relative px-4 md:px-8 lg:px-16 pt-32 pb-16">
-        <div className="relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-black via-[#050506] to-[#0d0f13]">
+    <>
+      <div className="fixed inset-0 -z-10">
+        <AnoAI/>
+      </div>
+     <div className="min-h-screen text-white bg-transparent relative z-10">
+
+        <section className="relative px-4 md:px-8 lg:px-16 pt-32 pb-16">
+          
           <div className="relative z-10 flex flex-col lg:flex-row items-center gap-12 px-6 md:px-10 lg:px-16 py-16">
             <motion.div 
               ref={ref}
@@ -201,8 +208,9 @@ export const Banner = () => {
               </motion.div>
             </div>
           </div>
-        </div>
+       
       </section>
-    </div>
+      </div>
+    </>
   );
 };
