@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useSearchParams } from "next/navigation";
-import ValuesSection from "./ValuesSection";
+import { useSearchParams } from "next/navigation";;
 import LIMICards from "./LimiCards";
-import StorySection from "./StorySection";
+import OurPhilosophy from "./ValuesSection";
+import OurStorySection from "./StorySection";
 
 export default function AboutUsToggle() {
   const [currentSection, setCurrentSection] = useState("values"); // values, limi, story
@@ -34,7 +34,7 @@ export default function AboutUsToggle() {
             exit={{ opacity: 0, x: 100 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
           >
-            <ValuesSection onNavigate={navigateToSection} />
+            <OurPhilosophy onNavigate={navigateToSection} />
           </motion.div>
         )}
         
@@ -58,7 +58,8 @@ export default function AboutUsToggle() {
             exit={{ opacity: 0, x: -100 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
           >
-            <StorySection onNavigate={navigateToSection} />
+            <OurStorySection onNavigate={navigateToSection} />
+
           </motion.div>
         )}
       </AnimatePresence>
