@@ -27,7 +27,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           {/* Newsletter Column */}
           <div className="mb-8 md:mb-0">
-            <h3 className="text-xl font-semibold mb-2">Newsletter</h3>
+            <p className="text-2xl font-semibold">Newsletter</p>
             <p className="text-white mb-4">Latest news directly to your inbox</p>
             <button className="px-6 py-2 border border-white rounded-sm bg-white text-black transition-colors">
               Subscribe
@@ -36,7 +36,7 @@ const Footer = () => {
 
           {/* Locations Column */}
           <div className="mb-8 md:mb-0">
-            <h3 className="text-xl font-semibold mb-2">Locations & Contact</h3>
+            <p className="text-2xl font-semibold ">Locations & Contact</p>
             <p className="text-white mb-4">Find us at our global offices</p>
             <button 
               onClick={openModal}
@@ -48,7 +48,7 @@ const Footer = () => {
 
           {/* Social Media Column */}
           <div>
-            <h3 className="text-xl font-semibold mb-2">Social Media</h3>
+            <p className="text-2xl font-semibold">Social Media</p>
             <p className="text-white mb-4">Get in touch with us via social media</p>
             <div className="flex space-x-4">
               {[
