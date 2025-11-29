@@ -93,7 +93,7 @@ const Footer = () => {
         <div className="border-t-2 border-gray-300 pt-8 mb-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div>
-              <ul className="space-y-6 text-xl font-medium">
+              <ul className="space-y-6 text-lg font-medium">
                 {['About', 'FAQ', 'Find a store', 'Contact Us'].map((link, i) => (
                   <li key={i}>
                     <a 
@@ -108,7 +108,7 @@ const Footer = () => {
               </ul>
             </div>
             <div>
-              <ul className="space-y-6 text-xl font-medium">
+              <ul className="space-y-6 text-lg font-medium">
                 {['Career', 'Downloads', 'Partnership'].map((link, i) => (
                   <li key={i}>
                     <a href="#" className="text-white transition-colors">
@@ -119,7 +119,7 @@ const Footer = () => {
               </ul>
             </div>
             <div>
-              <ul className="space-y-6 text-xl font-medium">
+              <ul className="space-y-6 text-lg font-medium">
                 {['Privacy Policy', 'Refund Policy'].map((link, i) => (
                   <li key={i}>
                     <a href="#" className="text-white transition-colors">
@@ -130,7 +130,7 @@ const Footer = () => {
               </ul>
             </div>
             <div>
-              <ul className="space-y-6 text-xl font-medium">
+              <ul className="space-y-6 text-lg font-medium">
                 {['Tutorials', 'Press'].map((link, i) => (
                   <li key={i}>
                     <a href="#" className="text-white transition-colors">
@@ -153,7 +153,7 @@ const Footer = () => {
               height={100} 
               className="mx-auto"
             />
-            <p className="text-white text-sm mt-2">Invisible BY design, Intelligent by nature</p>
+            <p className="text-white text-sm mt-2">Invisible by design, Intelligent by nature</p>
           </div>
           <div className="flex flex-col items-center space-y-2">
            

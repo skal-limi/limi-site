@@ -85,7 +85,7 @@ const ImageShowcase = () => {
           {/* Background Image with drop animation */}
           <div className={`absolute inset-0 ${hasEnteredView ? 'animate-drop-top' : 'opacity-0'}`}>
             <Image
-              src="/version2/section_2.webp" // Update this path to your actual image
+              src="/version2/section_2.png" // Update this path to your actual image
               alt="Spatial AI Showcase"
               fill
               loading="eager"
@@ -97,17 +97,17 @@ const ImageShowcase = () => {
           {/* Text Content with top-to-bottom animation */}
           <div className="relative z-10 flex h-full flex-col pb-[8rem] justify-end p-8 text-white">
             <div className="max-w-4xl">
-              <p className={`mb-4 text-3xl font-bold md:text-4xl lg:text-5xl ${hasEnteredView ? 'animate-text-drop animate-delay-200' : 'opacity-0'}`}>
+              <p className={`mb-4 text-2xl font-bold md:text-3xl lg:text-4xl ${hasEnteredView ? 'animate-text-drop animate-delay-200' : 'opacity-0'}`}>
                 An Invisible System For Spatial AI
               </p>
-              <p className={`mb-12 text-lg leading-relaxed md:text-2xl ${hasEnteredView ? 'animate-text-drop animate-delay-400' : 'opacity-0'}`}>
+              <p className={`mb-12 text-base leading-relaxed md:text-xl ${hasEnteredView ? 'animate-text-drop animate-delay-400' : 'opacity-0'}`}>
                 Blending cutting-edge technology<br />
                 with design seamlessly
               </p>
               <a 
                 href="#complex-carousel" 
-                className={`inline-flex items-center justify-center rounded-md border-2 border-white px-4 py-1 text-xl font-medium text-white transition-colors hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 cursor-pointer ${hasEnteredView ? 'animate-text-drop animate-delay-600' : 'opacity-0'}`}
-              >
+              className="inline-block rounded-md px-4 mb-10 py-1 border-2 border-white/85 text-white font-medium hover:bg-white hover:text-black transition-colors duration-300"
+        >
                 Explore Our Design Series
               </a>
             </div>

@@ -203,7 +203,7 @@ export default function ComplexCarousel() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="w-full mb-6">
-          <p ref={headerRef} className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.5rem] lg:text-[3.5rem] font-[600] text-center">
+          <p ref={headerRef} className="text-[1.5rem] sm:text-[2rem] md:text-[2.25rem] lg:text-[3rem] font-[600] text-center">
             Where Our System can be used
           </p>
         </div>
@@ -250,7 +250,7 @@ export default function ComplexCarousel() {
           {/* Carousel */}
           <div
             ref={viewportRef}
-            className="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            className="w-full overflow-x-hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
             <div
               ref={trackRef}

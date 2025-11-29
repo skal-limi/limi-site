@@ -39,7 +39,7 @@ const ModulesShowcase = () => {
           >
             <div className="max-w-md">
               <motion.p
-                className="mb-10 mt-4 md:mt-8 text-3xl font-medium leading-tight tracking-tight text-black md:text-4xl lg:text-5xl"
+                className="mb-10 mt-4 md:mt-8 text-2xl font-medium leading-tight tracking-tight text-black md:text-3xl lg:text-4xl"
                 initial={{ y: 60, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, amount: 0.4 }}
@@ -49,7 +49,7 @@ const ModulesShowcase = () => {
                 <span className="text-[#98cca5]">Infinite</span> possibilities
               </motion.p>
               <motion.p
-                className="mb-14 text-lg font-normal text-[#A4A5A6] md:text-3xl"
+                className="mb-14 text-lg font-normal text-[#A4A5A6] md:text-2xl"
                 initial={{ y: 60, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, amount: 0.4 }}
@@ -65,7 +65,7 @@ const ModulesShowcase = () => {
                     element.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }
                 }}
-                className="inline-flex items-center justify-center rounded-md border-2 border-transparent bg-[#6B6C70] px-4 py-2 text-base font-medium text-white transition-colors hover:border-[#6B6C70] hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-offset-2 md:text-lg"
+                className="inline-flex items-center justify-center rounded-md border-2 border-transparent bg-[#6B6C70] px-4 py-2 text-base font-regular text-white transition-colors hover:border-[#6B6C70] hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-offset-2 md:text-lg"
                 initial={{ y: 50, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, amount: 0.4 }}

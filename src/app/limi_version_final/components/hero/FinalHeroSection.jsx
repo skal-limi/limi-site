@@ -118,7 +118,7 @@ const FinalHeroSection = () => {
       {/* Hero Content */}
       <div className="relative z-10 h-full flex items-end pb-[8rem] px-6 sm:px-20">
         <div className="max-w-3xl text-white">
-          <p ref={heroTextRef} className="text-5xl md:text-5xl font-medium mb-2 leading-tight w-full">
+          <p ref={heroTextRef} className="text-4xl md:text-[2.6rem] font-medium mb-2 leading-tight w-full">
             Introducing<br />
             <span className="text-white">Ambient Intelligent</span>
           </p>

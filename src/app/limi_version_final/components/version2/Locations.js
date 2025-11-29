@@ -20,7 +20,7 @@ const Locations = () => {
   ];
 
   return (
-    <div className="w-full p-8 min-h-[70vh] flex items-center">
+    <div className="w-full bg-white p-8 min-h-[70vh] flex items-center">
       <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row h-full">
         {/* Left Content */}
         <div className="w-full bg-[#E2E3E3] p-8 md:w-1/2 space-y-8 flex flex-col justify-center">
@@ -58,7 +58,7 @@ const Locations = () => {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-xl font-medium">{location.country}</p>
+                  <p className="text-xl text-black font-medium">{location.country}</p>
                   <p className="text-black font-medium">{location.address}</p>
                 </div>
               </div>

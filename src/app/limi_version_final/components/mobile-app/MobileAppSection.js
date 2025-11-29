@@ -1,10 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function MobileAppSection() {
   const sectionRef = useRef(null);
@@ -14,64 +10,83 @@ export default function MobileAppSection() {
   const dashboardVideoRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate heading
-      gsap.fromTo(headingRef.current, 
-        { opacity: 0, y: 50 },
-        { 
-          opacity: 1, 
-          y: 0, 
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 70%",
-            end: "bottom 30%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
+    let ctx;
 
-      // Animate description
-      gsap.fromTo(descriptionRef.current, 
-        { opacity: 0, y: 30 },
-        { 
-          opacity: 1, 
-          y: 0, 
-          duration: 0.8,
-          delay: 0.3,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 70%",
-            end: "bottom 30%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
+    const setupGsap = async () => {
+      if (!sectionRef.current) return;
 
-      // Animate videos with stagger
-      gsap.fromTo(videosRef.current, 
-        { opacity: 0, y: 60, scale: 0.9 },
-        { 
-          opacity: 1, 
-          y: 0, 
-          scale: 1,
-          duration: 0.8,
-          delay: 0.6,
-          stagger: 0.3,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 70%",
-            end: "bottom 30%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
-    }, sectionRef);
+      const gsapModule = await import("gsap");
+      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+      const gsap = gsapModule.gsap || gsapModule.default || gsapModule;
 
-    return () => ctx.revert();
+      gsap.registerPlugin(ScrollTrigger);
+
+      ctx = gsap.context(() => {
+        // Animate heading
+        gsap.fromTo(
+          headingRef.current,
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 70%",
+              end: "bottom 30%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Animate description
+        gsap.fromTo(
+          descriptionRef.current,
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            delay: 0.3,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 70%",
+              end: "bottom 30%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Animate videos with stagger
+        gsap.fromTo(
+          videosRef.current,
+          { opacity: 0, y: 60, scale: 0.9 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            delay: 0.6,
+            stagger: 0.3,
+            ease: "back.out(1.7)",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 70%",
+              end: "bottom 30%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }, sectionRef);
+    };
+
+    setupGsap();
+
+    return () => {
+      if (ctx) ctx.revert();
+    };
   }, []);
 
   useEffect(() => {
@@ -132,7 +147,7 @@ export default function MobileAppSection() {
         {/* Heading */}
         <p 
           ref={headingRef}
-          className="mb-3 text-3xl font-medium text-white md:text-4xl lg:text-5xl"
+          className="mb-3 text-2xl font-medium text-white md:text-3xl lg:text-4xl"
           style={{
             lineHeight: 1.1,
             letterSpacing: "0.02em",

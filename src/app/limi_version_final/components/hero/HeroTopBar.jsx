@@ -44,7 +44,7 @@ const HeroTopBar = ({ onMenuOpen }) => {
           onClick={handleMenu}
         >
           <FiMenu className="text-white text-2xl" />
-          <span className="text-white font-medium">MENU</span>
+          <span className="text-white font-medium">menu</span>
         </button>
 
         <div className="hidden sm:block absolute left-1/2 transform -translate-x-1/2">
@@ -57,9 +57,9 @@ const HeroTopBar = ({ onMenuOpen }) => {
             <Image
               src="/logo/logo-white.svg"
               alt="Logo"
-              width={120}
-              height={40}
-              className="w-auto h-10"
+              width={100}
+              height={32}
+              className="w-auto h-8"
               priority
             />
           </button>

@@ -21,8 +21,8 @@ const PlugPlayInteract = () => {
 
   return (
     <div
-      className="w-full bg-white py-16 relative"
-      style={{ minHeight: '100vh', position: 'relative' }}
+      className="w-full bg-white py-16 lg:pb-24 relative"
+      // style={{ minHeight: '100vh', position: 'relative' }}
     >
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
