@@ -3,102 +3,26 @@
 import React, { useState, useEffect, useRef, memo } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { FiX, FiChevronRight, FiChevronDown, FiSearch } from "react-icons/fi";
-import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
-
-const Player = dynamic(
-  () =>
-    import("@lottiefiles/react-lottie-player").then(
-      (mod) => mod.Player || mod.default
-    ),
-  { ssr: false }
-);
-
-// LOTTIE ICONS
-import homeAnimation from "../utils/Animates/system-regular-41-home-hover-pinch.json";
-import aboutIconAnimation from "../utils/Animates/about icon.json";
-import productsAnimation from "../utils/Animates/Boxes Lights.json";
-import designToolAnimation from "../utils/Animates/Design.json";
-import partnerAnimation from "../utils/Animates/Partner.json";
-import contactAnimation from "../utils/Animates/Call Us Now - Green.json";
-import inspirationAnimation from "../utils/Animates/AnimationMorphing.json";
-import professionalServicesAnimation from "../utils/Animates/Service Icon.json";
 import aboutImage from "@/assets/images/about.png";
 import designImage from "@/assets/images/design.png";
 
 
 // -----------------------------------------------------
-// PREMIUM SMART ICON (visible default + hover playback)
-// -----------------------------------------------------
-const SmartLottie = ({ src, hover, label }) => {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    ref.current?.stop();
-    ref.current?.setSeeker?.(0);
-  }, []);
-
-  useEffect(() => {
-    hover ? ref.current?.play() : ref.current?.stop();
-  }, [hover]);
-
-  // Special case for About Limi - show image by default, lottie on hover
-  if (label === "About Limi") {
-    return (
-      <div className="relative w-7 h-7">
-        <img
-          src={aboutImage.src || aboutImage}
-          alt="About"
-          className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-200 filter grayscale ${hover ? 'opacity-0' : 'opacity-100'}`}
-        />
-        <div className={`absolute inset-0 transition-opacity duration-200 ${hover ? "opacity-100" : "opacity-0"}`}>
-          <Player ref={ref} src={src} autoplay={false} loop={false} keepLastFrame style={{ width: 28, height: 28 }} />
-        </div>
-      </div>
-    );
-  }
-
-  // Special case for Design Tool - show image by default, lottie on hover
-  if (label === "Design Tool") {
-    return (
-      <div className="relative w-7 h-7">
-        <img
-          src={designImage.src || designImage}
-          alt="Design"
-          className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-200 filter grayscale ${hover ? 'opacity-0' : 'opacity-100'}`}
-        />
-        <div className={`absolute inset-0 transition-opacity duration-200 ${hover ? "opacity-100" : "opacity-0"}`}>
-          <Player ref={ref} src={src} autoplay={false} loop={false} keepLastFrame style={{ width: 28, height: 28 }} />
-        </div>
-      </div>
-    );
-  }
-
-  // Default behavior for other items
-  return (
-    <div className="relative w-7 h-7">
-      <div className={`absolute inset-0 transition-all ${hover ? "opacity-100" : "opacity-80"}`}>
-        <Player ref={ref} src={src} autoplay={false} loop={false} keepLastFrame style={{ width: 28, height: 28 }} />
-      </div>
-    </div>
-  );
-};
-
-
+// MENU CONFIG
 // -----------------------------------------------------
 // MENU CONFIG
 // -----------------------------------------------------
 const MENU = [
-  // { label: "Home", path: "/limi_version_final", icon: homeAnimation },
-  { label: "About Limi", path: "/About-us", icon: aboutIconAnimation },
-  { label: "Products", path: "/Products", icon: productsAnimation },
-  { label: "Inspiration", path: "/Inspiration", icon: inspirationAnimation },
-  { label: "Design Tool", path: "/configurator", icon: designToolAnimation },
-  { label: "Configure", path: "/Configure", icon: designToolAnimation, hasSubContent: true },
-  { label: "Professional Services", path: "/Professional-Services", icon: professionalServicesAnimation },
-  { label: "Be a partner", path: "/PartenerShips", icon: partnerAnimation },
-  { label: "Contact", path: "/Contact-us", icon: contactAnimation },
-  { label: "Nearest Showroom", path: "/Nearest-Showroom", icon: null, hasSubContent: true },
+  // { label: "Home", path: "/limi_version_final" },
+  { label: "About Limi", path: "/About-us" },
+  { label: "Products", path: "/Products" },
+  { label: "Inspiration", path: "/Inspiration" },
+  { label: "Configure", path: "/Configure", hasSubContent: true },
+  { label: "Professional Services", path: "/Professional-Services" },
+  { label: "Be a partner", path: "/PartenerShips" },
+  { label: "Contact", path: "/Contact-us" },
+  { label: "Nearest Showroom", path: "/Nearest-Showroom", hasSubContent: true },
 ];
 
 
@@ -110,13 +34,14 @@ const DesktopCard = memo(({ title, onClick }) => (
     whileHover={{ scale: 1.03, y: -3 }}
     transition={{ duration: 0.35, ease: "easeOut" }}
     onClick={onClick}
-    className="w-full bg-white rounded-2xl p-6 h-40 flex flex-col justify-between shadow-sm
+    className="w-[220px] bg-white rounded-2xl p-6 h-40 flex flex-col justify-between shadow-sm
                hover:shadow-[0_8px_25px_rgba(0,0,0,0.08)] transition-all cursor-pointer"
   >
     <div />
     <div className="flex justify-between items-center">
-      <span className="text-lg font-medium text-black font-amenti">{title}</span>
-      <span className="text-2xl text-gray-700">→</span>
+      <span style={{ fontFamily: 'Amenti, sans-serif' }} className="font-medium text-[18px] tracking-[0.3px] text-[#111111]">
+        {title}
+      </span>
     </div>
   </motion.button>
 ));
@@ -201,12 +126,33 @@ const PartnerContent = () => {
 // -----------------------------------------------------
 // ABOUT CONTENT COMPONENT
 // -----------------------------------------------------
-const AboutContent = () => {
+const AboutContent = ({ onClose }) => {
+  const router = useRouter();
+  
+  const handleCardClick = (path) => {
+    // Close the sidebar with a small delay to allow the click animation to complete
+    setTimeout(() => {
+      if (onClose) onClose();
+    }, 100);
+    router.push(path);
+  };
+
   return (
     <div className="w-full p-8">
-      <DesktopCard title="Our Story" onClick={() => { }} />
+      <DesktopCard 
+        title="Our Story" 
+        onClick={() => handleCardClick("/OurPhilosophy?scrollTo=story")} 
+      />
       <div className="mb-6"></div>
-      <DesktopCard title="Our Philosophy" onClick={() => { }} />
+      <DesktopCard 
+        title="Our Philosophy" 
+        onClick={() => handleCardClick("/OurPhilosophy")} 
+      />
+      <div className="mb-6"></div>
+      <DesktopCard 
+        title="Our Team" 
+        onClick={() => handleCardClick("/OurTeam")} 
+      />
     </div>
   );
 };
@@ -332,7 +278,7 @@ const arrowHover = {
 
 const fadeUp = {
   hidden: { y: 20, opacity: 0 },
-  show:   { y: 0, opacity: 1, transition: { duration: 0.5 } }
+  show: { y: 0, opacity: 1, transition: { duration: 0.5 } }
 };
 
 const ConfigureContent = () => {
@@ -357,51 +303,62 @@ const ConfigureContent = () => {
 
 
       {/* TEXT SECTIONS */}
-      <div className="w-[300px] sm:w-[320px] px-6">
+ <div className="w-[300px] sm:w-[320px] px-6">
 
-        {/* Experience Now */}
-        <motion.div
-          initial="rest"
-          whileHover="hover"
-          animate="rest"
-          className="pb-4 border-b border-gray-300 mb-4 cursor-pointer"
-        >
-          <motion.div className="flex items-center justify-between mb-1">
-            <motion.h4 variants={textHover} className="text-[18px] font-amenti text-black">
-              Experience Now
-            </motion.h4>
-            <motion.span variants={arrowHover} className="text-[18px] font-semibold text-black">
-              &gt;
-            </motion.span>
-          </motion.div>
-          <p className="text-[12px] text-black leading-[1.45]">
-            Try our unique 3D Configurator to help design your own Limi system
-            to match your interior space and need.
-          </p>
-        </motion.div>
+  {/* Experience Now */}
+  <motion.div initial="rest" whileHover="hover" className="pb-4 mb-4 cursor-pointer">
+    <div className="flex items-center justify-between mb-1">
+      <motion.h4
+        variants={textHover}
+        style={{ fontFamily: 'Amenti, sans-serif' }}
+        className="text-[17px] font-normal text-[#1B1B1B] leading-none"
+      >
+        Experience Now
+      </motion.h4>
 
-        {/* Join Now */}
-        <motion.div
-          initial="rest"
-          whileHover="hover"
-          animate="rest"
-          className="pb-4 border-b border-gray-300 mb-4 cursor-pointer"
-        >
-          <motion.div className="flex items-center justify-between mb-1">
-            <motion.h4 variants={textHover} className="text-[18px] font-amenti text-black">
-              Join Now
-            </motion.h4>
-            <motion.span variants={arrowHover} className="text-[18px] font-semibold text-black">
-              &gt;
-            </motion.span>
-          </motion.div>
-          <p className="text-[12px] text-black leading-[1.45]">
-            Limi Design Community is a platform where you can share your DIY
-            Limi system and connect with other brilliant Limi designers.
-          </p>
-        </motion.div>
+      <motion.span variants={arrowHover} className="text-[17px] text-[#1B1B1B]">
+        &gt;
+      </motion.span>
+    </div>
 
-      </div>
+    {/* Divider immediately under the heading line (matches screenshot) */}
+  <div className="w-[65%] border-b border-gray-300 mb-3" />
+
+
+    <p className="text-[12.5px] leading-[1.45] text-[#1B1B1B] font-poppins">
+      Try our unique 3D Configurator to help design your own Limi system
+      to match your interior space and need.
+    </p>
+  </motion.div>
+
+  {/* Join Now */}
+  <motion.div initial="rest" whileHover="hover" className="pb-4 mb-4 cursor-pointer">
+    <div className="flex items-center justify-between mb-1">
+      <motion.h4
+        variants={textHover}
+        style={{ fontFamily: 'Amenti, sans-serif' }}
+        className="text-[17px] font-normal text-[#1B1B1B] leading-none"
+      >
+        Join Now
+      </motion.h4>
+
+      <motion.span variants={arrowHover} className="text-[17px] text-[#1B1B1B]">
+        &gt;
+      </motion.span>
+    </div>
+
+    {/* Divider placed exactly where shown — small gap before paragraph */}
+  <div className="w-[65%] border-b border-gray-300 mb-3" />
+
+
+    <p className="text-[12.5px] leading-[1.45] text-[#1B1B1B] font-poppins">
+      Limi Design Community is a platform where you can share your DIY
+      Limi system and connect with other brilliant Limi designers.
+    </p>
+  </motion.div>
+</div>
+
+
     </section>
   );
 };
@@ -413,32 +370,24 @@ const ConfigureContent = () => {
 // PRODUCT MODULES COMPONENT
 // -----------------------------------------------------
 const ProductModules = () => {
+  const [openBase, setOpenBase] = useState(true);
+  const [openLight, setOpenLight] = useState(false);
+  const [openSense, setOpenSense] = useState(false);
+  const [openInteract, setOpenInteract] = useState(false);
+  const [openSubscription, setOpenSubscription] = useState(false);
+
   const modules = [
-    {
-      title: "Modules",
-      items: [],
-      type: "header"
-    },
-    {
-      title: "Base Module",
-      items: ["Ceiling", "Wall", "Floor", "Table"],
-      type: "module"
-    },
-    {
-      title: "Light Module",
-      items: [],
-      type: "module"
-    },
-    {
-      title: "Sense Module",
-      items: [],
-      type: "module"
-    },
-    {
-      title: "Limi Subscription",
-      items: [],
-      type: "module"
-    }
+    { title: "Modules", type: "header" },
+
+    { title: "Base Module", items: ["Ceiling", "Wall", "Floor", "Table"], toggle: openBase, setToggle: setOpenBase },
+
+    { title: "Light Module", items: ["SL-B", "SL-T", "SL-N", "Chandelier"], toggle: openLight, setToggle: setOpenLight },
+
+    { title: "Sense Module", items: ["— In development —"], toggle: openSense, setToggle: setOpenSense },
+
+    { title: "Interact Module", items: ["— In development —"], toggle: openInteract, setToggle: setOpenInteract },
+
+    { title: "Limi Subscription", items: ["Personal Home", "Commercial"], toggle: openSubscription, setToggle: setOpenSubscription }
   ];
 
   return (
@@ -446,24 +395,40 @@ const ProductModules = () => {
       <div className="space-y-6 w-full" style={{ marginTop: "50px" }}>
         {modules.map((module, index) => (
           <div key={index}>
+
+            {/* Header */}
             {module.type === "header" ? (
               <h3 className="text-xl font-semibold text-gray-800 pb-2 mb-4 border-b border-gray-300 font-amenti">
                 {module.title}
               </h3>
             ) : (
-              <h4 className="text-lg font-medium text-gray-800 mb-3 font-amenti">
-                {module.title}
-              </h4>
-            )}
+              <>
+                {/* Toggle Row */}
+                <div
+                  className="flex items-center justify-between cursor-pointer mb-3 select-none pr-6"
+                  onClick={() => module.setToggle(!module.toggle)}
+                >
+                  <h4 className="text-lg font-medium text-gray-800 font-amenti">
+                    {module.title}
+                  </h4>
 
-            {module.items.length > 0 && (
-              <div className="space-y-2 pl-4">
-                {module.items.map((item, itemIndex) => (
-                  <div key={itemIndex} className="text-base text-gray-600 font-poppins">
-                    {item}
+                  <FiChevronDown
+                    className={`text-gray-700 transition-transform duration-200 ${module.toggle ? "rotate-180" : ""
+                      }`}
+                  />
+                </div>
+
+                {/* Dropdown */}
+                {module.toggle && (
+                  <div className="space-y-2 pl-4">
+                    {module.items.map((item, idx) => (
+                      <div key={idx} className="text-base text-gray-600 font-poppins">
+                        {item}
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                )}
+              </>
             )}
           </div>
         ))}
@@ -471,6 +436,7 @@ const ProductModules = () => {
     </div>
   );
 };
+
 
 // -----------------------------------------------------
 // 🔥 MAIN SIDEBAR — FULL PREMIUM REBUILD
@@ -482,13 +448,13 @@ export default function LimiSidebarExact({ onClose }) {
   const pathname = usePathname();
 
   const [active, setActive] = useState(null);
-  const [hover, setHover] = useState(null);
   const [open, setOpen] = useState(false);
   const [showProducts, setShowProducts] = useState(false);
   const [showInspiration, setShowInspiration] = useState(false);
   const [showProfessionalServices, setShowProfessionalServices] = useState(false);
-  const [showAbout, setShowAbout] = useState(false);
+  const [showAbout, setShowAbout] = useState(true);
   const [showPartner, setShowPartner] = useState(false);
+  const [showTeam, setShowTeam] = useState(true);
   const [showContact, setShowContact] = useState(false);
   const [showDesignTool, setShowDesignTool] = useState(false);
   const [showNearestShowroom, setShowNearestShowroom] = useState(false);
@@ -517,106 +483,46 @@ export default function LimiSidebarExact({ onClose }) {
 
   const navigate = i => {
     const item = MENU[i];
-
+    
+    // Close all sections first
+    setShowProducts(false);
+    setShowInspiration(false);
+    setShowProfessionalServices(false);
+    setShowAbout(false);
+    setShowPartner(false);
+    setShowContact(false);
+    setShowDesignTool(false);
+    setShowNearestShowroom(false);
+    setShowConfigure(false);
+    
+    // Open the selected section if it's a section with content
     if (item.label === "Products") {
       setShowProducts(true);
-      setShowInspiration(false);
-      setShowProfessionalServices(false);
-      setShowAbout(false);
-      setShowPartner(false);
-      setShowContact(false);
-      setShowDesignTool(false);
-      setActive(i);
-      if (isMobile) setShowMobileContent(true);
     } else if (item.label === "Inspiration") {
       setShowInspiration(true);
-      setShowProducts(false);
-      setShowProfessionalServices(false);
-      setShowAbout(false);
-      setShowPartner(false);
-      setShowContact(false);
-      setShowDesignTool(false);
-      setActive(i);
-      if (isMobile) setShowMobileContent(true);
     } else if (item.label === "Professional Services") {
       setShowProfessionalServices(true);
-      setShowProducts(false);
-      setShowInspiration(false);
-      setShowAbout(false);
-      setShowPartner(false);
-      setShowContact(false);
-      setShowDesignTool(false);
-      setActive(i);
-      if (isMobile) setShowMobileContent(true);
     } else if (item.label === "About Limi") {
       setShowAbout(true);
-      setShowProducts(false);
-      setShowInspiration(false);
-      setShowProfessionalServices(false);
-      setShowPartner(false);
-      setShowContact(false);
-      setShowDesignTool(false);
-      setActive(i);
-      if (isMobile) setShowMobileContent(true);
     } else if (item.label === "Be a partner") {
       setShowPartner(true);
-      setShowProducts(false);
-      setShowInspiration(false);
-      setShowProfessionalServices(false);
-      setShowAbout(false);
-      setShowContact(false);
-      setShowDesignTool(false);
-      setActive(i);
-      if (isMobile) setShowMobileContent(true);
     } else if (item.label === "Contact") {
       setShowContact(true);
-      setShowProducts(false);
-      setShowInspiration(false);
-      setShowProfessionalServices(false);
-      setShowAbout(false);
-      setShowPartner(false);
-      setShowDesignTool(false);
-      setActive(i);
-      if (isMobile) setShowMobileContent(true);
     } else if (item.label === "Design Tool") {
       setShowDesignTool(true);
-      setShowProducts(false);
-      setShowInspiration(false);
-      setShowProfessionalServices(false);
-      setShowAbout(false);
-      setShowPartner(false);
-      setShowContact(false);
-      setShowNearestShowroom(false);
-      setActive(i);
-      if (isMobile) setShowMobileContent(true);
     } else if (item.label === "Nearest Showroom") {
       setShowNearestShowroom(true);
-      setShowProducts(false);
-      setShowInspiration(false);
-      setShowProfessionalServices(false);
-      setShowAbout(false);
-      setShowPartner(false);
-      setShowContact(false);
-      setShowDesignTool(false);
-      setShowConfigure(false);
-      setActive(i);
-      if (isMobile) setShowMobileContent(true);
     } else if (item.label === "Configure") {
       setShowConfigure(true);
-      setShowProducts(false);
-      setShowInspiration(false);
-      setShowProfessionalServices(false);
-      setShowAbout(false);
-      setShowPartner(false);
-      setShowContact(false);
-      setShowDesignTool(false);
-      setShowNearestShowroom(false);
-      setActive(i);
-      if (isMobile) setShowMobileContent(true);
     } else {
       leave();
       router.push(item.path);
+      return; // Exit early for non-expandable items
     }
+    
+    // Update active state and handle mobile view
+    setActive(i);
+    if (isMobile) setShowMobileContent(true);
   };
 
   const handleChevronClick = (e, item) => {
@@ -703,7 +609,6 @@ export default function LimiSidebarExact({ onClose }) {
                   <nav className="space-y-1">
                     {MENU.map((item, i) => {
                       const activeRow = i === active;
-                      const hoverRow = i === hover;
 
                       return (
                         <motion.div
@@ -716,10 +621,7 @@ export default function LimiSidebarExact({ onClose }) {
                             ease: [0.23, 1, 0.32, 1], // Even smoother cubic bezier
                             delay: open ? i * 0.06 : 0 // Further reduced delay
                           }}
-                          onMouseEnter={() => setHover(i)}
-                          onMouseLeave={() => setHover(null)}
                           onClick={() => navigate(i)}
-                          whileHover={{ x: 4, transition: { duration: 0.15, ease: "easeOut" } }}
                           className={`flex items-center justify-between px-4 py-3 rounded-lg cursor-pointer select-none
                                      transition-all duration-200 group
                                      ${activeRow
@@ -728,14 +630,18 @@ export default function LimiSidebarExact({ onClose }) {
                             }`}
                         >
                           <div className="flex items-center gap-3">
-                            <SmartLottie src={item.icon} hover={hoverRow} label={item.label} />
-                            <span className="text-[15px] text-gray-800 font-poppins">{item.label}</span>
+                            <span className="text-[15px] text-gray-800 font-amenti">{item.label}</span>
                           </div>
 
-                          <motion.div
-                            animate={{ x: hoverRow ? 6 : 0 }}
-                            transition={{ duration: 0.3 }}
+                          <motion.div 
                             onClick={(e) => handleChevronClick(e, item)}
+                            whileHover={{
+                              x: [0, 3, -3, 3, 0],
+                              transition: {
+                                duration: 0.6,
+                                ease: "easeInOut"
+                              }
+                            }}
                           >
                             {(item.label === "Products" && showProducts) || (item.label === "Inspiration" && showInspiration) || (item.label === "Professional Services" && showProfessionalServices) || (item.label === "About Limi" && showAbout) || (item.label === "Be a partner" && showPartner) || (item.label === "Contact" && showContact) || (item.label === "Design Tool" && showDesignTool) || (item.label === "Nearest Showroom" && showNearestShowroom) || (item.label === "Configure" && showConfigure) ? (
                               <FiChevronDown className="text-gray-600" />
@@ -759,7 +665,7 @@ export default function LimiSidebarExact({ onClose }) {
                     ) : showProfessionalServices ? (
                       <ProfessionalServicesContent />
                     ) : showAbout ? (
-                      <AboutContent />
+                      <AboutContent onClose={onClose} />
                     ) : showPartner ? (
                       <PartnerContent />
                     ) : showContact ? (
@@ -773,11 +679,33 @@ export default function LimiSidebarExact({ onClose }) {
                     ) : (
                       <>
                         <div className="p-8">
-                          <DesktopCard title="Our Story" onClick={() => { leave(); router.push("/OurPhilosophy?scrollTo=story"); }} />
+                          <DesktopCard 
+                            title="Our Story" 
+                            onClick={() => { 
+                              leave(); 
+                              router.push("/OurPhilosophy?scrollTo=story");
+                              // Force reload to ensure the URL parameter is processed
+                              setTimeout(() => window.location.reload(), 100);
+                            }} 
+                          />
                           <div className="mb-6"></div>
-                          <DesktopCard title="Our Philosophy" onClick={() => { leave(); router.push("/OurPhilosophy"); }} />
+                          <DesktopCard 
+                            title="Our Philosophy" 
+                            onClick={() => { 
+                              leave(); 
+                              router.push("/OurPhilosophy");
+                              // Force reload to ensure we're on the default view
+                              setTimeout(() => window.location.reload(), 100);
+                            }} 
+                          />
                           <div className="mb-6"></div>
-                          <DesktopCard title="Our Team" onClick={() => { leave(); router.push("/OurTeam"); }} />
+                          <DesktopCard 
+                            title="Our Team" 
+                            onClick={() => { 
+                              leave(); 
+                              router.push("/OurTeam"); 
+                            }} 
+                          />
                         </div>
                       </>
                     )}
