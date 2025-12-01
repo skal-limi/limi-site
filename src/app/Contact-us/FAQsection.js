@@ -54,7 +54,7 @@ export default function FAQSection() {
   );
 
   return (
-    <section className="w-full bg-[#f8f8f8] py-20 px-6 md:px-20">
+    <section id="faq" className="w-full bg-[#f8f8f8] py-20 px-6 md:px-20">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         {/* LEFT SECTION */}
         <motion.div

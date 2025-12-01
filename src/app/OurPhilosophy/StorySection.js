@@ -2,8 +2,10 @@
 import { motion } from "framer-motion";
 import Story from "../../assets/images/storyimage.png"
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export default function OurStory({ onNavigate }) {
+  const router = useRouter();
   return (
     <section className="w-full bg-white font-[poppins] flex justify-center overflow-hidden">
 
@@ -49,7 +51,7 @@ export default function OurStory({ onNavigate }) {
           {/* BUTTON — PERFECT BOTTOM RIGHT ALIGN */}
           <div className="flex justify-end w-full">
             <button
-              onClick={() => onNavigate?.("vision")}
+              onClick={() => router.push("/vision")}
               className="text-[17px] font-medium text-[#333] border-b border-[#333] pb-[2px] hover:border-black hover:text-black transition-all duration-200"
             >
               Our Vision ›

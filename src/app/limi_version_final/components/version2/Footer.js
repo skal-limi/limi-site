@@ -14,6 +14,7 @@ const GetInTouchModal = dynamic(
 
 const Footer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSubscribeOpen, setIsSubscribeOpen] = useState(false);
 
   const openModal = (e) => {
     e.preventDefault();
@@ -29,7 +30,7 @@ const Footer = () => {
           <div className="mb-8 md:mb-0">
             <p className="text-2xl font-semibold">Newsletter</p>
             <p className="text-white mb-4">Latest news directly to your inbox</p>
-            <button className="px-6 py-2 border border-white rounded-sm bg-white text-black transition-colors">
+            <button onClick={() => setIsSubscribeOpen(true)} className="px-6 py-2 border border-white rounded-sm bg-white text-black transition-colors hover:bg-gray-100">
               Subscribe
             </button>
           </div>
@@ -94,26 +95,37 @@ const Footer = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div>
               <ul className="space-y-6 text-lg font-medium">
-                {['About', 'FAQ', 'Find a store', 'Contact Us'].map((link, i) => (
-                  <li key={i}>
-                    <a 
-                      href="#" 
-                      onClick={link === 'Contact Us' ? openModal : undefined}
-                      className="text-white transition-colors hover:text-gray-300"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
+                {['About', 'FAQ', 'Find a store', 'Contact Us'].map((link, i) => {
+                  let href = '#';
+                  if (link === 'Contact Us') href = '/Contact-us';
+                  else if (link === 'About') href = '/OurPhilosophy';
+                  else if (link === 'FAQ') href = '/Contact-us#faq';
+                  else if (link === 'Find a store') href = '/Find-a-store';
+
+                  return (
+                    <li key={i}>
+                      <Link
+                        href={href}
+                        className="text-white transition-colors hover:text-gray-300"
+                      >
+                        {link}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
             <div>
               <ul className="space-y-6 text-lg font-medium">
                 {['Career', 'Downloads', 'Partnership'].map((link, i) => (
                   <li key={i}>
-                    <a href="#" className="text-white transition-colors">
-                      {link}
-                    </a>
+                    {link === 'Career' ? (
+                      <Link href="/Career" className="text-white transition-colors hover:text-gray-300">{link}</Link>
+                    ) : link === 'Downloads' ? (
+                      <Link href="/Downloads" className="text-white transition-colors hover:text-gray-300">{link}</Link>
+                    ) : (
+                      <a href="#" className="text-white transition-colors">{link}</a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -122,9 +134,11 @@ const Footer = () => {
               <ul className="space-y-6 text-lg font-medium">
                 {['Privacy Policy', 'Refund Policy'].map((link, i) => (
                   <li key={i}>
-                    <a href="#" className="text-white transition-colors">
-                      {link}
-                    </a>
+                    {link === 'Privacy Policy' ? (
+                      <Link href="/Privacy-Policy" className="text-white transition-colors hover:text-gray-300">{link}</Link>
+                    ) : (
+                      <Link href="/Refund-Policy" className="text-white transition-colors hover:text-gray-300">{link}</Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -133,9 +147,11 @@ const Footer = () => {
               <ul className="space-y-6 text-lg font-medium">
                 {['Tutorials', 'Press'].map((link, i) => (
                   <li key={i}>
-                    <a href="#" className="text-white transition-colors">
-                      {link}
-                    </a>
+                    {link === 'Tutorials' ? (
+                      <Link href="/Tutorials" className="text-white transition-colors hover:text-gray-300">{link}</Link>
+                    ) : (
+                      <Link href="/Press" className="text-white transition-colors hover:text-gray-300">{link}</Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -167,6 +183,27 @@ const Footer = () => {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
       />
+      {isSubscribeOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="subscribe-title" onMouseDown={() => setIsSubscribeOpen(false)}>
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer" />
+          <div className="relative bg-white rounded-2xl p-6 md:p-8 max-w-md w-full shadow-xl" onMouseDown={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-4 md:mb-6">
+              <div>
+                <h3 id="subscribe-title" className="text-2xl font-bold text-gray-900">Subscribe</h3>
+                <p className="text-sm text-gray-500 mt-1">Get LIMI AI updates in your inbox</p>
+              </div>
+              <button onClick={() => setIsSubscribeOpen(false)} className="inline-flex h-9 w-9 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none" aria-label="Close modal">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <form onSubmit={(e)=>{e.preventDefault(); setIsSubscribeOpen(false);}}>
+              <label htmlFor="subscribe-email" className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+              <input id="subscribe-email" name="email" type="email" required autoComplete="email" inputMode="email" className="w-full px-4 py-2.5 border text-black border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent" placeholder="you@example.com" />
+              <button type="submit" className="mt-4 w-full py-3 px-4 rounded-md text-white bg-black hover:bg-gray-900 transition">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      )}
     </footer>
   );
 };

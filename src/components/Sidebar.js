@@ -283,6 +283,7 @@ const fadeUp = {
 };
 
 const ConfigureContent = () => {
+  const router = useRouter();
   return (
     <section className="w-full flex flex-col items-center py-10 font-poppins">
 
@@ -307,7 +308,12 @@ const ConfigureContent = () => {
       <div className="w-[300px] sm:w-[320px] px-6">
 
         {/* Experience Now */}
-        <motion.div initial="rest" whileHover="hover" className="pb-4 mb-4 cursor-pointer">
+        <motion.div
+          initial="rest"
+          whileHover="hover"
+          className="pb-4 mb-4 cursor-pointer"
+          onClick={() => router.push("/configurator")}
+        >
           <div className="flex items-center justify-between mb-1">
             <motion.h4
               variants={textHover}
