@@ -39,7 +39,7 @@ const DesktopCard = memo(({ title, onClick }) => (
   >
     <div />
     <div className="flex justify-between items-center">
-      <span style={{ fontFamily: 'Amenti, sans-serif' }} className="font-medium text-[18px] tracking-[0.3px] text-[#111111]">
+      <span style={{ fontFamily: 'Popins, sans-serif' }} className="font-medium text-[21px] tracking-[0.3px] text-[#111111]">
         {title}
       </span>
     </div>
@@ -128,7 +128,7 @@ const PartnerContent = () => {
 // -----------------------------------------------------
 const AboutContent = ({ onClose }) => {
   const router = useRouter();
-  
+
   const handleCardClick = (path) => {
     // Close the sidebar with a small delay to allow the click animation to complete
     setTimeout(() => {
@@ -139,19 +139,19 @@ const AboutContent = ({ onClose }) => {
 
   return (
     <div className="w-full p-8">
-      <DesktopCard 
-        title="Our Story" 
-        onClick={() => handleCardClick("/OurPhilosophy?scrollTo=story")} 
+      <DesktopCard
+        title="Our Story"
+        onClick={() => handleCardClick("/OurPhilosophy?scrollTo=story")}
       />
       <div className="mb-6"></div>
-      <DesktopCard 
-        title="Our Philosophy" 
-        onClick={() => handleCardClick("/OurPhilosophy")} 
+      <DesktopCard
+        title="Our Philosophy"
+        onClick={() => handleCardClick("/OurPhilosophy")}
       />
       <div className="mb-6"></div>
-      <DesktopCard 
-        title="Our Team" 
-        onClick={() => handleCardClick("/OurTeam")} 
+      <DesktopCard
+        title="Our Team"
+        onClick={() => handleCardClick("/OurTeam")}
       />
     </div>
   );
@@ -303,60 +303,60 @@ const ConfigureContent = () => {
 
 
       {/* TEXT SECTIONS */}
- <div className="w-[300px] sm:w-[320px] px-6">
+      <div className="w-[300px] sm:w-[320px] px-6">
 
-  {/* Experience Now */}
-  <motion.div initial="rest" whileHover="hover" className="pb-4 mb-4 cursor-pointer">
-    <div className="flex items-center justify-between mb-1">
-      <motion.h4
-        variants={textHover}
-        style={{ fontFamily: 'Amenti, sans-serif' }}
-        className="text-[17px] font-normal text-[#1B1B1B] leading-none"
-      >
-        Experience Now
-      </motion.h4>
+        {/* Experience Now */}
+        <motion.div initial="rest" whileHover="hover" className="pb-4 mb-4 cursor-pointer">
+          <div className="flex items-center justify-between mb-1">
+            <motion.h4
+              variants={textHover}
+              style={{ fontFamily: 'Popins, sans-serif' }}
+              className="text-[20px] font-normal text-[#1B1B1B] leading-none"
+            >
+              Experience Now
+            </motion.h4>
 
-      <motion.span variants={arrowHover} className="text-[17px] text-[#1B1B1B]">
-        &gt;
-      </motion.span>
-    </div>
+            <motion.span variants={arrowHover} className="text-[17px] text-[#1B1B1B]">
+              &gt;
+            </motion.span>
+          </div>
 
-    {/* Divider immediately under the heading line (matches screenshot) */}
-  <div className="w-[65%] border-b border-gray-300 mb-3" />
-
-
-    <p className="text-[12.5px] leading-[1.45] text-[#1B1B1B] font-poppins">
-      Try our unique 3D Configurator to help design your own Limi system
-      to match your interior space and need.
-    </p>
-  </motion.div>
-
-  {/* Join Now */}
-  <motion.div initial="rest" whileHover="hover" className="pb-4 mb-4 cursor-pointer">
-    <div className="flex items-center justify-between mb-1">
-      <motion.h4
-        variants={textHover}
-        style={{ fontFamily: 'Amenti, sans-serif' }}
-        className="text-[17px] font-normal text-[#1B1B1B] leading-none"
-      >
-        Join Now
-      </motion.h4>
-
-      <motion.span variants={arrowHover} className="text-[17px] text-[#1B1B1B]">
-        &gt;
-      </motion.span>
-    </div>
-
-    {/* Divider placed exactly where shown — small gap before paragraph */}
-  <div className="w-[65%] border-b border-gray-300 mb-3" />
+          {/* Divider immediately under the heading line (matches screenshot) */}
+          <div className="w-[65%] border-b border-gray-300 mb-3" />
 
 
-    <p className="text-[12.5px] leading-[1.45] text-[#1B1B1B] font-poppins">
-      Limi Design Community is a platform where you can share your DIY
-      Limi system and connect with other brilliant Limi designers.
-    </p>
-  </motion.div>
-</div>
+          <p className="text-[12.5px] leading-[1.45] text-[#1B1B1B] font-poppins">
+            Try our unique 3D Configurator to help design your own Limi system
+            to match your interior space and need.
+          </p>
+        </motion.div>
+
+        {/* Join Now */}
+        <motion.div initial="rest" whileHover="hover" className="pb-4 mb-4 cursor-pointer">
+          <div className="flex items-center justify-between mb-1">
+            <motion.h4
+              variants={textHover}
+              style={{ fontFamily: 'Popins, sans-serif' }}
+              className="text-[20px] font-normal text-[#1B1B1B] leading-none"
+            >
+              Join Now
+            </motion.h4>
+
+            <motion.span variants={arrowHover} className="text-[17px] text-[#1B1B1B]">
+              &gt;
+            </motion.span>
+          </div>
+
+          {/* Divider placed exactly where shown — small gap before paragraph */}
+          <div className="w-[65%] border-b border-gray-300 mb-3" />
+
+
+          <p className="text-[12.5px] leading-[1.45] text-[#1B1B1B] font-poppins">
+            Limi Design Community is a platform where you can share your DIY
+            Limi system and connect with other brilliant Limi designers.
+          </p>
+        </motion.div>
+      </div>
 
 
     </section>
@@ -483,7 +483,7 @@ export default function LimiSidebarExact({ onClose }) {
 
   const navigate = i => {
     const item = MENU[i];
-    
+
     // Close all sections first
     setShowProducts(false);
     setShowInspiration(false);
@@ -494,7 +494,7 @@ export default function LimiSidebarExact({ onClose }) {
     setShowDesignTool(false);
     setShowNearestShowroom(false);
     setShowConfigure(false);
-    
+
     // Open the selected section if it's a section with content
     if (item.label === "Products") {
       setShowProducts(true);
@@ -519,7 +519,7 @@ export default function LimiSidebarExact({ onClose }) {
       router.push(item.path);
       return; // Exit early for non-expandable items
     }
-    
+
     // Update active state and handle mobile view
     setActive(i);
     if (isMobile) setShowMobileContent(true);
@@ -566,7 +566,7 @@ export default function LimiSidebarExact({ onClose }) {
             initial={{ x: "-100%" }}
             animate={{ x: 0, transition: { type: "spring", stiffness: 180, damping: 22, mass: 1 } }}
             exit={{ x: "-100%", transition: { duration: 0.25, ease: "easeInOut" } }}
-            className={`fixed inset-0 flex w-full md:w-[50vw] ${isMobile && showMobileContent ? 'bg-[#E6E8ED]' : 'bg-white shadow-[0_0_30px_rgba(0,0,0,0.1)]'} overflow-hidden z-50`}
+            className={`fixed inset-0 flex w-full md:w-[47.5vw] ${isMobile && showMobileContent ? 'bg-[#E6E8ED]' : 'bg-white shadow-[0_0_30px_rgba(0,0,0,0.1)]'} overflow-hidden z-50`}
           >
             {/* Mobile Content View */}
             {isMobile && showMobileContent ? (
@@ -622,18 +622,15 @@ export default function LimiSidebarExact({ onClose }) {
                             delay: open ? i * 0.06 : 0 // Further reduced delay
                           }}
                           onClick={() => navigate(i)}
-                          className={`flex items-center justify-between px-4 py-3 rounded-lg cursor-pointer select-none
-                                     transition-all duration-200 group
-                                     ${activeRow
-                              ? "bg-gray-200 font-semibold shadow-sm"
-                              : "hover:bg-gray-100"
-                            }`}
+                          className="flex items-center justify-between px-4 py-3 rounded-lg cursor-pointer select-none transition-all duration-200 group hover:bg-gray-100"
                         >
                           <div className="flex items-center gap-3">
-                            <span className="text-[15px] text-gray-800 font-amenti">{item.label}</span>
+                            <span className={`text-[23px] px-2 font-medium text-gray-800 ${activeRow ? "bg-gray-300  rounded" : ""}`}>
+                              {item.label}
+                            </span>
                           </div>
 
-                          <motion.div 
+                          <motion.div
                             onClick={(e) => handleChevronClick(e, item)}
                             whileHover={{
                               x: [0, 3, -3, 3, 0],
@@ -679,32 +676,32 @@ export default function LimiSidebarExact({ onClose }) {
                     ) : (
                       <>
                         <div className="p-8">
-                          <DesktopCard 
-                            title="Our Story" 
-                            onClick={() => { 
-                              leave(); 
+                          <DesktopCard
+                            title="Our Story"
+                            onClick={() => {
+                              leave();
                               router.push("/OurPhilosophy?scrollTo=story");
                               // Force reload to ensure the URL parameter is processed
                               setTimeout(() => window.location.reload(), 100);
-                            }} 
+                            }}
                           />
                           <div className="mb-6"></div>
-                          <DesktopCard 
-                            title="Our Philosophy" 
-                            onClick={() => { 
-                              leave(); 
+                          <DesktopCard
+                            title="Our Philosophy"
+                            onClick={() => {
+                              leave();
                               router.push("/OurPhilosophy");
                               // Force reload to ensure we're on the default view
                               setTimeout(() => window.location.reload(), 100);
-                            }} 
+                            }}
                           />
                           <div className="mb-6"></div>
-                          <DesktopCard 
-                            title="Our Team" 
-                            onClick={() => { 
-                              leave(); 
-                              router.push("/OurTeam"); 
-                            }} 
+                          <DesktopCard
+                            title="Our Team"
+                            onClick={() => {
+                              leave();
+                              router.push("/OurTeam");
+                            }}
                           />
                         </div>
                       </>
