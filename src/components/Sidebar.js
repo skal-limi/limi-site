@@ -317,7 +317,7 @@ const ConfigureContent = () => {
               Experience Now
             </motion.h4>
 
-            <motion.span variants={arrowHover} className="text-[17px] text-[#1B1B1B]">
+            <motion.span variants={arrowHover} className="text-[17px] text-black">
               &gt;
             </motion.span>
           </div>
@@ -334,16 +334,16 @@ const ConfigureContent = () => {
 
         {/* Join Now */}
         <motion.div initial="rest" whileHover="hover" className="pb-4 mb-4 cursor-pointer">
-          <div className="flex items-center justify-between mb-1">
+          <div className="flex items-center mb-1">
             <motion.h4
               variants={textHover}
               style={{ fontFamily: 'Amenti, sans-serif' }}
-              className="text-[20px] font-medium text-[#1B1B1B] leading-none"
+              className="text-[20px] font-medium text-[#1B1B1B] mr-2 leading-none"
             >
               Join Now
             </motion.h4>
 
-            <motion.span variants={arrowHover} className="text-[17px] text-[#1B1B1B]">
+            <motion.span variants={arrowHover} className="text-[17px] text-black">
               &gt;
             </motion.span>
           </div>
@@ -399,9 +399,9 @@ const ProductModules = () => {
 
             {/* Header */}
             {module.type === "header" ? (
-              <h3 className="text-xl font-semibold text-gray-800 pb-2 mb-4 border-b border-gray-300 font-amenti">
+              <p className="text-xl font-semibold text-gray-800 pb-2 mb-4 border-b border-gray-300">
                 {module.title}
-              </h3>
+              </p>
             ) : (
               <>
                 {/* Toggle Row */}
@@ -626,7 +626,7 @@ export default function LimiSidebarExact({ onClose }) {
                           className="flex items-center justify-between px-4 py-3 rounded-lg cursor-pointer select-none transition-all duration-200 group"
                         >
                           <div className="flex items-center gap-3">
-                            <p className={`text-[16px] font-semibold  px-2 text-gray-800 ${activeRow ? "bg-gray-300  rounded" : ""}`}>
+                            <p className={`text-[16px] font-medium  px-2 text-gray-800 ${activeRow ? "bg-gray-300  rounded" : ""}`}>
                               {item.label}
                             </p>
                           </div>
