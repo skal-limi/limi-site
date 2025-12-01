@@ -158,7 +158,7 @@ h1,h2,h3{
 
 p, a, button, span, div {
   font-family: 'Poppins', sans-serif;
-   font-weight: 500;
+ 
 }
 /* ===== Custom Vertical Scrollbar (LIMI Theme) ===== */
 ::-webkit-scrollbar {

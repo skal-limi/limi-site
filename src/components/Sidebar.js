@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, memo } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { FiX, FiChevronRight, FiChevronDown, FiSearch } from "react-icons/fi";
+import { FiX, FiChevronRight, FiChevronDown, FiSearch, FiGlobe } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import aboutImage from "@/assets/images/about.png";
 import designImage from "@/assets/images/design.png";
@@ -19,10 +19,10 @@ const MENU = [
   { label: "Products", path: "/Products" },
   { label: "Inspiration", path: "/Inspiration" },
   { label: "Configure", path: "/Configure", hasSubContent: true },
-  { label: "Professional Services", path: "/Professional-Services" },
+  { label: "Professionals", path: "/Professional-Services" },
+  { label: "Find Nearest Showroom", path: "/Nearest-Showroom", hasSubContent: true },
   { label: "Be a partner", path: "/PartenerShips" },
   { label: "Contact", path: "/Contact-us" },
-  { label: "Nearest Showroom", path: "/Nearest-Showroom", hasSubContent: true },
 ];
 
 
@@ -39,7 +39,7 @@ const DesktopCard = memo(({ title, onClick }) => (
   >
     <div />
     <div className="flex justify-between items-center">
-      <span style={{ fontFamily: 'Popins, sans-serif' }} className="font-medium text-[21px] tracking-[0.3px] text-[#111111]">
+      <span style={{ fontFamily: 'Amenti, sans-serif' }} className="font-medium text-[21px] tracking-[0.3px] text-[#111111]">
         {title}
       </span>
     </div>
@@ -213,10 +213,10 @@ const NearestShowroomContent = () => {
       <div className="w-[300px] sm:w-[300px] bg-white rounded-[30px] border border-gray-200 shadow-sm px-6 py-8">
 
         {/* Heading */}
-        <h2 className="text-[22px] font-amenti font-semibold text-black mb-3 text-left">
+        <p className="text-[22px] font-semibold text-black mb-3 text-left">
           Limi near you
-        </h2>
-        <p className="text-[13px] leading-[1.4] text-black text-left mb-5 font-poppins">
+        </p>
+        <p className="text-[18px] leading-[1.4] text-black text-left mb-5 font-poppins">
           Experience our ambient intelligent system in one of our
           design showroom or partner stores in your city.
         </p>
@@ -229,34 +229,35 @@ const NearestShowroomContent = () => {
           <input
             type="text"
             placeholder="Location, ZIP, or country"
-            className="w-full border border-gray-300 rounded-md h-[38px] pl-9 text-[13px] font-poppins outline-none focus:ring-1 focus:ring-gray-400"
+            className="w-full border border-gray-300 text-black rounded-md h-[38px] pl-9 text-[13px] font-poppins outline-none focus:ring-1 focus:ring-gray-400"
           />
         </div>
 
         {/* Use My Location */}
-        <button className="px-4 py-[6px] text-[12px] font-poppins rounded-full border border-gray-300 bg-gray-100 hover:bg-gray-200 transition mb-6">
-          Use My Location
+        <button className="px-4 py-[3px] text-[12px] text-black font-poppins rounded-full border border-gray-300 transition mb-6 flex items-center gap-2">
+          <FiGlobe className="text-gray-500" size={14} />
+          <span>Use My Location</span>
         </button>
 
         {/* Divider */}
-        <div className="w-full h-[1px] bg-gray-300 my-6"></div>
+        <div className="w-full h-[1.5px] bg-gray-400 my-6"></div>
 
         {/* Centered Section */}
         <div className="text-center">
 
           {/* Current Showrooms */}
-          <h4 className="text-[13px] font-amenti font-semibold text-black mb-4">
+          <h4 className="text-[13px] font-amenti font-semibold text-black mb-7">
             Our Current Showrooms
           </h4>
-          <p className="text-[14px] text-gray-700 mb-3 font-poppins">Glasgow | United Kingdom</p>
-          <p className="text-[14px] text-gray-700 mb-6 font-poppins">Zhongshan | China</p>
+          <p className="text-[17px] text-gray-500 mb-5 font-poppins">Glasgow | United Kingdom</p>
+          <p className="text-[17px] text-gray-500 mb-8 font-poppins">Zhongshan | China</p>
 
           {/* Launching */}
-          <h4 className="text-[13px] font-amenti font-semibold text-black mb-4">
+          <h4 className="text-[13px] font-amenti font-semibold text-black mb-5">
             Our Launching Showrooms
           </h4>
-          <p className="text-[14px] text-gray-700 mb-3 font-poppins">Dubai | United Arab Emirates</p>
-          <p className="text-[14px] text-gray-700 font-poppins">Copenhagen | Denmark</p>
+          <p className="text-[17px] text-gray-500 mb-5 font-poppins">Dubai | United Arab Emirates</p>
+          <p className="text-[17px] text-gray-500 font-poppins">Copenhagen | Denmark</p>
 
         </div>
       </div>
@@ -310,8 +311,8 @@ const ConfigureContent = () => {
           <div className="flex items-center justify-between mb-1">
             <motion.h4
               variants={textHover}
-              style={{ fontFamily: 'Popins, sans-serif' }}
-              className="text-[20px] font-normal text-[#1B1B1B] leading-none"
+              style={{ fontFamily: 'Amenti, sans-serif' }}
+              className="text-[20px] font-medium text-[#1B1B1B] leading-none"
             >
               Experience Now
             </motion.h4>
@@ -322,10 +323,10 @@ const ConfigureContent = () => {
           </div>
 
           {/* Divider immediately under the heading line (matches screenshot) */}
-          <div className="w-[65%] border-b border-gray-300 mb-3" />
+          <div className="w-full border-b-2 border-gray-400 mb-3" />
 
 
-          <p className="text-[12.5px] leading-[1.45] text-[#1B1B1B] font-poppins">
+          <p className="text-[15px] leading-[1.45] text-[#1B1B1B] font-poppins">
             Try our unique 3D Configurator to help design your own Limi system
             to match your interior space and need.
           </p>
@@ -336,8 +337,8 @@ const ConfigureContent = () => {
           <div className="flex items-center justify-between mb-1">
             <motion.h4
               variants={textHover}
-              style={{ fontFamily: 'Popins, sans-serif' }}
-              className="text-[20px] font-normal text-[#1B1B1B] leading-none"
+              style={{ fontFamily: 'Amenti, sans-serif' }}
+              className="text-[20px] font-medium text-[#1B1B1B] leading-none"
             >
               Join Now
             </motion.h4>
@@ -348,10 +349,10 @@ const ConfigureContent = () => {
           </div>
 
           {/* Divider placed exactly where shown — small gap before paragraph */}
-          <div className="w-[65%] border-b border-gray-300 mb-3" />
+          <div className="w-[40%] border-b-2 border-gray-400 mb-3" />
 
 
-          <p className="text-[12.5px] leading-[1.45] text-[#1B1B1B] font-poppins">
+          <p className="text-[15px] leading-[1.45] text-[#1B1B1B] font-poppins">
             Limi Design Community is a platform where you can share your DIY
             Limi system and connect with other brilliant Limi designers.
           </p>
@@ -500,7 +501,7 @@ export default function LimiSidebarExact({ onClose }) {
       setShowProducts(true);
     } else if (item.label === "Inspiration") {
       setShowInspiration(true);
-    } else if (item.label === "Professional Services") {
+    } else if (item.label === "Professionals") {
       setShowProfessionalServices(true);
     } else if (item.label === "About Limi") {
       setShowAbout(true);
@@ -510,7 +511,7 @@ export default function LimiSidebarExact({ onClose }) {
       setShowContact(true);
     } else if (item.label === "Design Tool") {
       setShowDesignTool(true);
-    } else if (item.label === "Nearest Showroom") {
+    } else if (item.label === "Find Nearest Showroom") {
       setShowNearestShowroom(true);
     } else if (item.label === "Configure") {
       setShowConfigure(true);
@@ -622,12 +623,12 @@ export default function LimiSidebarExact({ onClose }) {
                             delay: open ? i * 0.06 : 0 // Further reduced delay
                           }}
                           onClick={() => navigate(i)}
-                          className="flex items-center justify-between px-4 py-3 rounded-lg cursor-pointer select-none transition-all duration-200 group hover:bg-gray-100"
+                          className="flex items-center justify-between px-4 py-3 rounded-lg cursor-pointer select-none transition-all duration-200 group"
                         >
                           <div className="flex items-center gap-3">
-                            <span className={`text-[23px] px-2 font-medium text-gray-800 ${activeRow ? "bg-gray-300  rounded" : ""}`}>
+                            <p className={`text-[16px] font-semibold  px-2 text-gray-800 ${activeRow ? "bg-gray-300  rounded" : ""}`}>
                               {item.label}
-                            </span>
+                            </p>
                           </div>
 
                           <motion.div
@@ -640,11 +641,7 @@ export default function LimiSidebarExact({ onClose }) {
                               }
                             }}
                           >
-                            {(item.label === "Products" && showProducts) || (item.label === "Inspiration" && showInspiration) || (item.label === "Professional Services" && showProfessionalServices) || (item.label === "About Limi" && showAbout) || (item.label === "Be a partner" && showPartner) || (item.label === "Contact" && showContact) || (item.label === "Design Tool" && showDesignTool) || (item.label === "Nearest Showroom" && showNearestShowroom) || (item.label === "Configure" && showConfigure) ? (
-                              <FiChevronDown className="text-gray-600" />
-                            ) : (
-                              <FiChevronRight className="text-gray-600" />
-                            )}
+                            <FiChevronRight className="text-gray-600" strokeWidth={2.5} />
                           </motion.div>
                         </motion.div>
                       );
