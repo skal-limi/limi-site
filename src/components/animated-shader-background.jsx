@@ -6,16 +6,29 @@ const AnoAI = () => {
 
   useEffect(() => {
     const container = containerRef.current;
+    if (!container) return;
+
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    // Use lower power / pixel ratio to reduce GPU load
+    const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'low-power' });
+
+    const getSize = () => {
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || Math.max(window.innerHeight * 0.5, 300);
+      return { width, height };
+    };
+
+    const { width, height } = getSize();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
     const material = new THREE.ShaderMaterial({
       uniforms: {
         iTime: { value: 0 },
-        iResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+        iResolution: { value: new THREE.Vector2(width, height) }
       },
       vertexShader: `
         void main() {
@@ -26,7 +39,8 @@ const AnoAI = () => {
         uniform float iTime;
         uniform vec2 iResolution;
 
-        #define NUM_OCTAVES 3
+        // Reduced octaves to lighten noise calculations
+        #define NUM_OCTAVES 2
 
         float rand(vec2 n) {
           return fract(sin(dot(n, vec2(12.9898, 4.1414))) * 43758.5453);
@@ -62,9 +76,10 @@ const AnoAI = () => {
           vec2 v;
           vec4 o = vec4(0.0);
 
-          float f = 2.0 + fbm(p + vec2(iTime * 5.0, 0.0)) * 0.5;
+          float f = 2.0 + fbm(p + vec2(iTime * 5.0, 0.0)) * 0.4;
 
-          for (float i = 0.0; i < 35.0; i++) {
+          // Fewer iterations to reduce fragment workload
+          for (float i = 0.0; i < 24.0; i++) {
             v = p + cos(i * i + (iTime + p.x * 0.08) * 0.025 + i * vec2(13.0, 11.0)) * 3.5 + vec2(sin(iTime * 3.0 + i) * 0.003, cos(iTime * 3.5 - i) * 0.003);
             float tailNoise = fbm(v + vec2(iTime * 0.5, i)) * 0.3 * (1.0 - (i / 35.0));
             vec4 auroraColors = vec4(
@@ -79,7 +94,7 @@ const AnoAI = () => {
           }
 
           o = tanh(pow(o / 100.0, vec4(1.6)));
-          gl_FragColor = o * 1.5;
+          gl_FragColor = o * 1.3;
         }
       `
     });
@@ -97,8 +112,9 @@ const AnoAI = () => {
     animate();
 
     const handleResize = () => {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      material.uniforms.iResolution.value.set(window.innerWidth, window.innerHeight);
+      const { width: newWidth, height: newHeight } = getSize();
+      renderer.setSize(newWidth, newHeight);
+      material.uniforms.iResolution.value.set(newWidth, newHeight);
     };
     window.addEventListener('resize', handleResize);
 

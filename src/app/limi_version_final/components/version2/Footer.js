@@ -124,7 +124,7 @@ const Footer = () => {
                     ) : link === 'Downloads' ? (
                       <Link href="/Downloads" className="text-white transition-colors hover:text-gray-300">{link}</Link>
                     ) : (
-                      <a href="#" className="text-white transition-colors">{link}</a>
+                      <Link href="/PartenerShips" className="text-white transition-colors hover:text-gray-300">{link}</Link>
                     )}
                   </li>
                 ))}
