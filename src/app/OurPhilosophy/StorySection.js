@@ -30,15 +30,15 @@ export default function OurStory({ onNavigate }) {
         {/* RIGHT CONTENT */}
         <div className="flex flex-col justify-center px-10 md:px-16 lg:pr-24">
 
-          <h2 className="text-[34px] md:text-[36px] font-semibold text-[#1A1A1A] mb-6">
+          <h2 className="text-[34px] mt-6 sm:mt-0 md:text-[36px] font-semibold text-[#1A1A1A] mb-10">
             Our Story
           </h2>
 
-          <h3 className="text-[21px] md:text-[22px] font-poppins leading-snug text-gray-800 mb-8">
+          <p className="text-[21px] md:text-[23px] font-poppins font-medium leading-[1.4] text-[#7E7F81] mb-12">
             We're Not a Light Company <br />
             We're a Platform of AI.
-          </h3>
-          <p className="text-[16px] text-[#444] leading-7 mb-12 max-w-[400px]">
+          </p>
+          <p className="text-[16px] text-[#7E7F81] leading-7 mb-12 max-w-[400px]">
             We began with light because every space already has one – and that’s the
             perfect foundation for intelligence. But what we’re building goes far beyond
             illumination.
@@ -51,8 +51,8 @@ export default function OurStory({ onNavigate }) {
           {/* BUTTON — PERFECT BOTTOM RIGHT ALIGN */}
           <div className="flex justify-end w-full">
             <button
-              onClick={() => router.push("/vision")}
-              className="text-[17px] font-medium text-[#333] border-b border-[#333] pb-[2px] hover:border-black hover:text-black transition-all duration-200"
+              // onClick={() => router.push("/vision")}
+              className="text-[17px] font-medium text-[#7E7F81] font-medium border-b border-[#333] pb-[2px] hover:border-black hover:text-black transition-all duration-200"
             >
               Our Vision ›
             </button>

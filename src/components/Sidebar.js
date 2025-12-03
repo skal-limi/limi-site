@@ -135,6 +135,17 @@ const AboutContent = ({ onClose }) => {
       if (onClose) onClose();
     }, 100);
     router.push(path);
+
+    // Only force a reload for the base OurPhilosophy page.
+    // For the story variant (?scrollTo=story) we rely on the query param
+    // and avoid reloading so the scroll logic can work reliably.
+    if (path === "/OurPhilosophy") {
+      setTimeout(() => {
+        if (typeof window !== "undefined") {
+          window.location.reload();
+        }
+      }, 100);
+    }
   };
 
   return (
@@ -470,7 +481,15 @@ export default function LimiSidebarExact({ onClose }) {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    setActive(MENU.findIndex(i => i.path === pathname));
+    const matchedIndex = MENU.findIndex(i => i.path === pathname);
+    if (matchedIndex !== -1) {
+      setActive(matchedIndex);
+    } else {
+      const aboutIndex = MENU.findIndex(i => i.label === "About Limi");
+      if (aboutIndex !== -1) {
+        setActive(aboutIndex);
+      }
+    }
     setOpen(true);
 
     const checkMobile = () => {
@@ -597,7 +616,7 @@ export default function LimiSidebarExact({ onClose }) {
                   {showProducts && <ProductModules />}
                   {showInspiration && <InspirationContent />}
                   {showProfessionalServices && <ProfessionalServicesContent />}
-                  {showAbout && <AboutContent />}
+                  {showAbout && <AboutContent onClose={leave} />}
                   {showPartner && <PartnerContent />}
                   {showContact && <ContactContent onLearnMore={handleContactLearnMore} />}
                   {showDesignTool && <DesignToolContent onLearnMore={handleDesignToolLearnMore} />}
@@ -665,7 +684,7 @@ export default function LimiSidebarExact({ onClose }) {
                     ) : showProfessionalServices ? (
                       <ProfessionalServicesContent />
                     ) : showAbout ? (
-                      <AboutContent onClose={onClose} />
+                      <AboutContent onClose={leave} />
                     ) : showPartner ? (
                       <PartnerContent />
                     ) : showContact ? (
