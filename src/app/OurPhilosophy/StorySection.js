@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 export default function OurStory({ onNavigate }) {
   const router = useRouter();
   return (
-    <section className="w-full bg-white font-[poppins] flex justify-center overflow-hidden">
+    <section className="w-full bg-white font-[poppins] flex justify-center items-center min-h-screen overflow-hidden">
 
       <div className="max-w-[1500px] w-full grid grid-cols-1 md:grid-cols-[60%_40%] pt-24 pb-32 md:px-0">
 
