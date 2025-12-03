@@ -59,7 +59,7 @@ const Locations = () => {
                 </div>
                 <div>
                   <p className="text-xl text-black font-medium">{location.country}</p>
-                  <p className="text-black font-medium">{location.address}</p>
+                  {/* <p className="text-black font-medium">{location.address}</p> */}
                 </div>
               </div>
             ))}
