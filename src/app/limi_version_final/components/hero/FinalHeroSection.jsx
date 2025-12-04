@@ -116,7 +116,7 @@ const FinalHeroSection = () => {
       {/* Header */}
    <HeroTopBar />
       {/* Hero Content */}
-      <div className="relative z-10 h-full flex items-end pb-[8rem] px-6 sm:px-20">
+      <div className="relative z-10 h-full flex items-end pb-[8rem] px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl text-white">
           <p ref={heroTextRef} className="text-4xl md:text-[2.6rem] font-medium mb-2 leading-tight w-full">
             Introducing<br />
