@@ -1,36 +1,16 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
-import HeroTopBar from "./limi_version_final/components/hero/HeroTopBar";
-import LimiSidebarExact from "@/components/Sidebar";
+import React from "react";
+import MinimalNav from "./components/MinimalNav";
+import SmoothScrollProvider from "./components/SmoothScrollProvider";
 
 export default function ClientLayoutWrapper({ children }) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const pathname = usePathname();
-  const isConfigurator = pathname === '/configurator';
-
-  useEffect(() => {
-    const open = () => setIsMenuOpen(true);
-    window.addEventListener("limi-menu-open", open);
-
-    return () => window.removeEventListener("limi-menu-open", open);
-  }, []);
-
   return (
-    <>
-      {!isConfigurator && (
-        <>
-          <HeroTopBar onMenuOpen={() => setIsMenuOpen(true)} />
-          {isMenuOpen && (
-            <LimiSidebarExact onClose={() => setIsMenuOpen(false)} />
-          )}
-        </>
-      )}
-
-      <main className={`w-full max-w-full overflow-x-hidden ${isConfigurator ? 'h-screen' : ''}`}>
+    <SmoothScrollProvider>
+      <MinimalNav />
+      <main className="w-full max-w-full overflow-x-hidden">
         {children}
       </main>
-    </>
+    </SmoothScrollProvider>
   );
 }

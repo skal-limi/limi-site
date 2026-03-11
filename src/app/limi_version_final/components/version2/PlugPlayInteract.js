@@ -1,139 +1,143 @@
 "use client";
 
-import React, { useRef, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import React, { useRef, useEffect } from "react";
+
+const steps = [
+  {
+    num: "01",
+    title: "Mount to Any Surface",
+    video: "/limiai/01_Compressed.m4v",
+    fallback: "/limiai/step1.mp4",
+  },
+  {
+    num: "02",
+    title: "Snap Your Modules",
+    video: "/limiai/02_Compressed.m4v",
+    fallback: "/limiai/step2.mp4",
+  },
+  {
+    num: "03",
+    title: "Your Space Comes Alive",
+    video: "/limiai/03_step.mp4",
+    fallback: null,
+  },
+];
 
 const PlugPlayInteract = () => {
-  const router = useRouter();
-  const headingTitleRef = useRef(null);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
-    AOS.init({
-      duration: 800,
-      once: true,
-      easing: 'ease-out-cubic',
-      offset: 100,
-    });
+    if (!sectionRef.current) return;
+
+    let ctx;
+    const init = async () => {
+      const { gsap } = await import("gsap");
+      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+      gsap.registerPlugin(ScrollTrigger);
+
+      ctx = gsap.context(() => {
+        // Animate heading
+        const heading = sectionRef.current.querySelector(".ppi-heading");
+        if (heading) {
+          gsap.set(heading, { opacity: 0, y: 30 });
+          gsap.to(heading, {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 75%",
+              once: true,
+            },
+          });
+        }
+
+        // Animate step cards
+        const cards = sectionRef.current.querySelectorAll(".step-card");
+        gsap.set(cards, { opacity: 0, y: 40 });
+        gsap.to(cards, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 65%",
+            once: true,
+          },
+        });
+      });
+    };
+
+    init();
+    return () => {
+      if (ctx) ctx.revert();
+    };
   }, []);
 
   return (
-    <div
-      className="w-full bg-white py-16 lg:pb-24 relative"
-      // style={{ minHeight: '100vh', position: 'relative' }}
-    >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16 relative">
-          <motion.h2
-            ref={(el) => {
-              if (el) headingTitleRef.current = el;
-            }}
-            className="text-4xl sm:text-5xl md:text-6xl font-bold text-black mb-6 inline-block will-change-transform"
-            style={{
-              fontFamily: "var(--font-amenti), serif",
-              transform: "translateZ(0)", // Forces hardware acceleration
-            }}
-            initial={{ y: -80, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
+    <section ref={sectionRef} className="bg-black py-24 md:py-32 lg:py-40">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Heading */}
+        <div className="text-center mb-16 md:mb-20">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#98CCA5] mb-4">
+            How It Works
+          </p>
+          <h2
+            className="ppi-heading font-amenti font-medium text-white"
+            style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
           >
             Plug. Play. Interact.
-          </motion.h2>
+          </h2>
         </div>
 
-        {/* Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-          {/* Step 01 */}
-          <div className="text-center">
-            <div className="mb-6 aspect-video bg-gray-800 rounded-lg overflow-hidden">
-              <video autoPlay loop muted playsInline preload="auto" className="w-full h-full object-cover">
-                <source src="/limiai/01_Compressed.m4v" type="video/mp4" />
-                <source src="/limiai/step1.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div>
-              <span
-                data-aos="zoom-in"
-                className="text-lg font-semibold text-black/60 tracking-widest uppercase"
-              >
-                STEP 01
-              </span>
-            </div>
-            <h3
-              data-aos="zoom-in"
-              className="text-2xl font-bold text-black mb-4"
-              style={{ fontFamily: "Poppins, sans-serif" }}
-            >
-              Connect to Any Surface
-            </h3>
-          </div>
+        {/* Steps */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+          {steps.map((step, i) => (
+            <div key={i} className="step-card text-center">
+              {/* Video */}
+              <div className="relative aspect-video bg-[#111] rounded-xl overflow-hidden mb-6">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover"
+                >
+                  <source src={step.video} type="video/mp4" />
+                  {step.fallback && (
+                    <source src={step.fallback} type="video/mp4" />
+                  )}
+                </video>
+              </div>
 
-          {/* Step 02 */}
-          <div className="text-center">
-            <div className="mb-6 aspect-video bg-gray-800 rounded-lg overflow-hidden">
-              <video autoPlay loop muted playsInline preload="auto" className="w-full h-full object-cover">
-                <source src="/limiai/02_Compressed.m4v" type="video/mp4" />
-                <source src="/limiai/step2.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div>
-              <span
-                data-aos="zoom-in"
-                className="text-lg font-semibold text-black/60 tracking-widest uppercase"
-              >
-                STEP 02
-              </span>
-            </div>
-            <h3
-              data-aos="zoom-in"
-              className="text-2xl font-bold text-black mb-4"
-              style={{ fontFamily: "Poppins, sans-serif" }}
-            >
-              Snap In What You Need
-            </h3>
-          </div>
+              {/* Step Number + Line */}
+              <div className="flex items-center justify-center gap-3 mb-3">
+                <span className="text-[#98CCA5] text-xs tracking-[0.2em] uppercase">
+                  Step {step.num}
+                </span>
+                {i < steps.length - 1 && (
+                  <div className="hidden md:block absolute" />
+                )}
+              </div>
 
-          {/* Step 03 */}
-          <div className="text-center">
-            <div className="mb-6 aspect-video bg-gray-800 rounded-lg overflow-hidden">
-              <video autoPlay loop muted playsInline preload="auto" className="w-full h-full object-cover">
-                <source src="/limiai/03_step.mp4" type="video/mp4" />
-              </video>
+              {/* Title */}
+              <h3 className="font-amenti text-xl md:text-2xl font-medium text-white">
+                {step.title}
+              </h3>
             </div>
-            <div>
-              <span
-                data-aos="zoom-in"
-                className="text-lg font-semibold text-black/60 tracking-widest uppercase"
-              >
-                STEP 03
-              </span>
-            </div>
-            <h3
-              data-aos="zoom-in"
-              className="text-2xl font-bold text-black mb-4"
-              style={{ fontFamily: "Poppins, sans-serif" }}
-            >
-              Your Space Comes Alive
-            </h3>
-          </div>
+          ))}
+        </div>
+
+        {/* Connecting line (desktop only) */}
+        <div className="hidden md:flex justify-center mt-12">
+          <div className="w-2/3 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>
       </div>
-
-      {/* Bottom Right Configure Butn */}
-      <div className="max-w-7xl mx-auto px-4 flex justify-end mt-18">
-        <button
-          onClick={() => router.push('/configurator')}
-          className="px-4 py-1 bg-[#6B6C70] text-white cursor-pointer rounded text-xl font-medium shadow-md transition-all active:scale-95 hover:bg-[#7B7D81]"
-          style={{ fontFamily: "Poppins, sans-serif" }}
-        >
-          Design Yours
-        </button>
-      </div>
-    </div>
+    </section>
   );
 };
 

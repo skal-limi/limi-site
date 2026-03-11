@@ -1,11 +1,11 @@
 import { Geist } from "next/font/google";
 import "./globals.css";
-import Footer from "./limi_version_final/components/version2/Footer";
 import ClientLayoutWrapper from "./ClientLayoutWrapper";
 
 export const metadata = {
-  title: "LIMI AI - The Ambient AI Infrastructure for Your Space",
-  description: "LIMI AI embeds a conversation-first intelligence across your space",
+  title: "LIMI — Infrastructure for Invisible AI",
+  description:
+    "The modular AI platform that disappears into your space. Private, local, and completely in your control.",
   icons: {
     icon: [
       { url: "/limi-logo-black.svg", media: "(prefers-color-scheme: light)" },
@@ -22,11 +22,10 @@ const geist = Geist({
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${geist.className} antialiased bg-black text-white overflow-x-hidden`}>
-        <ClientLayoutWrapper>
-          {children}
-        </ClientLayoutWrapper>
-        <Footer />
+      <body
+        className={`${geist.className} antialiased bg-black text-white overflow-x-hidden`}
+      >
+        <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
       </body>
     </html>
   );

@@ -11,6 +11,8 @@
     "@lottiefiles/react-lottie-player": "^3.6.0",
     "@react-email/components": "^0.5.7",
     "@react-email/render": "^1.4.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
     "animejs": "^4.2.2",
     "aos": "^2.3.4",
     "class-variance-authority": "^0.7.1",
