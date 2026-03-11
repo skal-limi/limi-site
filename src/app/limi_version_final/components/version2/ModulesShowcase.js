@@ -45,8 +45,8 @@ const ModulesShowcase = () => {
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.75, ease: 'easeOut', delay: 0.25 }}
               >
-                <span className="text-[#98cca5]">One</span> install.<br />
-                <span className="text-[#98cca5]">Infinite</span> possibilities
+                <span className="text-[#98cca5]">One</span> System.<br />
+                <span className="text-[#98cca5]">Limitless</span> Control.
               </motion.p>
               <motion.p
                 className="mb-14 text-lg font-normal text-[#A4A5A6] md:text-2xl"
@@ -55,7 +55,7 @@ const ModulesShowcase = () => {
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.75, ease: 'easeOut', delay: 0.35 }}
               >
-                An adaptive system according to your evolving needs
+                Install once, customize forever. Add, swap, or upgrade modules whenever you want — LIMI evolves with you, not the other way around.
               </motion.p>
               <motion.button
                 onClick={(e) => {

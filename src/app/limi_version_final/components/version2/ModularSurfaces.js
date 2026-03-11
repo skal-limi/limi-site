@@ -83,12 +83,12 @@ const ModularSurfaces = () => {
             <div className="max-w-lg">
               <div className="relative pb-8 mb-4">
                 <p className=" text-3xl font-medium leading-tight tracking-tight text-black md:text-4xl lg:text-5xl">
-                  Modular Intelligent for Every Surface
+                  Every Surface. Your Canvas.
                 </p>
                 <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gray-200"></div>
               </div>
               <p className="mb-8 text-lg font-medium  text-gray-600 md:text-2xl">
-                The same modules power every surface - Ceiling, Wall, Floor, and Table - connected through the universal port system.
+                Ceiling, wall, floor, or table — the same modular system powers them all. One universal platform, infinite configurations, entirely your design.
               </p>
             </div>
           </motion.div>

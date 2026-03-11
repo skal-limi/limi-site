@@ -5,16 +5,16 @@ import { motion } from "framer-motion";
 export default function HowItWorks() {
   const steps = [
     {
-      title: "CREATIVE IDEATION",
-      text: "Lorem ipsum dolor sit amet consectetur. Condimentum pulvinar in in nunc consectetur vitae enim aliquet nibh. Nunc nunc vitae tristique non aliquam risus integer interdum. Erat cursus maecenas feugiat arcu."
+      title: "CONNECT",
+      text: "Mount the base module to any surface — ceiling, wall, floor, or table. One universal system, no specialized tools, no rewiring required."
     },
     {
-      title: "DESIGN & PRESENTATION",
-      text: "Lorem ipsum dolor sit amet consectetur. Iaculis egestas pellentesque dignissim lectus. Rutrum risus luctus arcu consectetur lectus et scelerisque pretium porttitor. Accumsan id leo tortor."
+      title: "CONFIGURE",
+      text: "Snap in the modules you want — light, sense, or both. Choose your AI capabilities, set your preferences, and make the space yours."
     },
     {
-      title: "EXECUTION",
-      text: "Lorem ipsum dolor sit amet consectetur. Pharetra imperdiet neque tristique volutpat mas at aliquam. Ullamcorper nec vel ultricies arcu eu faucibus arcu enim. Mauris nibh enim id in integer velit ultrices."
+      title: "CONTROL",
+      text: "Your space comes alive. Interact by voice, gesture, or touch. Everything processes locally on your LIMI Hub — private, fast, and entirely under your control."
     }
   ];
 
@@ -33,7 +33,7 @@ export default function HowItWorks() {
             HOW IT WORKS
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-sm leading-relaxed">
-            Lorem ipsum dolor sit amet consectetur. Cursus dui lorem sagittis enim. Feugiat metus praesent arcu pellentesque ullamcorper adipiscing tristique feugiat. Platea orci nisl eu molestie nullam imperdiet nec.
+            Three steps to a space that thinks. No contractors. No complexity. Just plug, snap, and take control.
           </p>
         </motion.div>
 

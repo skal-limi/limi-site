@@ -216,7 +216,7 @@ export default function IntegrationShowcaseSection() {
               textAlign: "left",
             }}
           >
-            Seamless Connect with Your Favorite Tools
+            Connects To Everything. Controlled By You.
           </p>
 
           <p
@@ -230,7 +230,7 @@ export default function IntegrationShowcaseSection() {
               textAlign: "left",
             }}
           >
-            Our specialized AI system integrations with the real-world services, from OpenAI, Google Calendar, to Stripe and Spotify - all through one unified interface.
+            From Spotify to Google Calendar, your space integrates with the services you already use — all orchestrated through one private, unified system.
           </p>
 
           <div
@@ -242,7 +242,7 @@ export default function IntegrationShowcaseSection() {
               className="px-4 py-1  rounded-md text-white bg-[#6D6E70] text-xl font-medium"
               onClick={() => setIsModalOpen(true)}
             >
-            Discover more
+            View All Integrations
             </button>
           
           </div>

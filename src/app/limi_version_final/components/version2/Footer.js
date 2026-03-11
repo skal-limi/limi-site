@@ -169,7 +169,7 @@ const Footer = () => {
               height={100} 
               className="mx-auto"
             />
-            <p className="text-white text-sm mt-2">Invisible by design, Intelligent by nature</p>
+            <p className="text-white text-sm mt-2">Invisible by design. Controlled by you.</p>
           </div>
           <div className="flex flex-col items-center space-y-2">
            

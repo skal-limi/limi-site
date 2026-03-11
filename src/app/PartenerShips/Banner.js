@@ -93,9 +93,9 @@ export const Banner = () => {
                 variants={item}
                 className="text-base sm:text-lg text-white/80 max-w-lg leading-relaxed"
               >
-                Become part of a global network bringing the future of modular, adaptive lighting to homes,
-                businesses, and commercial spaces worldwide. As a LIMI distributor, you will help customers
-                build a lighting ecosystem that evolves with them—across seasons, trends, and lifestyles.
+                Become part of a global network bringing physical AI infrastructure to every space.
+                As a LIMI partner, you'll help people take control of their environments — with a modular
+                platform they own, customize, and evolve on their terms.
               </motion.p>
               
               <motion.div 

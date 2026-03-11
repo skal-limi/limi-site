@@ -16,38 +16,38 @@ export default function ProductsSection() {
   const products = [
     {
       id: 1,
-      title: "PRODUCT 1",
+      title: "BASE MODULE",
       description:
-        "Lorem ipsum dolor sit amet consectetur. Dignissim suspendisse odio leo lacus. Duis faucibus purus vel facilisi et massa id ultricies nulla luctus feugiat.",
+        "The universal foundation for every surface. A single mounting system that works on ceilings, walls, floors, and tables — install once and build anything on top of it.",
       images: [P12, P11],
       offsetPattern: ["up", "normal"],
       services: [
-        ["Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet"],
-        ["Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet"],
+        ["Universal port system", "Tool-free installation", "Ceiling, wall, floor, table"],
+        ["Magnetic snap-in design", "Architectural-grade finish", "Future-proof infrastructure"],
       ],
     },
     {
       id: 2,
-      title: "PRODUCT 2",
+      title: "LIGHT MODULE",
       description:
-        "Lorem ipsum dolor sit amet consectetur. Turpis eros in enim erat ut ullamcorper in.",
+        "AI-driven lighting that adapts to you — not the other way around. Swap in any light module and let it learn your preferences, mood, and rhythm.",
       images: [P21, P22],
       offsetPattern: ["normal", "up"],
       services: [
-        ["Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet"],
-        ["Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet"],
+        ["Adaptive color temperature", "Circadian rhythm support", "Scene-aware automation"],
+        ["Instant snap-in swap", "Energy-efficient LED", "Voice and gesture control"],
       ],
     },
     {
       id: 3,
-      title: "PRODUCT 3",
+      title: "SENSE MODULE",
       description:
-        "Lorem ipsum dolor sit amet consectetur. Enim consequat libero turpis id amet leo.",
+        "Ambient sensors that give your space awareness — motion, presence, environment — all processed locally, all completely private.",
       images: [P31, P32],
       offsetPattern: ["up", "normal"],
       services: [
-        ["Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet"],
-        ["Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet", "Lorem ipsum dolor sit amet"],
+        ["Motion and presence detection", "Environmental monitoring", "Local data processing"],
+        ["Privacy-first architecture", "No cloud dependency", "Real-time spatial awareness"],
       ],
     },
   ];
@@ -65,16 +65,16 @@ export default function ProductsSection() {
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
           <h2 className="text-4xl md:text-5xl font-semibold tracking-wider font-amenti">
-            OUR PRODUCTS
+            OUR MODULES
           </h2>
-          <motion.p 
+          <motion.p
             className="text-black/60 max-w-3xl mx-auto mt-5 leading-relaxed text-lg font-light"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.3, delay: 0.1, ease: "easeOut" }}
           >
-            Lorem ipsum dolor sit amet consectetur. Sed metus enim ornare urna libero.
+            Three modules. One universal system. Snap in what you need — LIMI is what you make it.
           </motion.p>
         </motion.div>
 
@@ -176,7 +176,7 @@ export default function ProductsSection() {
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.2, delay: index * 0.05 + 0.25, ease: "easeOut" }}
               >
-                Our services include:
+                Key features:
               </motion.h4>
 
               <motion.div 

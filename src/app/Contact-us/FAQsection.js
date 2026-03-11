@@ -17,28 +17,28 @@ const GetInTouchModal = dynamic(
 const faqs = [
   {
     id: "faq1",
-    q: "What services does LIMI AI offer?",
-    a: "LIMI AI offers comprehensive AI solutions including machine learning models, natural language processing, computer vision, and custom AI development tailored to your business needs.",
+    q: "What is LIMI?",
+    a: "LIMI is a modular AI infrastructure for physical spaces. It embeds intelligence into your environment — through surfaces like ceilings, walls, floors, and tables — so you can interact with AI without screens, completely on your terms.",
   },
   {
     id: "faq2",
-    q: "How long does it take to implement an AI solution?",
-    a: "Implementation timelines vary based on complexity. Simple integrations can take 2-4 weeks, while comprehensive custom solutions typically require 2-3 months. We provide detailed timelines during consultation.",
+    q: "How does installation work?",
+    a: "Mount the base module to any surface, then snap in the modules you need — light, sense, or both. No rewiring, no specialized tools. The entire process takes minutes, and you can swap or upgrade modules in under 10 seconds.",
   },
   {
     id: "faq3",
-    q: "What industries do you serve?",
-    a: "We serve various industries including healthcare, finance, retail, manufacturing, and technology. Our AI solutions are adaptable to any sector looking to leverage artificial intelligence.",
+    q: "Is my data private?",
+    a: "Absolutely. Everything processes locally on your LIMI Hub within your own network. No data leaves your space unless you explicitly choose to enable cloud features. Your space, your data, your control.",
   },
   {
     id: "faq4",
-    q: "Do you provide ongoing support and maintenance?",
-    a: "Yes, we offer comprehensive support packages including 24/7 monitoring, regular updates, performance optimization, and technical assistance to ensure your AI solutions continue to perform optimally.",
+    q: "Can I customize LIMI to my needs?",
+    a: "That's the whole point. LIMI is designed for unlimited modularity — choose which modules to install, which AI capabilities to enable, and how your space looks and behaves. LIMI is what you want it to be.",
   },
   {
     id: "faq5",
-    q: "How do you ensure data security and privacy?",
-    a: "We implement enterprise-grade security measures including encryption, access controls, and compliance with GDPR, HIPAA, and other regulations. Your data security is our top priority.",
+    q: "What spaces does LIMI work in?",
+    a: "Anywhere. Homes, offices, hotels, retail stores, senior care facilities — any space with a surface can become intelligent with LIMI. The same modular system works across every environment.",
   },
 ];
 
@@ -74,8 +74,8 @@ export default function FAQSection() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
           >
-            Find answers to common questions about our AI solutions and
-            services. Can't find what you're looking for? Feel free to reach
+            Find answers to common questions about LIMI's modular AI
+            platform. Can't find what you're looking for? Feel free to reach
             out to our team.
           </motion.p>
 

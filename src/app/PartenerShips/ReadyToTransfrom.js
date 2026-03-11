@@ -87,8 +87,8 @@ export default function Readytotransfrom() {
             transition={{ duration: 0.5, delay: 0.3 }}
           >
             <p className="text-sm sm:text-base text-black/70 max-w-xl mx-auto">
-              Discover our range of innovative lighting solutions and experience
-              the perfect balance of technology and design.
+              Join us in building the future of physical AI — modular, private,
+              and completely in your control.
             </p>
           </motion.div>
 

@@ -98,17 +98,17 @@ const ImageShowcase = () => {
           <div className="relative z-10 flex h-full flex-col pb-[8rem] justify-end p-8 text-white">
             <div className="max-w-4xl">
               <p className={`mb-4 text-2xl font-bold md:text-3xl lg:text-4xl ${hasEnteredView ? 'animate-text-drop animate-delay-200' : 'opacity-0'}`}>
-                An Invisible System For Spatial AI
+                AI That Disappears Into Your World
               </p>
               <p className={`mb-12 text-base leading-relaxed md:text-xl ${hasEnteredView ? 'animate-text-drop animate-delay-400' : 'opacity-0'}`}>
-                Blending cutting-edge technology<br />
-                with design seamlessly
+                No screens. No intrusion. Just intelligence woven into<br />
+                the surfaces around you — present when you need it, invisible when you don't.
               </p>
               <a 
                 href="#complex-carousel" 
               className="inline-block rounded-md px-4 mb-10 py-1 border-2 border-white/85 text-white font-medium hover:bg-white hover:text-black transition-colors duration-300"
         >
-                Explore Our Design Series
+                See It In Action
               </a>
             </div>
           </div>

@@ -88,16 +88,15 @@ export default function MissionSection() {
 
             <motion.div variants={item} className="space-y-6">
               <p className="text-gray-600 leading-relaxed text-base sm:text-lg">
-                Founded in 2024, LIMI was created with a clear vision: to build lighting 
-                that evolves with you. We believe lighting should adapt to your needs—
-                not the other way around. No rewiring. No tools. No downtime.
+                Founded in 2024, LIMI was created with a clear vision: to give people
+                control over the AI in their physical spaces. We believe your environment
+                should answer to you — not to a platform, a subscription, or a cloud.
               </p>
 
               <p className="text-gray-600 leading-relaxed text-base sm:text-lg">
-                We aim to deliver a modular, future-ready platform that empowers users 
-                to transform their spaces effortlessly. With smart design, swappable 
-                components, and our one-of-a-kind mounting system, LIMI redefines what 
-                lighting can be.
+                LIMI is a modular, future-ready platform that puts you in complete control.
+                Swap modules in seconds, choose what AI runs in your space, and own your
+                data — all without rewiring, tools, or downtime.
               </p>
             </motion.div>
 
@@ -107,7 +106,7 @@ export default function MissionSection() {
               className="flex items-center space-x-4 pt-4"
             >
               <div className="w-12 h-1 bg-[#A6E6B3] rounded-full"></div>
-              <span className="text-sm font-medium text-gray-500">Innovation in every detail</span>
+              <span className="text-sm font-medium text-gray-500">Your space, your rules</span>
             </motion.div>
           </motion.div>
         </motion.div>

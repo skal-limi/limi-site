@@ -56,17 +56,16 @@ export default function Banner() {
             className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight"
             variants={itemVariants}
           >
-            Lorem ipsum dolor sit amet
+            The Modular AI Platform You Control
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             className="text-sm md:text-base lg:text-lg text-white/70 max-w-3xl leading-relaxed"
             variants={itemVariants}
           >
-            Lorem ipsum dolor sit amet consectetur. Rhoncus nisl facilisis mauris 
-            orci magna enim varius pellentesque vulputate. Cras purus luctus pharetra 
-            tempus sed at. Velit diam vitae tellus tincidunt. Ultrices arcu pretium 
-            enim pretium egestas in vitae. Id.
+            Three interchangeable modules. One universal system. Install what you need,
+            swap when you want, and build the intelligent space that's entirely yours —
+            no rewiring, no tools, no limits.
           </motion.p>
         </motion.div>
 

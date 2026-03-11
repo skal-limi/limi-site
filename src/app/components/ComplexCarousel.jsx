@@ -6,11 +6,11 @@ import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import Image from 'next/image';
 
 const cards = [
-  { id: "c1", title: "Hospitality", sub: "Adaptive lighting and voice concierge experiences.", img: "/carouselimages/hospitality.webp", alt: "Luxury hotel lobby with ambient lighting" },
-  { id: "c2", title: "Senior Care", sub: "Privacy-first monitoring and frailty alerts.", img: "/carouselimages/seniorcare.webp", alt: "Elderly care facility with ambient monitoring" },
-  { id: "c3", title: "Real Estate", sub: "Occupancy insight and energy optimization.", img: "/carouselimages/realestate.webp", alt: "Modern office building with smart lighting" },
-  { id: "c4", title: "Retail", sub: "Dynamic ambience that responds to customer flow.", img: "/carouselimages/retail.webp", alt: "Retail store with responsive lighting" },
-  { id: "c5", title: "Advanced Homes", sub: "Effortless comfort without apps or screens.", img: "/carouselimages/advancehome.webp", alt: "Modern smart home with ambient intelligence" }
+  { id: "c1", title: "Hospitality", sub: "Guest experiences that adapt in real time — no apps, no friction.", img: "/carouselimages/hospitality.webp", alt: "Luxury hotel lobby with ambient lighting" },
+  { id: "c2", title: "Senior Care", sub: "Ambient monitoring with complete privacy. No cameras. No compromise.", img: "/carouselimages/seniorcare.webp", alt: "Elderly care facility with ambient monitoring" },
+  { id: "c3", title: "Real Estate", sub: "Spaces that think — optimizing energy, comfort, and value autonomously.", img: "/carouselimages/realestate.webp", alt: "Modern office building with smart lighting" },
+  { id: "c4", title: "Retail", sub: "Environments that respond to presence and flow — invisibly.", img: "/carouselimages/retail.webp", alt: "Retail store with responsive lighting" },
+  { id: "c5", title: "Advanced Homes", sub: "Your home, your AI. Fully private, fully customizable, fully yours.", img: "/carouselimages/advancehome.webp", alt: "Modern smart home with ambient intelligence" }
 ];
 
 export default function ComplexCarousel() {
@@ -204,7 +204,7 @@ export default function ComplexCarousel() {
         {/* Header */}
         <div className="w-full mb-6">
           <p ref={headerRef} className="text-[1.5rem] sm:text-[2rem] md:text-[2.25rem] lg:text-[3rem] font-[600] text-center">
-            Where Our System can be used
+            Intelligence For Every Space
           </p>
         </div>
 

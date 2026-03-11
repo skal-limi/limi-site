@@ -119,8 +119,8 @@ const FinalHeroSection = () => {
       <div className="relative z-10 h-full flex items-end pb-[8rem] px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl text-white">
           <p ref={heroTextRef} className="text-4xl md:text-[2.6rem] font-medium mb-2 leading-tight w-full">
-            Introducing<br />
-            <span className="text-white">Ambient Intelligent</span>
+            Your Space.<br />
+            <span className="text-white">Your Intelligence.</span>
           </p>
           <button
             onClick={(e) => {

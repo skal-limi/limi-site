@@ -133,9 +133,8 @@ export default function MeetOurTeam() {
             animate={{ opacity: 0.6, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
           >
-            Lorem ipsum dolor sit amet consectetur. Vel et consectetur turpis
-            nec integer pellentesque nisl arcu. Laoreet urna ridiculus nullam
-            massa.
+            The people behind LIMI — building the infrastructure
+            for physical AI that puts control back in your hands.
           </motion.p>
         </motion.div>
 

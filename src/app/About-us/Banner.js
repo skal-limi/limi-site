@@ -113,24 +113,24 @@ export const Banner = () => {
               ABOUT US
             </motion.span>
             <motion.h1 variants={item} className="text-4xl lg:text-5xl font-bold leading-snug mb-6">
-              We're Not a Light Company <br />
-              We're a Platform of{" "}
+              We're Building the Infrastructure <br />
+              for Physical{" "}
               <span className="animate-word-container text-[#A6E6B3]">
                 <span >AI</span>
-               
+
               </span>
             </motion.h1>
 
 
 
             <motion.p variants={item} className="text-gray-300 mb-5 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              We began with light because every space already has one —
-              the perfect foundation for intelligence. But we aim far past illumination.
+              We started with light because every space already has one —
+              the perfect entry point for intelligence. But LIMI is far more than illumination.
             </motion.p>
 
             <motion.p variants={item} className="text-gray-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              LIMI AI lets you install, upgrade, and orchestrate layers of ambient awareness —
-              from motion to spatial cognition — all on a single modular system.
+              LIMI is a modular AI infrastructure you own and control — install what you want,
+              upgrade when you choose, and shape your space on your terms. No lock-in. No cloud dependency. Total ownership.
             </motion.p>
           </motion.section>
 

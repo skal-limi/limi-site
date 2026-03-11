@@ -68,7 +68,7 @@ const PlugPlayInteract = () => {
               className="text-2xl font-bold text-black mb-4"
               style={{ fontFamily: "Poppins, sans-serif" }}
             >
-              Plug into Power
+              Connect to Any Surface
             </h3>
           </div>
 
@@ -93,7 +93,7 @@ const PlugPlayInteract = () => {
               className="text-2xl font-bold text-black mb-4"
               style={{ fontFamily: "Poppins, sans-serif" }}
             >
-              Snap in the Module
+              Snap In What You Need
             </h3>
           </div>
 
@@ -117,7 +117,7 @@ const PlugPlayInteract = () => {
               className="text-2xl font-bold text-black mb-4"
               style={{ fontFamily: "Poppins, sans-serif" }}
             >
-              The Ambient AI Activates
+              Your Space Comes Alive
             </h3>
           </div>
         </div>
@@ -130,7 +130,7 @@ const PlugPlayInteract = () => {
           className="px-4 py-1 bg-[#6B6C70] text-white cursor-pointer rounded text-xl font-medium shadow-md transition-all active:scale-95 hover:bg-[#7B7D81]"
           style={{ fontFamily: "Poppins, sans-serif" }}
         >
-          Configure 
+          Design Yours
         </button>
       </div>
     </div>

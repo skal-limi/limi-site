@@ -153,7 +153,7 @@ export default function MobileAppSection() {
             letterSpacing: "0.02em",
             color: "white"
           }}
-        >AI Powered by a Hub. Controlled by You.
+        >Private. Local. Yours.
         </p>
 
         {/* Subtext */}
@@ -170,7 +170,7 @@ export default function MobileAppSection() {
             textAlign: "center"
           }}
         >
-          All features are integrated and orchestrated by the Limi  Ambient Intelligence Hub to allow  your space  to response to your needs instantly and effortlessly.
+          Everything runs through the LIMI Hub — processing locally on your network, never dependent on the cloud. Your space answers only to you.
         </p>
 
         {/* LIMI AI Dashboard Video */}

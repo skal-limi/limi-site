@@ -12,18 +12,18 @@ export default function WhyChooseUs() {
   const features = [
     {
       icon: <FaCheckCircle className="text-white text-lg" />,
-      title: "Lorem ipsum dolor sit amet",
-      text: "Lorem ipsum dolor sit amet consectetur. At turpis accumsan non co integer in interdum nulla eget. Quisquet magna augue vel volutpat imperdiet sed nec scelerisque et platea.",
+      title: "Truly Modular",
+      text: "Swap any module in under 10 seconds. No tools, no rewiring, no downtime. LIMI is what you want it to be — today and tomorrow.",
     },
     {
       icon: <FaStar className="text-white text-lg" />,
-      title: "Lorem ipsum dolor sit amet",
-      text: "Lorem ipsum dolor sit amet consectetur. Quis non eu lacus neque quis. Faucibus arcu duis mi dictum lectus elementum in nunc viverra in lacus ornare amet.",
+      title: "Completely Private",
+      text: "All processing happens locally on your LIMI Hub. Your data stays on your network, on your devices. Cloud is optional — only when you choose it.",
     },
     {
       icon: <FaHome className="text-white text-lg" />,
-      title: "Lorem ipsum dolor",
-      text: "Lorem ipsum dolor sit amet consectetur. At elementum etiam lorem bibendum amet eu tellus massa fames sit. Feugiat lectus tristique consectetur volutpat diam donec.",
+      title: "Future-Proof",
+      text: "New modules, new AI capabilities, new possibilities — all on the same base system. LIMI grows with you without replacing what you've already built.",
     },
   ];
 
@@ -39,12 +39,11 @@ export default function WhyChooseUs() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-semibold">Why Choose Us</h2>
+          <h2 className="text-3xl md:text-4xl font-semibold">Why LIMI</h2>
 
           <p className="text-black/60 mt-4 max-w-2xl mx-auto leading-relaxed">
-            Lorem ipsum dolor sit amet consectetur. Volutpat habitant ac feugiat odio tellus praesent
-            proin tellus malesuada. Facilisis nullam varius in iaculis urna faucibus pharetra cras 
-            tristique. Sagittis id in elementum sed feugiat eget.
+            The world is ready for physical AI — intelligence that lives in your space, not
+            on your screen. LIMI puts you in control of what that looks like.
           </p>
         </motion.div>
 

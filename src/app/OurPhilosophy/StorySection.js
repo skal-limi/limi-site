@@ -35,17 +35,16 @@ export default function OurStory({ onNavigate }) {
           </h2>
 
           <p className="text-[21px] md:text-[23px] font-poppins font-medium leading-[1.4] text-[#7E7F81] mb-12">
-            We're Not a Light Company <br />
-            We're a Platform of AI.
+            We're Building the Infrastructure <br />
+            for Physical AI.
           </p>
           <p className="text-[16px] text-[#7E7F81] leading-7 mb-12 max-w-[400px]">
-            We began with light because every space already has one – and that’s the
-            perfect foundation for intelligence. But what we’re building goes far beyond
-            illumination.
+            We started with light because every space already has one — the perfect
+            entry point for intelligence. But LIMI goes far beyond illumination.
             <br /><br />
-            LIMI AI is a platform that lets you install, upgrade, and orchestrate any form
-            of ambient intelligence<br /> – from voice and motion to full spatial awareness<br />–
-            using the same modular infrastructure.
+            LIMI is a modular AI infrastructure you own and control. Install what you want,
+            upgrade when you choose, and shape your space on your terms<br /> — no lock-in,
+            no cloud dependency, total ownership.
           </p>
 
           {/* BUTTON — PERFECT BOTTOM RIGHT ALIGN */}
